@@ -1,0 +1,16 @@
+<dialog class="search-dialog" data-search-dialog aria-labelledby="search-title">
+  <div class="search-dialog-head">
+    <h2 id="search-title">搜尋共筆</h2>
+    <button type="button" class="icon-button" data-close-search aria-label="關閉搜尋">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <label class="search-field">
+    <span class="visually-hidden">搜尋課程、概念、實務筆記和術語</span>
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13.2 13.2 4.1 4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <input type="search" name="query" autocomplete="off" placeholder="輸入課名、術語或問題…" data-search-input aria-controls="search-results" />
+    <kbd>Esc</kbd>
+  </label>
+  <p class="search-help" data-search-status aria-live="polite">搜尋共筆全文。使用 ↑ ↓ 移動，Enter 開啟。</p>
+  <ul class="search-results" id="search-results" role="listbox" aria-label="搜尋結果" data-search-results></ul>
+</dialog>

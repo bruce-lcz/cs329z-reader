@@ -1,0 +1,195 @@
+---
+import "../styles/global.css";
+import SearchDialog from "../components/SearchDialog.astro";
+import sourceIndex from "../content/source-index.json";
+import { readProgress, type DocumentRecord } from "../lib/reader";
+
+type Section = { code: string; title: string; items: DocumentRecord[] };
+type Props = {
+  title: string;
+  activeRoute?: string;
+  showTranslateToggle?: boolean;
+  translationAvailable?: boolean;
+  children?: never;
+};
+const {
+  title,
+  activeRoute = "",
+  showTranslateToggle = false,
+  translationAvailable = false,
+} = Astro.props;
+const catalog = sourceIndex as {
+  documents: DocumentRecord[];
+  navigation: {
+    lectures: Section[];
+    concepts: DocumentRecord[];
+    fieldNotes: DocumentRecord[];
+    examples: DocumentRecord[];
+    reference: DocumentRecord[];
+  };
+};
+const navigation = catalog.navigation;
+function lectureTopic(section: Section) {
+  return section.items[0]?.title.replace(/^Lecture\s+\d+\s*:\s*/i, "") ?? "";
+}
+const referenceLabels = new Map([
+  ["INDEX.md", "全書索引"],
+  ["STUDY_GUIDE.md", "主題與問題路線"],
+  ["GLOSSARY.md", "術語表"],
+  ["LEARN_WITH_AGENT.md", "AI 伴讀指南"],
+  ["README.md", "共筆介紹"],
+]);
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <base href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f7fa" />
+    <meta name="description" content="CS 329Z 課程共筆閱讀器。保留英文原文，提供課程目錄、主題入口、站內搜尋與閱讀續讀。" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>{title} · CS 329Z</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <header class="topbar">
+      <a class="wordmark" href="/" aria-label="CS 329Z 首頁">
+        <span class="wordmark-code">CS 329Z</span>
+        <span class="wordmark-separator" aria-hidden="true"></span>
+        <span class="wordmark-label">共筆閱讀器</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="source-revision" data-source-revision={sourceIndex.commit}>版本 {sourceIndex.commit.slice(0, 7)}</span>
+        {showTranslateToggle && (
+          <button
+            class="translate-toggle"
+            type="button"
+            data-translate-toggle
+            aria-pressed="false"
+            aria-keyshortcuts="Alt+T"
+            data-available={translationAvailable ? "true" : "false"}
+            title={translationAvailable ? "切換中英對照 (Alt+T)" : "本頁尚未產生離線中文譯文 (Alt+T)"}
+          >
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path d="M3 5.5h8.5M7.25 3.5v2M5 5.5c.4 2.5 1.9 4.6 4.1 6M9.5 5.5c-.6 2.6-2.3 4.8-5.1 6.3M11.5 16.5l3-7.5 3 7.5M12.5 14h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="translate-toggle-label">{translationAvailable ? "開啟中譯" : "尚未翻譯"}</span>
+          </button>
+        )}
+        <button class="search-trigger" type="button" data-open-search aria-label="搜尋全書" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13.2 13.2 4.1 4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span>搜尋全書</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </header>
+
+    <div class="reader-grid">
+      <aside class="book-nav" aria-label="全書目錄">
+        <a class="nav-home" href="/">閱讀首頁</a>
+        <details class="nav-group" open>
+          <summary>課程順序 <span class="nav-count">{navigation.lectures.length}</span></summary>
+          <div class="nav-group-content">
+            {navigation.lectures.map((section) => (
+              <details class="lecture-group" open={section.items.some((item) => item.route === activeRoute)}>
+                <summary>
+                  <span class="lecture-number">{section.title}</span>
+                  {lectureTopic(section) && <span class="lecture-title">{lectureTopic(section)}</span>}
+                </summary>
+                <ul class="nav-links">
+                  {section.items.map((item) => (
+                    <li>
+                      <a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{item.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary>核心概念 <span class="nav-count">{navigation.concepts.length}</span></summary>
+          <ul class="nav-links nav-group-content">
+            {navigation.concepts.map((item) => <li><a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{item.title}</a></li>)}
+          </ul>
+        </details>
+        <details class="nav-group">
+          <summary>實務筆記 <span class="nav-count">{navigation.fieldNotes.length}</span></summary>
+          <ul class="nav-links nav-group-content">
+            {navigation.fieldNotes.map((item) => <li><a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{item.title}</a></li>)}
+          </ul>
+        </details>
+        <details class="nav-group">
+          <summary>範例與參考 <span class="nav-count">{navigation.examples.length + navigation.reference.length}</span></summary>
+          <ul class="nav-links nav-group-content">
+            {navigation.reference.map((item) => (
+              <li><a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{referenceLabels.get(item.id) ?? item.title}</a></li>
+            ))}
+            {navigation.examples.map((item) => <li><a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{item.title}</a></li>)}
+          </ul>
+        </details>
+      </aside>
+
+      <details class="mobile-nav">
+        <summary>打開全書目錄</summary>
+        <nav aria-label="手機版全書目錄">
+          <a class="nav-home" href="/">閱讀首頁</a>
+          {navigation.lectures.map((section) => (
+            <details class="lecture-group">
+              <summary>
+                <span class="lecture-number">{section.title}</span>
+                {lectureTopic(section) && <span class="lecture-title">{lectureTopic(section)}</span>}
+              </summary>
+              <ul class="nav-links">
+                {section.items.map((item) => <li><a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{item.title}</a></li>)}
+              </ul>
+            </details>
+          ))}
+          <details class="lecture-group">
+            <summary>核心概念</summary>
+            <ul class="nav-links">{navigation.concepts.map((item) => <li><a href={item.route}>{item.title}</a></li>)}</ul>
+          </details>
+          <details class="lecture-group">
+            <summary>實務筆記</summary>
+            <ul class="nav-links">{navigation.fieldNotes.map((item) => <li><a href={item.route}>{item.title}</a></li>)}</ul>
+          </details>
+          <details class="lecture-group">
+            <summary>範例與參考</summary>
+            <ul class="nav-links">
+              {navigation.reference.map((item) => <li><a href={item.route}>{referenceLabels.get(item.id) ?? item.title}</a></li>)}
+              {navigation.examples.map((item) => <li><a href={item.route}>{item.title}</a></li>)}
+            </ul>
+          </details>
+        </nav>
+      </details>
+
+      <main id="main-content" class="main-column">
+        <slot />
+      </main>
+
+      <aside class="right-rail" aria-label="本頁大綱">
+        <slot name="right-rail" />
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <a href={sourceIndex.upstreamUrl}>共筆來源：Bohr 與社群貢獻者</a>
+      <span>非官方閱讀網站</span>
+      <a href="/upstream/LICENSE">共筆文字與自繪圖表：CC BY 4.0</a>
+      <a href="/upstream/LICENSE-CODE">上游範例程式：MIT</a>
+      <span>第三方素材依個別授權</span>
+    </footer>
+    <SearchDialog />
+    <script>
+      import "../scripts/reader.ts";
+      import "../scripts/translate.ts";
+      import "../scripts/search.ts";
+      import "../scripts/lightbox.ts";
+      import "../scripts/motion.ts";
+    </script>
+  </body>
+</html>

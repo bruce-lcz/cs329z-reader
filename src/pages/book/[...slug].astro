@@ -1,0 +1,91 @@
+---
+import { getCollection, render } from "astro:content";
+import ReaderLayout from "../../layouts/ReaderLayout.astro";
+import sourceIndex from "../../content/source-index.json";
+import type { DocumentRecord } from "../../lib/reader";
+import { hasTranslation, getTranslationUrl } from "../../lib/translations.server";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("wiki");
+  const records = new Map((sourceIndex as { documents: DocumentRecord[] }).documents.map((record) => [record.id.replace(/\.md$/i, "").toLowerCase(), record]));
+  return entries.flatMap((entry) => {
+    const filePath = entry.filePath?.replaceAll("\\", "/");
+    const relativeSourceId = filePath?.replace(/^.*?src\/content\/wiki\//, "").replace(/\.md$/i, "").toLowerCase();
+    const record = records.get(relativeSourceId ?? entry.id.toLowerCase());
+    if (!record) return [];
+    const slug = record.route.replace(/^\/book\//, "").replace(/\/$/, "");
+    return [{ params: { slug }, props: { entry, record } }];
+  });
+}
+
+const { entry, record } = Astro.props as { entry: Awaited<ReturnType<typeof getCollection<"wiki">>>[number]; record: DocumentRecord };
+const { Content, headings } = await render(entry);
+const titleRecord = record.title;
+const readingHeading = headings.find((heading) => heading.depth === 1)?.text ?? titleRecord;
+const tocHeadings = headings.filter((heading) => heading.depth >= 2 && heading.depth <= 3);
+const docType = record.category === "lectures" ? "lecture" : record.category === "concepts" ? "concept" : record.category === "field-notes" ? "field-note" : "reference";
+const catalog = sourceIndex as { documents: DocumentRecord[]; navigation: { lectures: { items: DocumentRecord[] }[] } };
+const sourceRecord = record.category === "lectures"
+  ? catalog.navigation.lectures.flatMap((group) => group.items)
+  : catalog.documents.filter((item) => item.category === record.category);
+const currentIndex = sourceRecord.findIndex((item) => item.id === record.id);
+const previousRecord = currentIndex > 0 ? sourceRecord[currentIndex - 1] : undefined;
+const nextRecord = currentIndex >= 0 ? sourceRecord[currentIndex + 1] : undefined;
+const isAlreadyChinese = record.id === "README.zh-TW.md";
+const translationAvailable = !isAlreadyChinese && hasTranslation(record.route);
+const translationUrl = getTranslationUrl(record.route);
+---
+
+<ReaderLayout
+  title={readingHeading}
+  activeRoute={record.route}
+  showTranslateToggle={!isAlreadyChinese}
+  translationAvailable={translationAvailable}
+>
+  <article
+    class="reader-article"
+    data-reader-article
+    data-reader-route={record.route}
+    data-reader-title={readingHeading}
+    data-reader-type={docType}
+    data-translation-available={translationAvailable ? "true" : "false"}
+    data-translation-url={translationUrl}
+    data-source-id={record.id}
+    data-pagefind-body
+  >
+    <details class="mobile-toc">
+      <summary>本章</summary>
+      <nav aria-label="本頁大綱">
+        {tocHeadings.length > 0 ? (
+          <ul>{tocHeadings.map((heading) => <li class:list={{ "toc-subheading": heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+        ) : <p class="toc-empty">本頁沒有章節標題</p>}
+      </nav>
+    </details>
+    <div class="article-context">
+      <span>{record.category === "lectures" ? "課堂導讀" : record.category === "concepts" ? "核心概念" : record.category === "field-notes" ? "實務筆記" : record.category === "examples" ? "範例" : "參考資料"}</span>
+      {record.courseCode && <span>{`Lecture ${record.courseCode}`}</span>}
+      {record.readingTime && <span>{record.readingTime}</span>}
+      <a href={record.sourceUrl} rel="noreferrer">GitHub 原文</a>
+    </div>
+    <h1>{readingHeading}</h1>
+    {translationAvailable && <p class="article-context">繁體中文譯文由本站以 AI 輔助翻譯上游共筆。</p>}
+    <div class="translate-notice" data-translate-notice hidden role="status" aria-live="polite"></div>
+    <p class="resume-notice" data-return-notice hidden>
+      <span data-return-text></span>
+      <a data-return-link href="/">回到上次閱讀的位置</a>
+      <button type="button" data-set-resume>以本頁作為續讀位置</button>
+    </p>
+    <div class="reader-prose" lang={record.id === "README.zh-TW.md" ? "zh-Hant" : "en"}><Content /></div>
+    <nav class="chapter-pagination" aria-label="前後文章">
+      {previousRecord ? <a href={previousRecord.route}><span>上一篇</span><strong>{previousRecord.title}</strong></a> : <span></span>}
+      {nextRecord ? <a href={nextRecord.route}><span>下一篇</span><strong>{nextRecord.title}</strong></a> : <a href="/book/index/"><span>全書目錄</span><strong>回到索引</strong></a>}
+    </nav>
+  </article>
+  <nav slot="right-rail" class="toc-panel">
+    <h2>本頁大綱</h2>
+    {tocHeadings.length > 0 ? (
+      <ul>{tocHeadings.map((heading) => <li class:list={{ "toc-subheading": heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+    ) : <p class="toc-empty">本頁沒有章節標題</p>}
+    <a class="source-link" href={record.sourceUrl} rel="noreferrer">在 GitHub 閱讀原文 <span aria-hidden="true">↗</span></a>
+  </nav>
+</ReaderLayout>

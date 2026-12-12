@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "sourceCommit": "c9d6eb78ffd734813d0eb283cf7623cbb5deeb2f",
+  "generatedAt": "2026-12-12T07:19:04.005Z",
+  "translatedCount": 6,
+  "totalDocuments": 182,
+  "documents": [
+    {
+      "id": "lectures/01-introduction-to-agentic-systems.md",
+      "route": "/book/lectures/01-introduction-to-agentic-systems/",
+      "titleEn": "Lecture 1: Introduction to agentic systems",
+      "titleZh": "第 1 講：代理人系統導論",
+      "translatedSegments": 142,
+      "totalSegments": 142,
+      "complete": true
+    },
+    {
+      "id": "lectures/02-llms-for-builders.md",
+      "route": "/book/lectures/02-llms-for-builders/",
+      "titleEn": "Lecture 2: LLMs for Builders",
+      "titleZh": "第 2 講：給建構者的 LLM",
+      "translatedSegments": 198,
+      "totalSegments": 198,
+      "complete": true
+    },
+    {
+      "id": "lectures/02a-transformer-worked-example.md",
+      "route": "/book/lectures/02a-transformer-worked-example/",
+      "titleEn": "Lecture 2 companion: From input tokens to the next token",
+      "titleZh": "第 2 講補充教材：從輸入 Token 到下一個 Token",
+      "translatedSegments": 30,
+      "totalSegments": 30,
+      "complete": true
+    },
+    {
+      "id": "lectures/03-rag-and-agents.md",
+      "route": "/book/lectures/03-rag-and-agents/",
+      "titleEn": "Lecture 3: RAG + Agents",
+      "titleZh": "第 3 講：RAG 與代理人",
+      "translatedSegments": 257,
+      "totalSegments": 257,
+      "complete": true
+    },
+    {
+      "id": "lectures/04-tool-use.md",
+      "route": "/book/lectures/04-tool-use/",
+      "titleEn": "Lecture 4: Tool Use",
+      "titleZh": "第 4 講：工具使用",
+      "translatedSegments": 273,
+      "totalSegments": 273,
+      "complete": true
+    },
+    {
+      "id": "lectures/05-frameworks-and-orchestration.md",
+      "route": "/book/lectures/05-frameworks-and-orchestration/",
+      "titleEn": "Lecture 5: Frameworks and Orchestration",
+      "titleZh": "第 5 講：框架與編排",
+      "translatedSegments": 216,
+      "totalSegments": 216,
+      "complete": true
+    }
+  ]
+}
