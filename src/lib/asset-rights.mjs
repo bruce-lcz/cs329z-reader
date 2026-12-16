@@ -11,9 +11,12 @@ function link(href, value) {
   return element("a", { href }, [{ type: "text", value }]);
 }
 
+const BASE_PATH = "/cs329z-reader";
+
 function assetName(url) {
   const pathname = url.split(/[?#]/, 1)[0];
-  return pathname.startsWith("/upstream/") ? decodeURIComponent(pathname.slice("/upstream/".length)) : null;
+  const localPath = pathname.startsWith(`${BASE_PATH}/`) ? pathname.slice(BASE_PATH.length) : pathname;
+  return localPath.startsWith("/upstream/") ? decodeURIComponent(localPath.slice("/upstream/".length)) : null;
 }
 
 function replaceExternalCaption(parent, index) {
@@ -70,7 +73,7 @@ export function rehypeAssetRights() {
         if (node.tagName === "a" && typeof node.properties.href === "string") {
           const original = assetRights.linkOnly[assetName(node.properties.href)];
           if (original) node.properties.href = original;
-          if (lecture6 && node.properties.href === `${piSource}main/LICENSE`) node.properties.href = "/licenses/pi.txt";
+          if (lecture6 && node.properties.href === `${piSource}main/LICENSE`) node.properties.href = `${BASE_PATH}/licenses/pi.txt`;
           if (lecture6 && node.properties.href === `${piSource}main/packages/coding-agent/docs/compaction.md#how-it-works`) {
             node.properties.href = `${piSource}v0.52.0/packages/coding-agent/docs/compaction.md`;
           }

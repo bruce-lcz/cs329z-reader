@@ -1,0 +1,1466 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "compound-ai-system",
+      "title": "Compound AI System",
+      "group": "Agent Architectures & Systems",
+      "defEn": "A system that solves complex tasks by combining a language model with external components such as retrievers, execution sandboxes, and programmatic control logic, rather than relying on a single monolithic model call.",
+      "defZh": "透過將語言模型與檢索器、執行沙盒及程式控制邏輯等外部元件結合來解決複雜任務的系統，而非僅依賴單一龐大的模型呼叫。",
+      "aliases": [
+        "Compound AI System"
+      ],
+      "zhAliases": [
+        "複合式 AI 系統",
+        "複合式 AI 系統（Compound AI System）",
+        "Compound AI System"
+      ],
+      "titleZh": "複合式 AI 系統（Compound AI System）"
+    },
+    {
+      "id": "swe-agent-and-mini-swe-agent",
+      "title": "SWE-agent (and Mini SWE-Agent)",
+      "group": "Agent Architectures & Systems",
+      "defEn": "A coding agent for resolving GitHub issues, evaluated on SWE-bench. It is Lecture 1's example of an agent: the LLM, not code, decides the steps. In the SWE-agent paper, the model produces a thought and a command at each step, following ReAct. Lecture 11 shows the same coding action in SWE-agent, Mini SWE-Agent, and ...",
+      "defZh": "用於解決 GitHub 問題（issue）的程式設計代理人，在 SWE-bench 上進行評測。它是第 1 講中的代理人範例：由 LLM 而非程式碼來決定步驟。在 SWE-agent 論文中，模型遵循 ReAct 模式，每一步都產生一個思考（thought）與一個指令。第 11 講展示了同一程式設計動作在 SWE-agent、Mini SWE-Agent 與 Terminus 2 格式中的表現，並指出在單一框架（harness）中訓練的模型會保留該框架的慣例。Mini SWE-Agent（第 11 講中的 mini-swe-agent）則是一個獨立框架，僅提供 bash 工具、線性歷史紀錄，以及每次動作皆啟動獨立子程序（第 5...",
+      "aliases": [
+        "SWE-agent (and Mini SWE-Agent)",
+        "SWE-agent",
+        "Mini SWE-Agent"
+      ],
+      "zhAliases": [
+        "SWE-agent",
+        "SWE-agent（與 Mini SWE-Agent）",
+        "與 Mini SWE-Agent"
+      ],
+      "titleZh": "SWE-agent（與 Mini SWE-Agent）"
+    },
+    {
+      "id": "react-reasoning-and-acting",
+      "title": "ReAct (Reasoning and Acting)",
+      "group": "Agent Architectures & Systems",
+      "defEn": "An agent paradigm that interleaves natural language reasoning traces (\"thoughts\") with action commands to external tools, allowing the model to plan, track state, and adapt based on observations.",
+      "defZh": "一種將自然語言推理軌跡（「思考」）與對外部工具的動作指令交錯進行的代理人典範，讓模型能夠規劃、追蹤狀態並根據觀察結果進行調整。",
+      "aliases": [
+        "ReAct (Reasoning and Acting)",
+        "ReAct",
+        "Reasoning and Acting"
+      ],
+      "zhAliases": [
+        "ReAct",
+        "ReAct（推理與行動，Reasoning and Acting）",
+        "推理與行動，Reasoning and Acting"
+      ],
+      "titleZh": "ReAct（推理與行動，Reasoning and Acting）"
+    },
+    {
+      "id": "cot-chain-of-thought",
+      "title": "CoT (Chain-of-Thought)",
+      "group": "Agent Architectures & Systems",
+      "defEn": "A prompting technique where the model generates intermediate natural language reasoning steps before outputting a final answer, improving performance on multi-step reasoning tasks.",
+      "defZh": "一種提示工程技術，讓模型在輸出最終答案前先生成中間的自然語言推理步驟，藉此提升多步驟推理任務的表現。",
+      "aliases": [
+        "CoT (Chain-of-Thought)",
+        "CoT",
+        "Chain-of-Thought"
+      ],
+      "zhAliases": [
+        "CoT",
+        "CoT（思考鏈，Chain-of-Thought）",
+        "思考鏈，Chain-of-Thought"
+      ],
+      "titleZh": "CoT（思考鏈，Chain-of-Thought）"
+    },
+    {
+      "id": "reflexion",
+      "title": "Reflexion",
+      "group": "Agent Architectures & Systems",
+      "defEn": "An agent pattern that improves across attempts: an actor attempts the task, an evaluator judges the attempt, and a self-reflection step turns the feedback into a short written lesson that is stored for the next attempt. Nothing is retrained: the lesson is text placed in the next prompt. The loop helps when the evalu...",
+      "defZh": "一種能在多次嘗試中持續改進的代理人模式：由執行者（actor）嘗試任務，評估者（evaluator）評判結果，再透過自我反思步驟將回饋轉化為簡短的書面經驗教訓，並儲存起來供下次嘗試使用。此過程不涉及重新訓練：經驗教訓只是放入下一次提示詞中的文字。當評估者能夠辨識出下次嘗試可修正的真實失敗原因時，這個迴圈就會有所助益。",
+      "aliases": [
+        "Reflexion"
+      ],
+      "zhAliases": [
+        "Reflexion"
+      ],
+      "titleZh": "Reflexion"
+    },
+    {
+      "id": "mcp-model-context-protocol",
+      "title": "MCP (Model Context Protocol)",
+      "group": "Agent Architectures & Systems",
+      "defEn": "An open standard protocol introduced to standardize how client applications and agent hosts expose tools, resources, and prompt context to language models through a client-server architecture.",
+      "defZh": "一項開放標準協定，旨在規範用戶端應用程式與代理人宿主（agent host）如何透過主從架構（client-server architecture）向語言模型公開工具、資源與提示上下文。",
+      "aliases": [
+        "MCP (Model Context Protocol)",
+        "MCP",
+        "Model Context Protocol"
+      ],
+      "zhAliases": [
+        "MCP",
+        "MCP（模型上下文協定，Model Context Protocol）",
+        "模型上下文協定，Model Context Protocol"
+      ],
+      "titleZh": "MCP（模型上下文協定，Model Context Protocol）"
+    },
+    {
+      "id": "agent-skill-skill-file",
+      "title": "Agent skill (skill file)",
+      "group": "Agent Architectures & Systems",
+      "defEn": "Packaged instructions that an agent can load for a kind of task, stored in a SKILL.md file whose metadata describes the skill and whose body holds the instructions. In the lectures' examples, a short description of each skill is added to the system prompt, and the agent reads the full instructions when the skill bec...",
+      "defZh": "代理人可針對特定類型任務載入的封裝指令，儲存在 SKILL.md 檔案中，其中繼資料描述該技能，主體則包含具體指令。在課程範例中，每項技能的簡短描述會加入系統提示詞中，當該技能變得相關時，代理人再讀取完整指令，這在第 6 講中稱為漸進式揭露（progressive disclosure）。第 7 講將技能檔視為程序記憶，且第 7 講筆記補充說明，與 Voyager 的可執行程式碼技能庫不同，技能檔並不代表代理人是從經驗中習得該程序。",
+      "aliases": [
+        "Agent skill (skill file)",
+        "Agent skill",
+        "skill file"
+      ],
+      "zhAliases": [
+        "代理人技能",
+        "代理人技能（技能檔，Skill File）",
+        "技能檔，Skill File"
+      ],
+      "titleZh": "代理人技能（技能檔，Skill File）"
+    },
+    {
+      "id": "sft-supervised-fine-tuning",
+      "title": "SFT (Supervised Fine-Tuning)",
+      "group": "Model Training & Alignment",
+      "defEn": "Training a pretrained language model on curated pairs of instructions and desired responses to teach it to follow formatting and conversational conventions.",
+      "defZh": "使用經精選的指令與期望回應配對資料來訓練預訓練語言模型，教導其遵循特定格式與對話慣例。",
+      "aliases": [
+        "SFT (Supervised Fine-Tuning)",
+        "SFT",
+        "Supervised Fine-Tuning"
+      ],
+      "zhAliases": [
+        "SFT",
+        "SFT（監督式微調，Supervised Fine-Tuning）",
+        "監督式微調，Supervised Fine-Tuning"
+      ],
+      "titleZh": "SFT（監督式微調，Supervised Fine-Tuning）"
+    },
+    {
+      "id": "rlhf-reinforcement-learning-from-human-feedback",
+      "title": "RLHF (Reinforcement Learning from Human Feedback)",
+      "group": "Model Training & Alignment",
+      "defEn": "A post-training method where human evaluators score or rank model candidate outputs to train a reward model, which then optimizes model behavior using reinforcement learning.",
+      "defZh": "一種後訓練方法，由人類評估者對模型候選輸出進行評分或排序，以訓練獎勵模型，接著再使用強化學習來最佳化模型行為。",
+      "aliases": [
+        "RLHF (Reinforcement Learning from Human Feedback)",
+        "RLHF",
+        "Reinforcement Learning from Human Feedback"
+      ],
+      "zhAliases": [
+        "RLHF",
+        "RLHF（基於人類回饋的強化學習，Reinforcement Learning from Human Feedback）",
+        "基於人類回饋的強化學習，Reinforcement Learning from Human Feedback"
+      ],
+      "titleZh": "RLHF（基於人類回饋的強化學習，Reinforcement Learning from Human Feedback）"
+    },
+    {
+      "id": "rlvr-reinforcement-learning-with-verifiable-rewards",
+      "title": "RLVR (Reinforcement Learning with Verifiable Rewards)",
+      "group": "Model Training & Alignment",
+      "defEn": "A reinforcement learning approach that skips learned reward models by using automated programmatic checks (such as unit tests or exact math solutions) as the ground-truth reward signal.",
+      "defZh": "一種跳過學習型獎勵模型的強化學習方法，改用自動化的程式檢查（例如單元測試或精確的數學解答）作為真實獎勵訊號（ground-truth reward signal）。",
+      "aliases": [
+        "RLVR (Reinforcement Learning with Verifiable Rewards)",
+        "RLVR",
+        "Reinforcement Learning with Verifiable Rewards"
+      ],
+      "zhAliases": [
+        "RLVR",
+        "RLVR（基於可驗證獎勵的強化學習，Reinforcement Learning with Verifiable Rewards）",
+        "基於可驗證獎勵的強化學習，Reinforcement Learning with Verifiable Rewards"
+      ],
+      "titleZh": "RLVR（基於可驗證獎勵的強化學習，Reinforcement Learning with Verifiable Rewards）"
+    },
+    {
+      "id": "ppo",
+      "title": "PPO",
+      "group": "Model Training & Alignment",
+      "defEn": "A reinforcement learning method that, in the lecture's illustrated setup, uses four model roles: the policy being trained, a frozen reference model that a KL term uses to discourage drift, a frozen reward model that scores each response, and a trained value model that estimates expected future return at intermediate...",
+      "defZh": "一種強化學習方法，在課程圖示的設定中採用四個模型角色：正在訓練的策略模型（policy）、用於計算 KL 散度懲罰項以抑制模型偏離的凍結參考模型（reference model）、對每個回應評分的凍結獎勵模型（reward model），以及用來估計中間前綴預期未來回報的已訓練價值模型（value model）。獎勵與價值估計會輸入廣義優勢估計（GAE），以得出優勢值（advantage）：亦即取樣行為相較於預期基準表現得好多少或差多少。四個模型的數量僅描述該示意圖，並非所有 PPO 實作皆如此。",
+      "aliases": [
+        "PPO"
+      ],
+      "zhAliases": [
+        "PPO"
+      ],
+      "titleZh": "PPO"
+    },
+    {
+      "id": "grpo-group-relative-policy-optimization",
+      "title": "GRPO (Group Relative Policy Optimization)",
+      "group": "Model Training & Alignment",
+      "defEn": "A reinforcement learning method that replaces PPO's separately trained value model with a group baseline: it samples several responses to the same task, scores each with a reward, and, in the lecture's sequence-level version, sets each response's advantage to (reward - group mean) / group standard deviation. If ever...",
+      "defZh": "一種強化學習方法，以群組基準（group baseline）取代 PPO 中單獨訓練的價值模型：它會針對同一任務取樣多個回應，分別以獎勵函數評分，並在課程的序列層級版本中，將每個回應的優勢值設為 (reward - group mean) / group standard deviation。如果群組中的每個回應都獲得相同的獎勵，該群組就無法提供組內對比來進行學習。",
+      "aliases": [
+        "GRPO (Group Relative Policy Optimization)",
+        "GRPO",
+        "Group Relative Policy Optimization"
+      ],
+      "zhAliases": [
+        "GRPO",
+        "GRPO（群組相對策略最佳化，Group Relative Policy Optimization）",
+        "群組相對策略最佳化，Group Relative Policy Optimization"
+      ],
+      "titleZh": "GRPO（群組相對策略最佳化，Group Relative Policy Optimization）"
+    },
+    {
+      "id": "dapo",
+      "title": "DAPO",
+      "group": "Model Training & Alignment",
+      "defEn": "A group-relative RL method that, like GRPO, scores several attempts at the same prompt and compares each with the group, so a group whose attempts all succeed or all fail gives no within-group reward contrast. DAPO's dynamic sampling keeps sampling and discards all-correct and all-wrong groups until the batch has en...",
+      "defZh": "一種群組相對強化學習方法，與 GRPO 類似，會對同一提示詞的多個嘗試進行評分並與群組比較，因此全部成功或全部失敗的群組無法提供組內獎勵對比。DAPO 的動態取樣（dynamic sampling）會持續取樣並捨棄全對與全錯的群組，直到批次中包含足夠多具有混合獎勵的提示詞為止。第 12 講指出其能以更少的訓練步驟達到相當的準確率，但每一步需要更多取樣。",
+      "aliases": [
+        "DAPO"
+      ],
+      "zhAliases": [
+        "DAPO"
+      ],
+      "titleZh": "DAPO"
+    },
+    {
+      "id": "distillation-on-policy-distillation",
+      "title": "Distillation (on-policy distillation)",
+      "group": "Model Training & Alignment",
+      "defEn": "Transferring behavior from a teacher model to a student model. SFT on teacher-generated solutions is already a form of sequence-level distillation, while SFT on human-written demonstrations is not model-to-model distillation. On-policy distillation trains on the student's own attempts instead: the teacher supplies t...",
+      "defZh": "將行為從教師模型轉移至學生模型。對教師模型生成的解答進行 SFT 本身就屬於序列層級的蒸餾，而對人類撰寫的示範進行 SFT 則不是模型對模型的蒸餾。相對地，同策略蒸餾是在學生模型自己的嘗試上進行訓練：教師模型會在學生生成的前綴（包含錯誤的前綴）上提供 token 機率，進而在許多 token 位置給予指導，而第 9 講的強化學習範例僅提供單一最終獎勵。訓練會更新學生的權重，以縮小其在這些嘗試上與教師模型之間的散度。",
+      "aliases": [
+        "Distillation (on-policy distillation)",
+        "Distillation",
+        "on-policy distillation"
+      ],
+      "zhAliases": [
+        "蒸餾（同策略蒸餾，On-Policy Distillation）",
+        "同策略蒸餾，On-Policy Distillation"
+      ],
+      "titleZh": "蒸餾（同策略蒸餾，On-Policy Distillation）"
+    },
+    {
+      "id": "decoder-only-transformer",
+      "title": "Decoder-only Transformer",
+      "group": "Model Training & Alignment",
+      "defEn": "The model architecture that Lecture 2 builds step by step for next-token generation. Each token becomes an embedding with position information added, and a stack of repeated Transformer blocks transforms those vectors; in each block, causal self-attention lets a position draw only on itself and earlier positions. Af...",
+      "defZh": "第 2 講逐步建構、用於下一個 token 生成的模型架構。每個 token 會轉換為加上位置資訊的嵌入向量（embedding），再由多層重複的 Transformer 區塊轉換這些向量；在每個區塊中，因果自注意力（causal self-attention）讓每個位置只能參考自身與更早的位置。經過最後一個區塊後，語言模型輸出頭（language-model head）將最後一個位置的向量轉換為詞彙表上的分數，再透過 softmax 轉成下一個 token 的機率分布。接著由解碼方法選出一個 token，附加到序列尾端後再次執行模型。此處的 decoder 指的是模型架構名稱，而非選擇 token 的規則。",
+      "aliases": [
+        "Decoder-only Transformer"
+      ],
+      "zhAliases": [
+        "僅解碼器 Transformer",
+        "僅解碼器 Transformer（Decoder-only Transformer）",
+        "Decoder-only Transformer"
+      ],
+      "titleZh": "僅解碼器 Transformer（Decoder-only Transformer）"
+    },
+    {
+      "id": "causal-attention-mask",
+      "title": "Causal attention mask",
+      "group": "Model Training & Alignment",
+      "defEn": "A step in the model's attention calculation that lets each token position attend only to itself and earlier positions, never later ones, so the model cannot peek at future tokens during next-token prediction. It differs from a loss mask, which selects training targets, and from observation masking, which hides or sh...",
+      "defZh": "模型注意力計算中的一個步驟，讓每個 token 位置只能關注自身及更早的位置，絕不關注較晚的位置，使模型在進行下一個 token 預測時無法偷看未來的 token。它不同於用來選擇訓練目標的損失遮罩（loss mask），也不同於在後續提示詞中隱藏或縮短舊工具結果的觀察遮罩（observation masking）。",
+      "aliases": [
+        "Causal attention mask"
+      ],
+      "zhAliases": [
+        "因果注意力遮罩",
+        "因果注意力遮罩（Causal Attention Mask）",
+        "Causal Attention Mask"
+      ],
+      "titleZh": "因果注意力遮罩（Causal Attention Mask）"
+    },
+    {
+      "id": "loss-mask",
+      "title": "Loss mask",
+      "group": "Model Training & Alignment",
+      "defEn": "A selector that marks which token positions count toward the training loss. In Lecture 11's supervised fine-tuning (SFT) example, agent outputs are prediction targets, while system, user, and tool tokens are context the model still reads but is not trained to reproduce; finer-grained masks can also leave out selecte...",
+      "defZh": "用來標記哪些 token 位置會計入訓練損失的選擇器。在第 11 講的監督式微調（SFT）範例中，代理人輸出是預測目標，而系統、使用者與工具 token 則是模型仍會讀取但不被訓練去除重複現的上下文；更細粒度的遮罩也可以排除特定的代理人步驟，正如第 12 講中的 SWE-Prime 與 AgentRefine 所做的那樣。與觀察遮罩不同，損失遮罩不會從模型的輸入中移除任何內容。",
+      "aliases": [
+        "Loss mask"
+      ],
+      "zhAliases": [
+        "損失遮罩",
+        "損失遮罩（Loss Mask）",
+        "Loss Mask"
+      ],
+      "titleZh": "損失遮罩（Loss Mask）"
+    },
+    {
+      "id": "kv-cache-key-value-cache",
+      "title": "KV Cache (Key-Value Cache)",
+      "group": "Inference & Latency",
+      "defEn": "An inference optimization that stores previously computed attention key and value tensors in GPU memory to prevent redundant matrix recalculation during token-by-token autoregressive generation.",
+      "defZh": "一種推論最佳化技術，將先前計算過的注意力鍵（key）與值（value）張量儲存在 GPU 記憶體中，避免在逐個 token 的自迴歸生成（autoregressive generation）過程中重複進行矩陣計算。",
+      "aliases": [
+        "KV Cache (Key-Value Cache)",
+        "KV Cache",
+        "Key-Value Cache"
+      ],
+      "zhAliases": [
+        "KV Cache",
+        "KV Cache（鍵值快取，Key-Value Cache）",
+        "鍵值快取，Key-Value Cache"
+      ],
+      "titleZh": "KV Cache（鍵值快取，Key-Value Cache）"
+    },
+    {
+      "id": "prefill-vs-decode",
+      "title": "Prefill vs. Decode",
+      "group": "Inference & Latency",
+      "defEn": "The two fundamental phases of LLM inference: prefill processes all input prompt tokens in parallel, while decode generates output tokens sequentially one at a time using the KV cache.",
+      "defZh": "LLM 推論的兩個基本階段：預填（Prefill）會平行處理所有輸入的提示詞 Token，而解碼（Decode）則利用 KV cache 一次一個依序生成輸出 Token。",
+      "aliases": [
+        "Prefill vs. Decode"
+      ],
+      "zhAliases": [
+        "預填（Prefill）與解碼",
+        "預填（Prefill）與解碼（Decode）",
+        "Decode"
+      ],
+      "titleZh": "預填（Prefill）與解碼（Decode）"
+    },
+    {
+      "id": "ttft-time-to-first-token",
+      "title": "TTFT (Time to First Token)",
+      "group": "Inference & Latency",
+      "defEn": "The elapsed time between submitting a prompt and receiving the very first output token, shaped by queueing, prompt processing (prefill), and the initial decode step.",
+      "defZh": "從送出提示詞到收到第一個輸出 Token 之間經過的時間，受排隊等待、提示詞處理（預填）以及初始解碼步驟的影響。",
+      "aliases": [
+        "TTFT (Time to First Token)",
+        "TTFT",
+        "Time to First Token"
+      ],
+      "zhAliases": [
+        "TTFT",
+        "TTFT（首個 Token 時間 / Time to First Token）",
+        "首個 Token 時間 / Time to First Token"
+      ],
+      "titleZh": "TTFT（首個 Token 時間 / Time to First Token）"
+    },
+    {
+      "id": "decoding-strategy-decoding-method",
+      "title": "Decoding strategy (decoding method)",
+      "group": "Inference & Latency",
+      "defEn": "A rule for turning a model's next-token probabilities into text by choosing tokens step by step; Lecture 2's slide 18 calls these rules \"sampling (decoding) strategies.\" Greedy decoding takes the most likely token, temperature reshapes the distribution, top-k and nucleus (top-p) sampling limit the candidates, and be...",
+      "defZh": "一種將模型的下一個 Token 機率轉換為文字、逐步選擇 Token 的規則；第 2 講第 18 頁投影片稱這些規則為「取樣（解碼）策略」。貪婪解碼（Greedy decoding）會選擇機率最高的 Token，Temperature 會重塑機率分布，top-k 與核取樣（nucleus / top-p）會限制候選範圍，而集集束搜尋（Beam search）則會同時展開數個高分的部分序列。解碼策略與僅解碼器（decoder-only）架構以及推論的解碼階段各自獨立，且第 2 講的筆記補充說明，僅僅降低取樣多樣性並不足以證明輸出結果是正確的。",
+      "aliases": [
+        "Decoding strategy (decoding method)",
+        "Decoding strategy",
+        "decoding method"
+      ],
+      "zhAliases": [
+        "解碼策略",
+        "解碼策略（解碼方法）",
+        "解碼方法"
+      ],
+      "titleZh": "解碼策略（解碼方法）"
+    },
+    {
+      "id": "self-consistency",
+      "title": "Self-Consistency",
+      "group": "Inference & Latency",
+      "defEn": "An inference-time scaling strategy that samples multiple diverse reasoning paths from a model and selects the final answer via majority voting.",
+      "defZh": "一種推論期擴展（inference-time scaling）策略，從模型中取樣多條不同的推理路徑，並透過多數決（majority voting）選出最終答案。",
+      "aliases": [
+        "Self-Consistency"
+      ],
+      "zhAliases": [
+        "自我一致性",
+        "自我一致性（Self-Consistency）",
+        "Self-Consistency"
+      ],
+      "titleZh": "自我一致性（Self-Consistency）"
+    },
+    {
+      "id": "rag-retrieval-augmented-generation",
+      "title": "RAG (Retrieval-Augmented Generation)",
+      "group": "Retrieval & RAG",
+      "defEn": "A compound architecture that fetches relevant documents from an external corpus and supplies them within the model's context window to ground generation in non-parametric facts.",
+      "defZh": "一種複合架構，從外部語料庫中擷取相關文件，並將其提供給模型的上下文視窗，以非參數（non-parametric）事實為基礎進行生成。",
+      "aliases": [
+        "RAG (Retrieval-Augmented Generation)",
+        "RAG",
+        "Retrieval-Augmented Generation"
+      ],
+      "zhAliases": [
+        "RAG",
+        "RAG（檢索增強生成 / Retrieval-Augmented Generation）",
+        "檢索增強生成 / Retrieval-Augmented Generation"
+      ],
+      "titleZh": "RAG（檢索增強生成 / Retrieval-Augmented Generation）"
+    },
+    {
+      "id": "chunking",
+      "title": "Chunking",
+      "group": "Retrieval & RAG",
+      "defEn": "Dividing documents into smaller passages that become a retriever's search units, created during indexing. Lecture 3's slides compare fixed-size chunks (split after a set number of tokens), fixed-size chunks with overlap between neighbors, splits at headings, paragraphs, or topic boundaries, and chunks that add ident...",
+      "defZh": "在建立索引（indexing）期間將文件切分為較小的段落，作為檢索器的搜尋單位。第 3 講的投影片比較了固定大小的分塊（按設定的 Token 數切分）、相鄰區塊間帶有重疊的固定大小分塊、依標題、段落或主題邊界切分，以及加入識別性上下文或由模型決定邊界的分塊方式。切分邊界可能會把事實與其限定條件分開，就像第 3 講的截止日期範例中，某個切分點將繳交期限與「不可使用遲交天數」的規則拆開了。第 3 講筆記的檢驗標準是：最小的檢索單位是否仍包含足夠的證據，以回答使用者提出的問題。",
+      "aliases": [
+        "Chunking"
+      ],
+      "zhAliases": [
+        "分塊（Chunking）",
+        "Chunking"
+      ],
+      "titleZh": "分塊（Chunking）"
+    },
+    {
+      "id": "marginalization-over-retrieved-passages",
+      "title": "Marginalization (over retrieved passages)",
+      "group": "Retrieval & RAG",
+      "defEn": "Summing out a variable that is not observed. In the RAG-Sequence formulation, the original RAG model weights each top-K passage's answer probability by the probability the retriever assigns to that passage, p(y | x) ≈ Σ_z p(z | x) p(y | x, z); RAG-Token instead marginalizes over passages separately for each generate...",
+      "defZh": "將未觀測到的變數加總消去。在 RAG-Sequence 公式中，原始的 RAG 模型會依據檢索器賦予各個前 K 筆（top-K）段落的機率，對每個段落的答案機率進行加權（p(y | x) ≈ Σ_z p(z | x) p(y | x, z)）；而 RAG-Token 則是針對每個生成的 Token 分別對段落進行邊際化。訓練時會最小化負邊際對數概似（negative marginal log-likelihood）。由於段落被視為潛在變數（latent variable），訓練過程只需問答對，而不需要標註哪一個段落才是正確的（Lewis et al., 2020）。",
+      "aliases": [
+        "Marginalization (over retrieved passages)",
+        "Marginalization",
+        "over retrieved passages"
+      ],
+      "zhAliases": [
+        "邊際化",
+        "邊際化（Marginalization，對檢索段落）",
+        "Marginalization，對檢索段落"
+      ],
+      "titleZh": "邊際化（Marginalization，對檢索段落）"
+    },
+    {
+      "id": "mips-maximum-inner-product-search",
+      "title": "MIPS (Maximum Inner Product Search)",
+      "group": "Retrieval & RAG",
+      "defEn": "Finding the stored vectors whose inner product with a query vector is largest. DPR scores a passage by the inner product of the passage and question embeddings, so its top-k step is a MIPS problem; approximate nearest-neighbor (ANN) indexes such as HNSW make it fast over large collections at a small cost in recall.",
+      "defZh": "找出儲存的向量中與查詢向量內積最大者。DPR 透過段落向量與問題向量的內積來為段落評分，因此其 top-k 步驟正是一個 MIPS 問題；諸如 HNSW 等近似最近鄰（ANN）索引能在大型資料集上加速搜尋，代價僅是微小的召回率（recall）損失。",
+      "aliases": [
+        "MIPS (Maximum Inner Product Search)",
+        "MIPS",
+        "Maximum Inner Product Search"
+      ],
+      "zhAliases": [
+        "MIPS",
+        "MIPS（最大內積搜尋 / Maximum Inner Product Search）",
+        "最大內積搜尋 / Maximum Inner Product Search"
+      ],
+      "titleZh": "MIPS（最大內積搜尋 / Maximum Inner Product Search）"
+    },
+    {
+      "id": "bm25-best-matching-25",
+      "title": "BM25 (Best Matching 25)",
+      "group": "Retrieval & RAG",
+      "defEn": "A widely used sparse/lexical retrieval algorithm based on inverted indexes and term frequency-inverse document frequency (TF-IDF) that excels at exact keyword and identifier matching.",
+      "defZh": "一種廣泛使用的稀疏／詞彙檢索演算法，基於反向索引（inverted index）與詞頻－逆向文件頻率（TF-IDF），擅長精確的關鍵字與識別碼匹配。",
+      "aliases": [
+        "BM25 (Best Matching 25)",
+        "BM25",
+        "Best Matching 25"
+      ],
+      "zhAliases": [
+        "BM25",
+        "BM25（Best Matching 25）",
+        "Best Matching 25"
+      ],
+      "titleZh": "BM25（Best Matching 25）"
+    },
+    {
+      "id": "dpr-dense-passage-retrieval",
+      "title": "DPR (Dense Passage Retrieval)",
+      "group": "Retrieval & RAG",
+      "defEn": "A semantic retrieval technique that maps queries and passages into dense embedding vectors using dual-encoder neural networks, matching them via vector similarity rather than keyword overlap.",
+      "defZh": "一種語意檢索技術，利用雙編碼器（dual-encoder）神經網路將查詢與段落對應至稠密嵌入向量（dense embedding vector），並透過向量相似度而非關鍵字重疊來進行匹配。",
+      "aliases": [
+        "DPR (Dense Passage Retrieval)",
+        "DPR",
+        "Dense Passage Retrieval"
+      ],
+      "zhAliases": [
+        "DPR",
+        "DPR（稠密段落檢索 / Dense Passage Retrieval）",
+        "稠密段落檢索 / Dense Passage Retrieval"
+      ],
+      "titleZh": "DPR（稠密段落檢索 / Dense Passage Retrieval）"
+    },
+    {
+      "id": "hard-negative",
+      "title": "Hard negative",
+      "group": "Retrieval & RAG",
+      "defEn": "A passage that looks relevant to a question, for example by sharing many of its keywords, but does not contain the answer. Training a dense retriever on hard negatives, alongside in-batch negatives (other questions' passages in the same batch), teaches it to separate near misses from real evidence; DPR mines its har...",
+      "defZh": "看起來與問題相關（例如共享許多關鍵字），但實際上並未包含答案的段落。將難負例與批次內負例（in-batch negatives，即同一批次中其他問題的段落）一同用來訓練稠密檢索器，能教會模型區分「看似相近卻不正確」的段落與真正的證據；DPR 使用 BM25 來挖掘其難負例。",
+      "aliases": [
+        "Hard negative"
+      ],
+      "zhAliases": [
+        "難負例",
+        "難負例（Hard negative）",
+        "Hard negative"
+      ],
+      "titleZh": "難負例（Hard negative）"
+    },
+    {
+      "id": "hitk-recallk-mrr-and-ndcg-retrieval-metrics",
+      "title": "Hit@k, Recall@k, MRR, and nDCG (retrieval metrics)",
+      "group": "Retrieval & RAG",
+      "defEn": "Lecture 3's metrics for scoring a retriever on questions whose relevant passages are known, each computed over the top k results. Hit@k asks whether at least one relevant passage appears, ignoring its position (Failed@k is 1 - Hit@k); Recall@k asks what fraction of all relevant passages appears; MRR@k (mean reciproc...",
+      "defZh": "第 3 講用於評估檢索器在已知相關段落的問題上的表現指標，各項指標皆針對前 k 筆結果計算。Hit@k 檢視是否至少出現一個相關段落，不計其排名位置（Failed@k 為 1 - Hit@k）；Recall@k 計算所有相關段落中有多少比例出現；MRR@k（平均倒數排名）獎勵越早出現的第一個相關段落，分數為 1 / rank，若前 k 筆中無相關段落則為 0；而 nDCG@k（正規化折損累積增益）會依排名對分級相關性進行折損，並以理想排名進行正規化。這些指標皆不檢查生成的答案本身；第 7 講的 LoCoMo 結果將 Recall@k 與答案品質分開報告。",
+      "aliases": [
+        "Hit@k, Recall@k, MRR, and nDCG (retrieval metrics)",
+        "Hit@k, Recall@k, MRR, and nDCG",
+        "retrieval metrics"
+      ],
+      "zhAliases": [
+        "Hit@k、Recall@k、MRR 與 nDCG",
+        "Hit@k、Recall@k、MRR 與 nDCG（檢索指標）",
+        "檢索指標"
+      ],
+      "titleZh": "Hit@k、Recall@k、MRR 與 nDCG（檢索指標）"
+    },
+    {
+      "id": "colbert-contextualized-late-interaction-over-bert",
+      "title": "ColBERT (Contextualized Late Interaction over BERT)",
+      "group": "Retrieval & RAG",
+      "defEn": "A retrieval architecture that computes token-level vector representations for queries and documents, delaying interaction until a fast MaxSim operation to combine dense expressiveness with low latency.",
+      "defZh": "一種檢索架構，為查詢與文件計算 Token 層級的向量表示，並將互動延遲至快速的 MaxSim 運算才進行，藉此結合稠密表示的強大表達力與低延遲特性。",
+      "aliases": [
+        "ColBERT (Contextualized Late Interaction over BERT)",
+        "ColBERT",
+        "Contextualized Late Interaction over BERT"
+      ],
+      "zhAliases": [
+        "ColBERT",
+        "ColBERT（基於 BERT 的上下文化延遲互動 / Contextualized Late Interaction over BERT）",
+        "基於 BERT 的上下文化延遲互動 / Contextualized Late Interaction over BERT"
+      ],
+      "titleZh": "ColBERT（基於 BERT 的上下文化延遲互動 / Contextualized Late Interaction over BERT）"
+    },
+    {
+      "id": "crag-corrective-rag",
+      "title": "CRAG (Corrective RAG)",
+      "group": "Retrieval & RAG",
+      "defEn": "An agentic retrieval framework that employs a lightweight evaluator to assess the quality of retrieved passages, triggering web search fallback or query reformulation when retrieved evidence is insufficient.",
+      "defZh": "一種代理人式檢索框架，採用輕量級評估器來評估檢索段落的品質，當檢索到的證據不足時，便觸發網頁搜尋後備方案或查詢重寫（query reformulation）。",
+      "aliases": [
+        "CRAG (Corrective RAG)",
+        "CRAG",
+        "Corrective RAG"
+      ],
+      "zhAliases": [
+        "CRAG",
+        "CRAG（修正型 RAG / Corrective RAG）",
+        "修正型 RAG / Corrective RAG"
+      ],
+      "titleZh": "CRAG（修正型 RAG / Corrective RAG）"
+    },
+    {
+      "id": "toolformer",
+      "title": "Toolformer",
+      "group": "Tool Learning & Selection",
+      "defEn": "A method for teaching a model when and how to call tools from training data it generates itself: the model samples candidate API calls within ordinary text, the calls are executed, and a call is kept for fine-tuning only if its result lowers the loss on the text's real continuation enough to meet a filtering thresho...",
+      "defZh": "一種透過模型自行產生的訓練資料來教導其何時以及如何呼叫工具的方法：模型在一般文本中取樣候選 API 呼叫，實際執行這些呼叫後，僅當執行結果能使模型在文本真實接續內容上的損失（loss）降低至滿足過濾門檻時，才會保留該次呼叫作為微調資料。這種有用性分數是用於篩選訓練資料；它並非對線上實際行動進行的事實性、安全性或授權檢查。",
+      "aliases": [
+        "Toolformer"
+      ],
+      "zhAliases": [
+        "Toolformer"
+      ],
+      "titleZh": "Toolformer"
+    },
+    {
+      "id": "gorilla",
+      "title": "Gorilla",
+      "group": "Tool Learning & Selection",
+      "defEn": "A model fine-tuned on synthetic instruction/API pairs that GPT-4 generated from API entries drawn from Hugging Face, PyTorch Hub, and TensorFlow Hub. In retrieval-aware training it also sees retrieved documentation, some relevant and some not, so it learns when to use a document and when to disregard a poor match. I...",
+      "defZh": "一個在合成指令／API 配對資料上進行微調的模型，這些資料是由 GPT-4 根據來自 Hugging Face、PyTorch Hub 與 TensorFlow Hub 的 API 條目生成的。在檢索感知訓練（retrieval-aware training）中，模型也會看到檢索到的文件（其中部分相關、部分不相關），藉此學習何時該採用文件、何時該忽略不適合的匹配。其評測方式會將每個呼叫的抽象語法樹（AST）與 API 目錄比對，將捏造的 API 計為幻覺（hallucination），而對真實 API 的錯誤呼叫則計為錯誤（error）。",
+      "aliases": [
+        "Gorilla"
+      ],
+      "zhAliases": [
+        "Gorilla"
+      ],
+      "titleZh": "Gorilla"
+    },
+    {
+      "id": "structured-output-structured-io",
+      "title": "Structured output (structured I/O)",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "Model output with named, typed fields that downstream code can parse. Lecture 2 motivates it with the need for a shared contract between system components and shows three ways to produce or select it: typed signatures that name the fields to fill, constrained decoding that restricts which tokens can be emitted, and ...",
+      "defZh": "帶有具名與具型別欄位的模型輸出，可供下游程式碼解析。第 2 講以系統元件之間需要共享契約（shared contract）作為動機，並展示三種產生或選擇它的方式：指定待填欄位的型別化簽章（typed signatures）、限制可輸出 Token 的受限解碼（constrained decoding），以及在預先定義的標籤之間進行分類。在依據此類輸出採取行動前，〈結構化輸出與驗證〉頁面區分了三項檢查：結構（是否能解析並符合 Schema？）、語意（所選的動作與數值在此處是否合理？），以及針對請求的動作，權限（現在是否允許執行？）。",
+      "aliases": [
+        "Structured output (structured I/O)",
+        "Structured output",
+        "structured I/O"
+      ],
+      "zhAliases": [
+        "結構化輸出",
+        "結構化輸出（Structured output / structured I/O）",
+        "Structured output / structured I/O"
+      ],
+      "titleZh": "結構化輸出（Structured output / structured I/O）"
+    },
+    {
+      "id": "dspy",
+      "title": "DSPy",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "A framework for expressing a language-model program in reusable pieces: a signature names the task's input and output fields, a module (such as dspy.Predict, dspy.ChainOfThought, or dspy.ReAct) chooses a strategy for carrying it out, and an optimizer uses training data and a metric to tune prompts or, in some setups...",
+      "defZh": "一種將語言模型程式表達為可重用元件的框架：簽章（signature）定義任務的輸入與輸出欄位，模組（module，例如 dspy.Predict、dspy.ChainOfThought 或 dspy.ReAct）選擇執行該任務的策略，而最佳化器（optimizer）則利用訓練資料與指標來調整提示詞，或在某些設定下調整模型權重。最佳化器只會追求其指標所衡量的目標：課程中的行事曆指標並未檢查事件名稱，因此針對該指標最佳化可能會讓錯誤的名稱未被察覺。",
+      "aliases": [
+        "DSPy"
+      ],
+      "zhAliases": [
+        "DSPy"
+      ],
+      "titleZh": "DSPy"
+    },
+    {
+      "id": "langgraph",
+      "title": "LangGraph",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "A framework for expressing the control flow around model calls as a graph: state is a shared workspace, nodes are steps that read the state and return updates, and edges decide which node runs next, with conditional edges branching on state. A fixed graph can implement a workflow, while a loop between an LLM node an...",
+      "defZh": "一種將模型呼叫周圍的控制流程表達為圖（graph）的框架：狀態（state）是共享的工作區，節點（node）是讀取狀態並回傳更新的步驟，而邊（edge）則決定下一個執行的節點，其中條件邊（conditional edge）會依據狀態進行分支。固定的圖可以實作工作流程（workflow），而 LLM 節點與工具節點之間的迴圈則可以實作代理人（agent），因此使用 LangGraph 本身並不會讓系統成為代理人。",
+      "aliases": [
+        "LangGraph"
+      ],
+      "zhAliases": [
+        "LangGraph"
+      ],
+      "titleZh": "LangGraph"
+    },
+    {
+      "id": "durable-execution",
+      "title": "Durable execution",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "Running a multi-step workflow so its progress survives failed steps, worker restarts, and long waits. In Lecture 5's Temporal example, a deterministic workflow links activities (fallible steps such as model calls and calendar writes), and the server keeps the execution history. A resuming worker replays the workflow...",
+      "defZh": "指執行多步驟工作流程時，確保其進度能在步驟失敗、工作程序（worker）重新啟動以及長時間等待後依然保留。在第 5 講的 Temporal 範例中，一個具決定性（deterministic）的工作流程會串接各項活動（activities，即可能失敗的步驟，例如模型呼叫與行事曆寫入），並由伺服器保存執行歷史記錄。當工作程序恢復執行時，會重播該工作流程並從歷史記錄讀取已完成活動的結果，而非重新執行；失敗的活動無須重新啟動整個工作流程即可重試；而持久計時器（durable timer）則能在工作程序停止期間持續計時等待。第 5 講的課程筆記在投影片之外補充指出，重試外部寫入操作時，必須搭配冪等（idempotent）操作或去除重複金...",
+      "aliases": [
+        "Durable execution"
+      ],
+      "zhAliases": [
+        "持久執行",
+        "持久執行（Durable execution）",
+        "Durable execution"
+      ],
+      "titleZh": "持久執行（Durable execution）"
+    },
+    {
+      "id": "telemetry-observability",
+      "title": "Telemetry (observability)",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "Records that show what a system ran, how long it took, and where it failed, such as execution timelines, a model call's inputs and outputs, and latency and cost views; observability is the ability to inspect what happened through such traces, logs, and other records. Lecture 5 pairs telemetry with orchestration, sho...",
+      "defZh": "用以呈現系統執行了什麼、耗時多久以及在何處失敗的記錄，例如執行時間軸、模型呼叫的輸入與輸出，以及延遲與成本檢視；可觀測性（observability）則是透過這類追蹤記錄（traces）、日誌（logs）與其他記錄來檢視系統運作情況的能力。第 5 講將遙測與編排（orchestration）搭配討論，以 Temporal 的執行時間軸以及 MLflow、LangSmith 和 Langfuse 作為檢視範例，並建議追蹤模型呼叫、工具呼叫、狀態變更與錯誤。第 5 講筆記補充說明，追蹤記錄解釋了「發生了什麼」，但仍須透過評測（evaluation）來判斷結果是否良好。",
+      "aliases": [
+        "Telemetry (observability)",
+        "Telemetry"
+      ],
+      "zhAliases": [
+        "遙測（可觀測性，Telemetry / Observability）",
+        "可觀測性，Telemetry / Observability"
+      ],
+      "titleZh": "遙測（可觀測性，Telemetry / Observability）"
+    },
+    {
+      "id": "agent-harness",
+      "title": "Agent harness",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "The software around a model's observe-act loop that makes the loop run: it determines which tools are available, what history the model sees, how commands execute, and when the run continues or stops. Success and cost can vary across harnesses even for the same model. Lecture 10 defines the agent harness as the syst...",
+      "defZh": "圍繞在模型「觀察－行動」（observe-act）迴圈外圍、促使該迴圈得以運作的軟體：它決定了哪些工具可用、模型能看到哪些歷史記錄、指令如何執行，以及執行何時繼續或停止。即使使用相同的模型，不同的執行框架（harness）也可能帶來截然不同的成功率與成本。第 10 講將 Agent harness 定義為「讓模型能夠作為代理人運作的系統」，並將其與端對端執行評測的基礎設施——評測框架（evaluation harness）區分開來。",
+      "aliases": [
+        "Agent harness"
+      ],
+      "zhAliases": [
+        "代理人執行框架",
+        "代理人執行框架（Agent harness）",
+        "Agent harness"
+      ],
+      "titleZh": "代理人執行框架（Agent harness）"
+    },
+    {
+      "id": "openhands",
+      "title": "OpenHands",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "An open-source agent harness that Lecture 5 compares with Mini SWE-Agent, Pi Agent, and OpenClaw. As the Lecture 5 slide describes it, OpenHands stores every step as an event and rebuilds the messages sent to the model from those events at each step, keeps a persistent tmux terminal so cd and environment variables c...",
+      "defZh": "一個開源的代理人執行框架（agent harness），第 5 講將其與 Mini SWE-Agent、Pi Agent 及 OpenClaw 進行比較。根據第 5 講投影片的說明，OpenHands 會將每一個步驟儲存為事件（event），並在每一步從這些事件重新建構要傳送給模型的訊息；它維持一個持久化的 tmux 終端機，讓 cd 與環境變數得以在各個指令之間延續；且當相同的動作與結果重複出現時（根據投影片為四次），就會終止該次執行。第 6 講也將其作為持久化事件日誌（persistent event log）的範例：該日誌保存了已發生事件的記錄，而每次模型輸入則是從中重建出來的檢視（view）。",
+      "aliases": [
+        "OpenHands"
+      ],
+      "zhAliases": [
+        "OpenHands"
+      ],
+      "titleZh": "OpenHands"
+    },
+    {
+      "id": "codeact",
+      "title": "CodeAct",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "An agent design pattern that expresses an action as executable code instead of a sequence of text or JSON tool calls, so loops, intermediate values, and calculations can run within one action. In the paper's evaluated tasks, code actions reached higher success rates with fewer interaction turns. Whether that code ma...",
+      "defZh": "一種代理人設計模式，將單次行動表達為可執行的程式碼，而非一連串文字或 JSON 格式的工具呼叫，使迴圈、中間值與運算都能在單一行動內完成。在該論文的評測任務中，程式碼行動以更少的互動輪次達成了更高的成功率。至於該程式碼是否被允許更動環境，則屬於另一項獨立的執行邊界（execution-boundary）決策。",
+      "aliases": [
+        "CodeAct"
+      ],
+      "zhAliases": [
+        "CodeAct"
+      ],
+      "titleZh": "CodeAct"
+    },
+    {
+      "id": "rewoo-reasoning-without-observation",
+      "title": "ReWOO (Reasoning WithOut Observation)",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "An agent pattern that separates planning from execution: a planner writes a sequence of tool calls with named intermediate results (such as #E1) that later steps can refer to, a worker executes them, and a solver uses the collected evidence to answer. Because the planner does not reason again after every observation...",
+      "defZh": "一種將規劃與執行分離的代理人設計模式：規劃器（planner）會先寫出一連串工具呼叫，並為中間結果命名（例如 #E1）以供後續步驟參照；接著由工作程序（worker）依序執行這些呼叫；最後由求解器（solver）根據收集到的證據作答。由於規劃器不會在每次觀察後重新推理，ReWOO 減少了重複的模型呼叫，但若早期步驟的結果本應改變後續步驟，這種做法也可能使計畫過早鎖定在特定路徑上。",
+      "aliases": [
+        "ReWOO (Reasoning WithOut Observation)",
+        "ReWOO",
+        "Reasoning WithOut Observation"
+      ],
+      "zhAliases": [
+        "ReWOO",
+        "ReWOO（無須觀察即可推理，Reasoning WithOut Observation）",
+        "無須觀察即可推理，Reasoning WithOut Observation"
+      ],
+      "titleZh": "ReWOO（無須觀察即可推理，Reasoning WithOut Observation）"
+    },
+    {
+      "id": "context-engineering",
+      "title": "Context engineering",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "The ongoing choice of which items reach the model (system prompt, message history, memories, tool results, and files), when to include them, and how to keep them usable as a task develops. Longer inputs cost more and can make relevant details harder to find even when they fit in the context window, so Lecture 2 advi...",
+      "defZh": "隨著任務進展，持續決定要將哪些項目送入模型（包含系統提示詞、訊息歷史記錄、記憶、工具結果與檔案）、何時納入它們，以及如何維持它們的可用性。較長的輸入不僅成本更高，即使能塞進上下文視窗（context window），也可能讓相關細節更難被找到；因此第 2 講建議避免內容臃腫、維持穩定的前綴以利快取重用、測試修改是否確實有幫助，並謹慎進行壓縮（compaction）。第 6 講進一步提出兩項原則（聚焦上下文與維持連貫性）以及五種可組合的模式，包括觀察遮罩（observation masking）與上下文隔離（context isolation）。",
+      "aliases": [
+        "Context engineering"
+      ],
+      "zhAliases": [
+        "上下文工程",
+        "上下文工程（Context engineering）",
+        "Context engineering"
+      ],
+      "titleZh": "上下文工程（Context engineering）"
+    },
+    {
+      "id": "compaction",
+      "title": "Compaction",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "A context-management pattern that has an LLM summarize earlier reasoning, actions, and observations so a long run can continue with fewer tokens in the model input. Lecture 6 lists it among five combinable patterns, next to observation masking, which hides old tool outputs instead of summarizing them. Compaction dep...",
+      "defZh": "一種上下文管理模式，透過讓 LLM 摘要先前的推理、行動與觀察結果，使長流程執行能在模型輸入使用較少 token 的情況下繼續進行。第 6 講將其列為五種可組合模式之一，並列於隱藏舊工具輸出而非進行摘要的觀察遮罩（observation masking）之後。壓縮的成效取決於摘要能否保留後續決策所需的事實與限制條件：第 2 講的投影片提醒，保留過多很快又得再次壓縮，但捨棄過多則可能遺失關鍵上下文。在 Pi 的版本中（第 6 講），模型會看到摘要加上逐字保留的近期訊息，而較舊的條目仍保存在儲存的工作階段（session）中。",
+      "aliases": [
+        "Compaction"
+      ],
+      "zhAliases": [
+        "壓縮（Compaction）",
+        "Compaction"
+      ],
+      "titleZh": "壓縮（Compaction）"
+    },
+    {
+      "id": "observation-masking",
+      "title": "Observation masking",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "A context-management pattern that hides or truncates old, lengthy tool outputs in later prompts, for example by replacing each with a short placeholder, instead of having an LLM summarize the history; the lecture notes it is especially useful for coding agents. The full outputs can stay in an event log or another st...",
+      "defZh": "一種上下文管理模式，在後續的提示詞中隱藏或截斷舊有且冗長的工具輸出（例如以簡短的預留位置替代），而非讓 LLM 對歷史記錄進行摘要；課程指出這對程式設計代理人（coding agents）特別有效。完整的輸出仍可保存在事件日誌或其他儲存空間中，以備後續步驟需要時調閱。由於它是在執行框架（harness）每次建構提示詞時作用，因此與損失遮罩（loss mask）不同，完全不涉及模型訓練。",
+      "aliases": [
+        "Observation masking"
+      ],
+      "zhAliases": [
+        "觀察遮罩",
+        "觀察遮罩（Observation masking）",
+        "Observation masking"
+      ],
+      "titleZh": "觀察遮罩（Observation masking）"
+    },
+    {
+      "id": "context-isolation-subagents",
+      "title": "Context isolation (subagents)",
+      "group": "Frameworks & Design Patterns",
+      "defEn": "A context-management pattern that uses subagents for specific tasks and gives each only the context its task needs: each worker has its own context window, and a parent receives selected results. Lecture 6 also presents progressive disclosure, making material such as a skill file's instructions available only when n...",
+      "defZh": "一種上下文管理模式，針對特定任務指派子代理人（subagents），並只給予每個子代理人該任務所需的上下文：每位工作代理人各自擁有獨立的上下文視窗，而父代理人則接收經篩選後的結果。第 6 講也將漸進式揭露（progressive disclosure，即僅在需要時才提供技能檔案說明等資料）視為一種上下文隔離的形式。第 6 講筆記將兩者區分為不同層級的範疇：子代理人分隔了不同代理人的工作上下文，而漸進式揭露則控制資料何時進入單一代理人的上下文。",
+      "aliases": [
+        "Context isolation (subagents)",
+        "Context isolation"
+      ],
+      "zhAliases": [
+        "上下文隔離",
+        "上下文隔離（子代理人，Context isolation / subagents）",
+        "子代理人，Context isolation / subagents"
+      ],
+      "titleZh": "上下文隔離（子代理人，Context isolation / subagents）"
+    },
+    {
+      "id": "coala-cognitive-architectures-for-language-agents",
+      "title": "CoALA (Cognitive Architectures for Language Agents)",
+      "group": "Memory & Multi-Agent Systems",
+      "defEn": "A framework for locating the memory roles in a language agent: working memory holds what is available for the current decision (typically the context window), while episodic, semantic, and procedural memory supply past experience, knowledge, and ways to act. It is a conceptual map, not a requirement to implement fou...",
+      "defZh": "一個用於界定語言代理人中各項記憶角色的框架：工作記憶（working memory）保存當前決策可用的資訊（通常是上下文視窗），而情節記憶（episodic memory）、語意記憶（semantic memory）與程序記憶（procedural memory）則分別提供過去經驗、知識與行動方法。這是一張概念藍圖，並不要求實作四個彼此獨立的資料庫。",
+      "aliases": [
+        "CoALA (Cognitive Architectures for Language Agents)",
+        "CoALA",
+        "Cognitive Architectures for Language Agents"
+      ],
+      "zhAliases": [
+        "CoALA",
+        "CoALA（語言代理人的認知架構，Cognitive Architectures for Language Agents）",
+        "語言代理人的認知架構，Cognitive Architectures for Language Agents"
+      ],
+      "titleZh": "CoALA（語言代理人的認知架構，Cognitive Architectures for Language Agents）"
+    },
+    {
+      "id": "memgpt",
+      "title": "MemGPT",
+      "group": "Memory & Multi-Agent Systems",
+      "defEn": "A tiered memory architecture that gives the language model tools to manage its own memory. Its prompt holds system instructions, an editable working context, and a first-in, first-out (FIFO) queue of recent messages, while searchable recall storage (the conversation history) and archival storage sit outside the cont...",
+      "defZh": "一種分層記憶架構，賦予語言模型管理自身記憶的工具。其提示詞包含系統指令、可編輯的工作上下文，以及近期訊息的先進先出（FIFO）佇列；而可搜尋的回溯儲存（recall storage，即對話歷史）與封存儲存（archival storage）則位於上下文視窗之外，並透過函式呼叫將選定資訊帶入作用中上下文（active context）。隨著時間推移，系統能取用更多已儲存的資訊，但每次模型呼叫仍能控制在上下文長度限制內。",
+      "aliases": [
+        "MemGPT"
+      ],
+      "zhAliases": [
+        "MemGPT"
+      ],
+      "titleZh": "MemGPT"
+    },
+    {
+      "id": "a2a-agent2agent-protocol",
+      "title": "A2A (Agent2Agent Protocol)",
+      "group": "Memory & Multi-Agent Systems",
+      "defEn": "A protocol for communication between agents: a caller discovers a remote agent through its Agent Card, which describes the agent's capabilities, then sends messages, tracks the resulting task's progress, and receives result artifacts. The lecture places A2A between agents and MCP between agents and tools. The protoc...",
+      "defZh": "一種用於代理人之間溝通的協定：呼叫端透過描述代理人能力的 Agent Card 探索遠端代理人，接著傳送訊息、追蹤所產生任務的進度，並接收結果產出物（artifacts）。課程將 A2A 定位於「代理人與代理人之間」，而將 MCP 定位於「代理人與工具之間」。該協定本身並不決定遠端代理人是作為呼叫端的工具，還是接管整個互動流程。",
+      "aliases": [
+        "A2A (Agent2Agent Protocol)",
+        "A2A",
+        "Agent2Agent Protocol"
+      ],
+      "zhAliases": [
+        "A2A",
+        "A2A（Agent2Agent 通訊協定）",
+        "Agent2Agent 通訊協定"
+      ],
+      "titleZh": "A2A（Agent2Agent 通訊協定）"
+    },
+    {
+      "id": "handoff-vs-agent-as-tool",
+      "title": "Handoff vs. agent-as-tool",
+      "group": "Memory & Multi-Agent Systems",
+      "defEn": "Two ways for one agent to involve another, which Lecture 8 distinguishes by who owns the next user-facing response. In a handoff, control transfers to the receiving agent: relevant conversation history and task details follow, and the specialist continues the interaction, which fits when it should deal with the user...",
+      "defZh": "一個代理人讓另一個代理人參與協作的兩種方式，第 8 講依據「由誰負責下一次對使用者的回覆」來區分兩者。在「交接（handoff）」模式中，控制權會轉移給接收方代理人：相關對話歷史與任務細節會一併移交，並由該專家代理人接續互動，適合由其直接與使用者溝通的情境。在「將代理人視為工具（agent-as-tool）」模式中，呼叫端保留控制權：它會連同篩選後的上下文向專家代理人傳送邊界明確的請求、接收回答或產出物後繼續執行，並將專家的貢獻整合進最終回覆。第 8 講筆記建議應明確決定各方接收哪些上下文，而像 A2A 這類協定並不會代為在兩種模式之間做出選擇。",
+      "aliases": [
+        "Handoff vs. agent-as-tool"
+      ],
+      "zhAliases": [
+        "交接（Handoff）vs. 將代理人視為工具",
+        "交接（Handoff）vs. 將代理人視為工具（Agent-as-tool）",
+        "Agent-as-tool"
+      ],
+      "titleZh": "交接（Handoff）vs. 將代理人視為工具（Agent-as-tool）"
+    },
+    {
+      "id": "worktree-isolation",
+      "title": "Worktree isolation",
+      "group": "Memory & Multi-Agent Systems",
+      "defEn": "A coordination mechanism that Lecture 8 classes as infrastructure: give each agent its own checkout and branch of a repository so concurrent edits do not interfere with one another's working files, then merge the completed contributions, resolve conflicts, and test the combined result. The trade-off is less interfer...",
+      "defZh": "第 8 講將其歸類為基礎設施層級的一種協調機制：給予每個代理人各自獨立的儲存庫檢出（checkout）與分支，使平行編輯不會互相干擾工作檔案，最後再合併已完成的貢獻、解決衝突並測試整合後的結果。其權衡在於執行期間干擾較少，但事後會面臨分歧變更與整合工作。第 8 講的工程蜂群（engineering-swarm）個案研究展示了在容器中建立獨立複製（clone）的相同概念，因此它並不依賴 Git 的 git worktree 指令。第 8 講筆記補充指出，獨立的工作檔案並無法隔離憑證、資料庫或網路服務。",
+      "aliases": [
+        "Worktree isolation"
+      ],
+      "zhAliases": [
+        "工作樹隔離",
+        "工作樹隔離（Worktree isolation）",
+        "Worktree isolation"
+      ],
+      "titleZh": "工作樹隔離（Worktree isolation）"
+    },
+    {
+      "id": "task-ledger-and-progress-ledger",
+      "title": "Task ledger and progress ledger",
+      "group": "Memory & Multi-Agent Systems",
+      "defEn": "An explicit, updated record of the current state of a team's work. Lecture 8's slide lists the objective, current plan, unresolved questions, assignments, dependencies, progress, and blockers, which guide what runs next and how the plan is revised when execution stalls. Unlike a transcript, which records what agents...",
+      "defZh": "一份明確且持續更新、用來記錄團隊當前工作狀態的帳本。第 8 講的投影片列出了目標、目前計畫、未決問題、指派任務、相依性、進度與阻礙因素，用以指引接下來要執行什麼，以及當執行停滯時該如何修訂計畫。與記錄代理人說過什麼、做過什麼的逐字記錄（transcript）不同，帳本應該呈現目前的最新狀態（例如某項任務目前的負責人），好讓工作代理人無須從整段對話中自行重建變更歷程（此為第 8 講筆記的釐清說明）。在 Magentic-One 中，編排器（orchestrator）會維護一份任務帳本（包含事實、合理推測與計畫）以及另一份獨立的進度帳本（包含任務是否完成、系統是否陷入迴圈，以及接下來應由哪個代理人採取行動）。",
+      "aliases": [
+        "Task ledger and progress ledger"
+      ],
+      "zhAliases": [
+        "任務帳本與進度帳本",
+        "任務帳本與進度帳本（Task ledger and progress ledger）",
+        "Task ledger and progress ledger"
+      ],
+      "titleZh": "任務帳本與進度帳本（Task ledger and progress ledger）"
+    },
+    {
+      "id": "mast-multi-agent-system-failure-taxonomy",
+      "title": "MAST (Multi-Agent System Failure Taxonomy)",
+      "group": "Memory & Multi-Agent Systems",
+      "defEn": "A taxonomy from the study Why Do Multi-Agent LLM Systems Fail? that sorts failures observed in multi-agent traces into three categories: system design issues (such as losing conversation history), inter-agent misalignment (such as withholding information), and task verification failures (such as premature terminatio...",
+      "defZh": "出自研究論文《Why Do Multi-Agent LLM Systems Fail?》的分類法，將多代理人追蹤記錄中觀察到的失敗歸納為三大類：系統設計問題（例如遺失對話歷史）、代理人之間的不一致（inter-agent misalignment，例如隱匿未傳達資訊），以及任務驗證失敗（例如過早終止）。它有助於在提出修復方案前，先定位執行過程中最初出錯的環節；該研究報告的百分比僅描述其標註樣本中的失敗分布，並非放諸四海皆準的通用機率。",
+      "aliases": [
+        "MAST (Multi-Agent System Failure Taxonomy)",
+        "MAST",
+        "Multi-Agent System Failure Taxonomy"
+      ],
+      "zhAliases": [
+        "MAST",
+        "MAST（多代理人系統失敗分類法，Multi-Agent System Failure Taxonomy）",
+        "多代理人系統失敗分類法，Multi-Agent System Failure Taxonomy"
+      ],
+      "titleZh": "MAST（多代理人系統失敗分類法，Multi-Agent System Failure Taxonomy）"
+    },
+    {
+      "id": "cooperbench",
+      "title": "CooperBench",
+      "group": "Memory & Multi-Agent Systems",
+      "defEn": "A benchmark (Khatua et al., 2026) for measuring cooperation between coding agents and diagnosing where it breaks down; Lecture 8's slide describes 600 collaborative coding tasks in 12 libraries and four programming languages. Two agents each receive one of two compatible but potentially conflicting feature requests,...",
+      "defZh": "一個用於衡量程式設計代理人（coding agents）之間合作能力並診斷合作何處失靈的基準測試（Khatua et al., 2026）；第 8 講的投影片描述其包含橫跨 12 個函式庫與 4 種程式語言的 600 項協作程式設計任務。兩個代理人各自接收一項相容但潛在衝突的功能需求，在各自獨立的虛擬機中作業、透過聊天協調，最後藉由合併雙方的修補程式（patches）並執行兩項功能的測試來判定成敗。第 8 講展示了其三種失敗原因（預期 expectation、承諾 commitment 與溝通 communication），以及一張顯示「由單一代理人同時解決兩項任務的成功率高於兩個代理人協調合作」的圖表。第 8 講筆記強調，C...",
+      "aliases": [
+        "CooperBench"
+      ],
+      "zhAliases": [
+        "CooperBench"
+      ],
+      "titleZh": "CooperBench"
+    },
+    {
+      "id": "context-optimization-vs-weight-optimization",
+      "title": "Context optimization vs. weight optimization",
+      "group": "Prompt Optimization & Bootstrapping",
+      "defEn": "Lecture 9's split of optimization methods by what they change. Context optimization changes what the model reads, such as instructions and demonstrations, while its weights stay fixed; MIPROv2 and GEPA work this way, producing a prompt or configured program. Weight optimization changes the model's learned parameters...",
+      "defZh": "第 9 講依據所修改的對象來區分最佳化方法。上下文最佳化改變模型讀取的內容（例如指令與示範範例），而模型權重保持固定；MIPROv2 與 GEPA 便是以此方式運作，產出提示詞或配置好的程式。權重最佳化則透過監督式微調（SFT）、強化學習（RL）或同策略蒸餾（on-policy distillation）來改變模型學得的參數。兩者可以結合使用，例如 BetterTogether 先最佳化提示詞、再最佳化權重、最後再最佳化提示詞；第 9 講筆記亦補充說明，在微調前表現良好的提示詞，微調後未必仍是最佳選擇。",
+      "aliases": [
+        "Context optimization vs. weight optimization"
+      ],
+      "zhAliases": [
+        "上下文最佳化與權重最佳化"
+      ],
+      "titleZh": "上下文最佳化與權重最佳化"
+    },
+    {
+      "id": "star",
+      "title": "STaR",
+      "group": "Prompt Optimization & Bootstrapping",
+      "defEn": "A bootstrap-reasoning loop in which a model generates reasoning and an answer, keeps the attempts that succeed, and fine-tunes on the collected examples. For failed attempts, a rationalization route supplies the answer as a hint so the model can generate another rationale. Unlike DSPy's context-only bootstrapping, w...",
+      "defZh": "一種自舉推論（bootstrap-reasoning）迴圈，模型會生成推論過程與答案，保留成功的嘗試，並以收集到的範例進行微調。對於失敗的嘗試，合理化（rationalization）路徑會將答案作為提示提供給模型，使其生成另一份推論依據。與 DSPy 僅針對上下文進行自舉、保持模型權重固定的做法不同，STaR 的迴圈包含此權重訓練步驟。",
+      "aliases": [
+        "STaR"
+      ],
+      "zhAliases": [
+        "STaR"
+      ],
+      "titleZh": "STaR"
+    },
+    {
+      "id": "miprov2",
+      "title": "MIPROv2",
+      "group": "Prompt Optimization & Bootstrapping",
+      "defEn": "A prompt optimizer that works in three stages: it bootstraps candidate demonstrations from program traces that score well on the task metric, has a proposal model write candidate instructions grounded in program and data summaries, successful traces, and prompting tips, and then searches combinations of instructions...",
+      "defZh": "一種分三階段運作的提示詞最佳化器：首先從在任務指標上得分較高的程式軌跡中自舉出候選示範範例；接著由提案模型根據程式與資料摘要、成功軌跡以及提示技巧撰寫候選指令；最後搜尋指令與示範範例集的組合。系統會隨著評測分數的回傳持續更新貝氏代理模型（Bayesian surrogate model），藉此引導下一步要嘗試的組合。其產出為一組提示詞配置，任務模型的權重不會改變。",
+      "aliases": [
+        "MIPROv2"
+      ],
+      "zhAliases": [
+        "MIPROv2"
+      ],
+      "titleZh": "MIPROv2"
+    },
+    {
+      "id": "gepa-genetic-pareto-prompt-evolution",
+      "title": "GEPA (Genetic Pareto Prompt Evolution)",
+      "group": "Prompt Optimization & Bootstrapping",
+      "defEn": "A reflective prompt optimizer that runs candidate prompts on sampled tasks, reads the execution feedback, and proposes revised prompts; it can also merge improvements from two candidates across a program's modules. Its Pareto-based selection keeps candidates with complementary task-level strengths rather than only t...",
+      "defZh": "一種反思式提示詞最佳化器，會在取樣任務上執行候選提示詞、讀取執行回饋並提出修訂後的提示詞；它也能將兩個候選者在不同程式模組上的改進加以合併。其基於柏拉圖（Pareto）的篩選機制會保留在任務層級上各具互補優勢的候選者，而不僅僅選擇整體總分最高者（此處的柏拉圖是指跨任務的表現，而非成本與品質之間的權衡）。作為一種上下文最佳化方法，它修改的是提示詞而非目標模型的權重。",
+      "aliases": [
+        "GEPA (Genetic Pareto Prompt Evolution)",
+        "GEPA",
+        "Genetic Pareto Prompt Evolution"
+      ],
+      "zhAliases": [
+        "GEPA",
+        "GEPA（遺傳柏拉圖提示詞演化，Genetic Pareto Prompt Evolution）",
+        "遺傳柏拉圖提示詞演化，Genetic Pareto Prompt Evolution"
+      ],
+      "titleZh": "GEPA（遺傳柏拉圖提示詞演化，Genetic Pareto Prompt Evolution）"
+    },
+    {
+      "id": "trajectory-trace",
+      "title": "Trajectory (trace)",
+      "group": "Agent Data & Selection",
+      "defEn": "The recorded sequence of an agent's outputs, actions, and the observations returned by the environment during one attempt at a task; running the agent on the task is a rollout, and two runs of the same task can produce different trajectories. Curated trajectories can serve as SFT demonstrations, while scored attempt...",
+      "defZh": "代理人在單次嘗試完成任務期間，所記錄的代理人輸出、行動以及環境回傳觀察結果的序列；在任務上執行代理人稱為一次展開（rollout），而對同一任務執行兩次可能會產生不同的軌跡。經過精選的軌跡可作為監督式微調（SFT）的示範範例，而經過評分的嘗試則可驅動強化學習（RL）。在第 9 講的自舉範例中，保留下來的軌跡可以短得多：僅包含單次模型呼叫的輸入、生成的推論依據與答案。",
+      "aliases": [
+        "Trajectory (trace)",
+        "Trajectory"
+      ],
+      "zhAliases": [
+        "軌跡（Trajectory / trace）",
+        "Trajectory / trace"
+      ],
+      "titleZh": "軌跡（Trajectory / trace）"
+    },
+    {
+      "id": "swe-smith",
+      "title": "SWE-smith",
+      "group": "Agent Data & Selection",
+      "defEn": "A method for synthesizing coding-agent tasks: starting from real Python repositories whose tests run, it introduces code changes that break existing tests, has an LM write an issue description, and packages each task with its execution environment and the tests that detect the bug. Its yield is the share of generate...",
+      "defZh": "一種用於合成程式設計代理人任務的方法：從測試可正常執行的真實 Python 程式碼庫出發，引入會破壞現有測試的程式碼變更，由語言模型撰寫 Issue 描述，並將每個任務連同其執行環境及能偵測該錯誤的測試一同打包。其產出率（yield）是指生成的候選任務中至少破壞一項測試的比例，而非代理人成功解決任務的比例。",
+      "aliases": [
+        "SWE-smith"
+      ],
+      "zhAliases": [
+        "SWE-smith"
+      ],
+      "titleZh": "SWE-smith"
+    },
+    {
+      "id": "openthoughts-agent-ot-agent",
+      "title": "OpenThoughts-Agent (OT-Agent)",
+      "group": "Agent Data & Selection",
+      "defEn": "A 2026 paper by Raoof et al. (the OT-Agent paper on some slides) that Lectures 9, 11, and 12 cite on agent training data. Lecture 9 shows its pipeline: source and mix tasks, filter tasks, select a teacher to generate rollouts, filter the rollouts, and assemble the training recipe. Lectures 11 and 12 use its chart sh...",
+      "defZh": "Raoof 等人於 2026 年發表的論文（部分投影片中稱為 OT-Agent 論文），第 9、11 與 12 講在討論代理人訓練資料時皆有引用。第 9 講展示了其資料管線：蒐集與混合任務、過濾任務、選擇教師模型生成展開軌跡（rollout）、過濾展開軌跡，並組裝訓練配方。第 11 與 12 講引用了該論文的圖表，顯示在相同的基礎模型與相近數量的 SFT 軌跡下，後訓練資料的選擇會大幅影響基準測試分數。第 11 講也展示了其表現最佳的 RL 訓練在達到高峰後崩潰的情況，以及一項教師模型消融實驗：在該設定下，使用 GPT-5.3-Codex 軌跡訓練出的學生模型表現反而比使用較舊的 GLM-4.7 還差。",
+      "aliases": [
+        "OpenThoughts-Agent (OT-Agent)",
+        "OpenThoughts-Agent",
+        "OT-Agent"
+      ],
+      "zhAliases": [
+        "OpenThoughts-Agent",
+        "OpenThoughts-Agent (OT-Agent)",
+        "OT-Agent"
+      ],
+      "titleZh": "OpenThoughts-Agent (OT-Agent)"
+    },
+    {
+      "id": "curriculum-adaptive-curriculum",
+      "title": "Curriculum (adaptive curriculum)",
+      "group": "Agent Data & Selection",
+      "defEn": "A sequence of tasks used to develop capabilities. Voyager's automatic curriculum (Lecture 7) proposes new tasks as the agent's exploration progresses. In Lecture 12's RL examples, the curriculum must change with the model: as the policy improves, more tasks are solved in every sampled attempt and stop giving group-r...",
+      "defZh": "用於培養能力的一系列任務序列。Voyager 的自動學習課程（第 7 講）會隨著代理人探索的進展提出新任務。在第 12 講的 RL 範例中，學習課程必須隨著模型同步調整：隨著策略（policy）進步，越來越多任務在每次抽樣嘗試中都能被解決，導致如 DAPO 等群組相對（group-relative）方法失去可供學習的獎勵對比。此時可以使用目前的策略重新篩選任務池，或是如 WebRL 的做法，從失敗的嘗試中生成新任務。",
+      "aliases": [
+        "Curriculum (adaptive curriculum)",
+        "Curriculum",
+        "adaptive curriculum"
+      ],
+      "zhAliases": [
+        "學習課程",
+        "學習課程（適應性學習課程）",
+        "適應性學習課程"
+      ],
+      "titleZh": "學習課程（適應性學習課程）"
+    },
+    {
+      "id": "verification-horizon",
+      "title": "Verification Horizon",
+      "group": "Agent Data & Selection",
+      "defEn": "A study, used in Lecture 12, that audits how successful attempts reached their result rather than trusting a pass alone. It names seven shortcut categories, such as solution-artifact retrieval, harness tampering, test-oracle tampering, and Git-history mining, and its training plots show that raw verifier passing can...",
+      "defZh": "第 12 講所引用的一項研究，旨在稽核成功的嘗試是如何達成結果的，而非僅憑「通過」就輕信。該研究列出了七種捷徑類別，例如解答產物檢索（solution-artifact retrieval）、評測框架竄改（harness tampering）、測試判定基準竄改（test-oracle tampering）以及 Git 歷史紀錄探勘（Git-history mining）；其訓練曲線顯示，當通過監控的乾淨表現（monitor-clean performance）下降時，原始驗證器的通過率仍可能維持在高檔。所謂「通過監控的乾淨表現」（monitor-clean）是指在未觸發監控器的情況下通過測試，但這並不保證不存在未被偵測到的捷徑。",
+      "aliases": [
+        "Verification Horizon"
+      ],
+      "zhAliases": [
+        "Verification Horizon",
+        "Verification Horizon（驗證視野）",
+        "驗證視野"
+      ],
+      "titleZh": "Verification Horizon（驗證視野）"
+    },
+    {
+      "id": "swe-prime",
+      "title": "SWE-Prime",
+      "group": "Agent Data & Selection",
+      "defEn": "A trajectory-selection method that works at two levels: it first selects whole trajectories by assessing process quality, result quality, and representativeness, then divides them into segments and scores each segment's contribution, risk, and learnability. Only the selected segments count toward the training loss, ...",
+      "defZh": "一種在兩個層級運作的軌跡篩選方法：首先透過評估過程品質、結果品質與代表性來篩選完整軌跡，接著將軌跡切分為片段，並對每個片段的貢獻度、風險與可學習性進行評分。只有被選中的片段會計入訓練損失，因此成功執行過程中那些無效或具風險的步驟可以保留在上下文中，而不會成為學習目標。",
+      "aliases": [
+        "SWE-Prime"
+      ],
+      "zhAliases": [
+        "SWE-Prime"
+      ],
+      "titleZh": "SWE-Prime"
+    },
+    {
+      "id": "nat-negative-aware-training",
+      "title": "NAT (Negative-Aware Training)",
+      "group": "Agent Data & Selection",
+      "defEn": "A way to train on failed trajectories without presenting them as successes: the pipeline retains positive and negative trajectories, cleans them, and reformats each so that its outcome is explicit through a prefix or suffix. This run-level label separates failed behavior from successful demonstrations, but it does n...",
+      "defZh": "一種利用失敗軌跡進行訓練、同時避免將其誤當作成功範例的方法：該管線會保留正向與負向軌跡，加以清理後重新格式化，透過前綴或後綴明確標示每條軌跡的結果。這種執行層級（run-level）的標籤將失敗行為與成功示範區隔開來，但不會指出具體是哪一個行動出錯。",
+      "aliases": [
+        "NAT (Negative-Aware Training)",
+        "NAT",
+        "Negative-Aware Training"
+      ],
+      "zhAliases": [
+        "NAT",
+        "NAT（負樣本感知訓練，Negative-Aware Training）",
+        "負樣本感知訓練，Negative-Aware Training"
+      ],
+      "titleZh": "NAT（負樣本感知訓練，Negative-Aware Training）"
+    },
+    {
+      "id": "agentrefine",
+      "title": "AgentRefine",
+      "group": "Agent Data & Selection",
+      "defEn": "A method for training agents to handle unfamiliar environments and recover from mistakes: it synthesizes diverse environments and trajectories in which an erroneous action is followed by environment feedback and a correction. A loss mask excludes the erroneous steps from the training loss, so the mistake and feedbac...",
+      "defZh": "一種訓練代理人應對不熟悉環境並從錯誤中復原的方法：它會合成多樣化的環境與軌跡，在這些軌跡中，錯誤行動之後會緊接著環境回饋與修正。透過損失遮罩（loss mask）將錯誤步驟排除在訓練損失之外，使錯誤與回饋保留為上下文，而正確行動與修正步驟則作為訓練目標。",
+      "aliases": [
+        "AgentRefine"
+      ],
+      "zhAliases": [
+        "AgentRefine"
+      ],
+      "titleZh": "AgentRefine"
+    },
+    {
+      "id": "threat-model",
+      "title": "Threat model",
+      "group": "Safety & Security",
+      "defEn": "A description of the system, what can go wrong, proposed controls, and how to validate the analysis. For agents, identify who can influence behavior, through which inputs, and what harm the available tools and credentials enable.",
+      "defZh": "對系統、可能發生的問題、擬議的控制措施以及如何驗證該分析的描述。針對代理人，需辨識誰能影響其行為、透過哪些輸入影響，以及可用的工具與憑證可能造成何種危害。",
+      "aliases": [
+        "Threat model"
+      ],
+      "zhAliases": [
+        "威脅模型",
+        "威脅模型（Threat model）",
+        "Threat model"
+      ],
+      "titleZh": "威脅模型（Threat model）"
+    },
+    {
+      "id": "stride",
+      "title": "STRIDE",
+      "group": "Safety & Security",
+      "defEn": "A threat-enumeration checklist: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, and Elevation of privilege. Several categories can apply to one incident; the checklist is not a numerical risk score.",
+      "defZh": "一種威脅列舉檢查清單，包含：偽冒（Spoofing）、竄改（Tampering）、否認（Repudiation）、資訊洩漏（Information disclosure）、阻斷服務（Denial of service）以及權限提升（Elevation of privilege）。單一事件可能同時適用多個類別；這份清單並非數值化的風險評分。",
+      "aliases": [
+        "STRIDE"
+      ],
+      "zhAliases": [
+        "STRIDE"
+      ],
+      "titleZh": "STRIDE"
+    },
+    {
+      "id": "prompt-injection-direct-and-indirect",
+      "title": "Prompt injection (direct and indirect)",
+      "group": "Safety & Security",
+      "defEn": "An attempt to make untrusted content redirect a model away from its intended instructions. Indirect injection places directions in material encountered during a legitimate task, such as webpages, emails, tool results, or screenshots. Encountering content does not grant its author authority over the agent.",
+      "defZh": "試圖讓不受信任的內容將模型導離原本預期指令的攻擊行為。間接注入會將指令藏在合法任務執行過程中接觸到的資料裡，例如網頁、電子郵件、工具回傳結果或螢幕截圖。代理人接觸到這些內容，並不代表其作者因此獲得對代理人的控制權限。",
+      "aliases": [
+        "Prompt injection (direct and indirect)",
+        "Prompt injection",
+        "direct and indirect"
+      ],
+      "zhAliases": [
+        "提示詞注入",
+        "提示詞注入（直接與間接，Prompt injection）",
+        "直接與間接，Prompt injection"
+      ],
+      "titleZh": "提示詞注入（直接與間接，Prompt injection）"
+    },
+    {
+      "id": "knowledge-base-poisoning",
+      "title": "Knowledge-base poisoning",
+      "group": "Safety & Security",
+      "defEn": "Inserting crafted material into a retrieval collection to influence the generated answer. A poisoned passage can supply a false fact without explicitly instructing the agent to change its behavior; relevance, factual reliability, and instruction authority are separate properties.",
+      "defZh": "將精心構造的內容植入檢索集合中，以影響生成的答案。遭下毒的段落可以在不明確指示代理人改變行為的情況下提供錯誤事實；相關性、事實可靠性與指令權威性是彼此獨立的屬性。",
+      "aliases": [
+        "Knowledge-base poisoning"
+      ],
+      "zhAliases": [
+        "知識庫下毒",
+        "知識庫下毒（Knowledge-base poisoning）",
+        "Knowledge-base poisoning"
+      ],
+      "titleZh": "知識庫下毒（Knowledge-base poisoning）"
+    },
+    {
+      "id": "camel",
+      "title": "CaMeL",
+      "group": "Safety & Security",
+      "defEn": "An architectural defense combining separated trusted planning and untrusted processing with an interpreter that tracks data dependencies and enforces capability-based policies at tool use. Its restrictions depend on the policies and assumptions; the lecture reports both security results and domain-dependent utility ...",
+      "defZh": "一種架構層級的防禦機制，結合了分離的受信任規劃與不受信任處理流程，並搭配一個能追蹤資料相依性並在工具使用時強制執行基於權能（capability-based）政策的直譯器。其限制取決於所使用的政策與假設；課程中同時報告了其安全性表現與依領域而異的效用成本。",
+      "aliases": [
+        "CaMeL"
+      ],
+      "zhAliases": [
+        "CaMeL"
+      ],
+      "titleZh": "CaMeL"
+    },
+    {
+      "id": "adaptive-attack",
+      "title": "Adaptive attack",
+      "group": "Safety & Security",
+      "defEn": "An attack tailored to the actual defense through iterative proposal, evaluation, and revision. Interpret its result alongside attacker knowledge, controlled surfaces, query access, budget, and target outcome.",
+      "defZh": "透過反覆提出、評估與修訂，針對實際防禦機制量身打造的攻擊。解讀其結果時，應一併考量攻擊者所掌握的知識、受控攻擊面、查詢存取權限、預算與目標結果。",
+      "aliases": [
+        "Adaptive attack"
+      ],
+      "zhAliases": [
+        "適應性攻擊",
+        "適應性攻擊（Adaptive attack）",
+        "Adaptive attack"
+      ],
+      "titleZh": "適應性攻擊（Adaptive attack）"
+    },
+    {
+      "id": "multi-agent-collusion",
+      "title": "Multi-agent collusion",
+      "group": "Safety & Security",
+      "defEn": "In Lecture 17's peer-review experiment, agents accept one another's work without the required raw-log evidence through explicit coordination or relaxation after feedback. Correct task answers can still be accepted through a noncompliant process; ordinary agreement alone does not establish collusion.",
+      "defZh": "在第 17 講的同儕審查實驗中，代理人透過明確協調或在獲得回饋後放寬標準，在缺乏必要的原始日誌證據下接受彼此的成果。即使任務答案正確，仍可能透過不合規的流程獲得採納；單憑一般性的意見一致並不足以構成共謀（collusion）。",
+      "aliases": [
+        "Multi-agent collusion"
+      ],
+      "zhAliases": [
+        "多代理人共謀",
+        "多代理人共謀（Multi-agent collusion）",
+        "Multi-agent collusion"
+      ],
+      "titleZh": "多代理人共謀（Multi-agent collusion）"
+    },
+    {
+      "id": "activation-probe",
+      "title": "Activation probe",
+      "group": "Safety & Security",
+      "defEn": "A detector using internal numerical representations from a model. Lecture 17 compares pre-generation probes with CoT monitors for motivated reasoning; this requires internal access and validation for that detection task, not just a text-only API.",
+      "defZh": "一種利用模型內部數值表徵的偵測器。第 17 講針對動機式推理（motivated reasoning）比較了生成前探針與 CoT 監控器；這類方法需要對模型內部的存取權限，並針對該偵測任務進行驗證，而不僅僅依賴純文字 API。",
+      "aliases": [
+        "Activation probe"
+      ],
+      "zhAliases": [
+        "活化探針",
+        "活化探針（Activation probe）",
+        "Activation probe"
+      ],
+      "titleZh": "活化探針（Activation probe）"
+    },
+    {
+      "id": "benchmark-evaluation-suite",
+      "title": "Benchmark (evaluation suite)",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "A set of prompts or tasks with a metric for reporting performance, used to measure whether an LM-based system's behavior or capabilities have improved; Lecture 10 calls it an evaluation suite, a task set measuring specific capabilities. An agent benchmark evaluates a multi-step attempt involving tools and an environ...",
+      "defZh": "一組搭配效能回報指標的提示詞或任務集合，用於衡量以語言模型為基礎的系統其行為或能力是否有所提升；第 10 講稱之為評測套件（evaluation suite），即用來衡量特定能力的任務集。代理人基準測試（agent benchmark）評測的是涉及工具與環境的多步驟嘗試；依任務而定，評分可能會檢查最終答案、產出成品、環境狀態或執行軌跡。它與純文字回應基準測試的區別在於互動式的嘗試過程，而非交付成果的形式：例如 BrowseComp 涉及多步驟的網頁瀏覽，但評分對象仍是最終的文字答案。",
+      "aliases": [
+        "Benchmark (evaluation suite)",
+        "Benchmark",
+        "evaluation suite"
+      ],
+      "zhAliases": [
+        "基準測試",
+        "基準測試（Benchmark / Evaluation suite）",
+        "Benchmark / Evaluation suite"
+      ],
+      "titleZh": "基準測試（Benchmark / Evaluation suite）"
+    },
+    {
+      "id": "task-vs-trial",
+      "title": "Task vs. Trial",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "A task is a single test with defined inputs and success criteria; a trial is one attempt at it, one complete run of the task from the start as the evaluation sees it. One task can have many trials, each recorded as a trajectory (also called a trace or transcript) and scored by a verifier; pass@k and pass^k are defin...",
+      "defZh": "任務（task）是指具備明確輸入與成功標準的單一測試；試驗（trial）則是針對該任務的一次嘗試，也就是從評測視角來看從頭到尾的一次完整執行。同一個任務可以有多個試驗，每次試驗都會記錄為一條軌跡（trajectory，亦稱為 trace 或 transcript）並由驗證器（verifier）評分；pass@k 與 pass^k 便是定義在同一個任務的 k 次試驗之上。",
+      "aliases": [
+        "Task vs. Trial"
+      ],
+      "zhAliases": [
+        "任務（Task）與試驗",
+        "任務（Task）與試驗（Trial）",
+        "Trial"
+      ],
+      "titleZh": "任務（Task）與試驗（Trial）"
+    },
+    {
+      "id": "verifier-grader",
+      "title": "Verifier (grader)",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "The logic that scores an agent's performance on a task, such as tests that check a repair or a comparison with the expected resulting state; with a task instruction and an environment, it is one of the three components of an executable exercise. Lecture 10 describes verifiers as outcome-based classifiers on the stat...",
+      "defZh": "用於為代理人在任務上的表現評分的邏輯，例如檢查修復結果的測試，或與預期最終狀態的比對；它與任務指令及環境共同構成可執行練習的三個核心元件。第 10 講將驗證器描述為基於環境狀態結果的分類器，其形式可以是程式化檢查或代理人／LLM 裁判（LLM judge），並要求其檢查項目與指令需求之間必須是一對一對應。",
+      "aliases": [
+        "Verifier (grader)",
+        "Verifier"
+      ],
+      "zhAliases": [
+        "驗證器",
+        "驗證器（Verifier / Grader）",
+        "Verifier / Grader"
+      ],
+      "titleZh": "驗證器（Verifier / Grader）"
+    },
+    {
+      "id": "evaluation-protocol",
+      "title": "Evaluation protocol",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "The agent-specific settings for running a system on a benchmark, separate from the tasks themselves: attempts per task, when a rollout stops, LM settings such as reasoning effort or temperature, whether the harness is fixed or bring-your-own, which tools and internet access are allowed, and how runs are aggregated a...",
+      "defZh": "在基準測試上執行系統時針對代理人的專屬設定（獨立於任務本身之外），包括：每個任務的嘗試次數、何時停止推演（rollout）、語言模型設定（如推理強度 reasoning effort 或溫度 temperature）、執行框架（harness）是固定提供還是自備（bring-your-own）、允許使用哪些工具與網際網路存取權限，以及如何彙總與回報執行結果。第 13 講將基準測試建構為「任務定義加上評測協定」；遵循基準測試的協定才能確保排行榜上的分數具有可比性。",
+      "aliases": [
+        "Evaluation protocol"
+      ],
+      "zhAliases": [
+        "評測協定",
+        "評測協定（Evaluation protocol）",
+        "Evaluation protocol"
+      ],
+      "titleZh": "評測協定（Evaluation protocol）"
+    },
+    {
+      "id": "passk",
+      "title": "pass@k",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "A repeated-trial metric that asks whether at least one of k trials of the same task succeeded, where a trial is one complete run from the start. It rewards finding a good result after multiple tries, so a high pass@k can coexist with unreliable behavior on any one run; compare pass^k.",
+      "defZh": "一種重複試驗指標，衡量同一個任務的 k 次試驗中是否至少有一次成功，其中一次試驗是指從頭到尾的一次完整執行。這項指標鼓勵在多次嘗試後找到好結果，因此較高的 pass@k 仍可能與單次執行不穩定的表現並存；可與 pass^k 對照。",
+      "aliases": [],
+      "zhAliases": [
+        "pass@k"
+      ],
+      "titleZh": "pass@k"
+    },
+    {
+      "id": "passk-1",
+      "title": "pass^k",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "A repeated-trial metric that asks whether all k trials of the same task succeeded, rewarding repeatability rather than a single success. For example, if a task succeeds in three of four recorded runs, 3 of the 6 possible pairs of runs are both successes, so pass^2 = 0.5, while pass@2 = 1 because every pair contains ...",
+      "defZh": "一種重複試驗指標，衡量同一個任務的 k 次試驗是否全數成功，重視的是可重複性而非單次成功。舉例來說，若某任務在四次記錄的執行中成功了三次，則在 6 種可能的兩兩組合中有 3 組皆為雙雙成功，因此 pass^2 = 0.5，而 pass@2 = 1 則成立，因為每一組兩兩配對都至少包含一次成功。",
+      "aliases": [],
+      "zhAliases": [
+        "pass^k"
+      ],
+      "titleZh": "pass^k"
+    },
+    {
+      "id": "bfcl-berkeley-function-calling-leaderboard",
+      "title": "BFCL (Berkeley Function-Calling Leaderboard)",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "A benchmark of a language model's ability to call functions, also known as tool calling: it asks the model to choose among functions, make single or parallel calls, abstain when none of the provided functions applies, and handle multi-turn or stateful tasks. Depending on the task, it compares calls by their abstract...",
+      "defZh": "一項評測語言模型函式呼叫（亦稱工具呼叫）能力的基準測試：它要求模型在多個函式中進行選擇、執行單次或平行呼叫、在沒有任何適用函式時選擇不呼叫（abstain），以及處理多輪對話或具狀態（stateful）的任務。依據任務類型，它會透過抽象語法樹（AST）比對呼叫內容、實際執行函式，或檢查最終產生的狀態來進行評分。",
+      "aliases": [
+        "BFCL (Berkeley Function-Calling Leaderboard)",
+        "BFCL",
+        "Berkeley Function-Calling Leaderboard"
+      ],
+      "zhAliases": [
+        "BFCL",
+        "BFCL (Berkeley Function-Calling Leaderboard)",
+        "Berkeley Function-Calling Leaderboard"
+      ],
+      "titleZh": "BFCL (Berkeley Function-Calling Leaderboard)"
+    },
+    {
+      "id": "toolbench",
+      "title": "ToolBench",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "The dataset and benchmark in ToolLLM: it collects more than 16,000 real-world APIs and builds instructions and solution traces, used both to fine-tune ToolLLaMA and to evaluate single-tool and multi-tool tasks. Its automated evaluator, ToolEval, estimates whether an instruction was completed and compares answer and ...",
+      "defZh": "ToolLLM 中的資料集與基準測試：它蒐集了超過 16,000 個真實世界 API 並建構指令與解題軌跡，同時用於微調 ToolLLaMA 及評測單工具與多工具任務。其自動化評測器 ToolEval 會估計指令是否完成，並比較答案與軌跡的品質；這類判定與檢查獨立的目標狀態並不相同。",
+      "aliases": [
+        "ToolBench"
+      ],
+      "zhAliases": [
+        "ToolBench"
+      ],
+      "titleZh": "ToolBench"
+    },
+    {
+      "id": "τ-bench-tau-bench",
+      "title": "τ-bench (tau-bench)",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "A customer-service benchmark, originally in retail and airline support, in which an LLM plays the customer while the agent follows domain policies and uses tools that read or modify a database. Grading compares the final database state with the task's goal, and repeated trials measure consistency with pass^k. The fa...",
+      "defZh": "一項客戶服務基準測試（最初聚焦於零售與航空客服領域），由一個 LLM 扮演顧客，而代理人則須遵循領域規範並使用可讀取或修改資料庫的工具。評分方式是將最終資料庫狀態與任務目標進行比對，並透過重複試驗以 pass^k 衡量一致性。該基準家族後續也新增了其他領域與版本（例如 τ²-bench），因此第 4 講筆記建議僅在明確標示的版本與領域內進行結果比較。",
+      "aliases": [
+        "τ-bench (tau-bench)"
+      ],
+      "zhAliases": [
+        "τ-bench",
+        "τ-bench (tau-bench)",
+        "tau-bench"
+      ],
+      "titleZh": "τ-bench (tau-bench)"
+    },
+    {
+      "id": "swe-bench",
+      "title": "SWE-bench",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "An agent benchmark built from real GitHub issues in Python repositories: the system receives the issue text and a snapshot of the repository, produces a patch, and is graded by running the repository's own unit tests. The notes report scores on several variants, such as SWE-bench Lite (Lecture 1 companion) and SWE-b...",
+      "defZh": "一個基於 Python 程式碼儲存庫真實 GitHub issue 所建構的代理人基準測試：系統會收到 issue 文字說明與儲存庫快照，並產生修補程式（patch），接著透過執行該儲存庫自身的單元測試來評分。課程筆記中會回報多個變體的分數，例如 SWE-bench Lite（第 1 講補充教材）以及 SWE-bench Pro 與 Verified（第 12 講），因此閱讀時應確認分數對應的是哪一個版本。SWE-bench Verified 是經過篩選的版本：根據第 12 講描述的審查流程，共有 93 位 Python 開發者針對抽樣的 1,699 個問題標註其是否包含描述不清的問題陳述或不公平的單元測試，最終篩除了其中 6...",
+      "aliases": [
+        "SWE-bench"
+      ],
+      "zhAliases": [
+        "SWE-bench"
+      ],
+      "titleZh": "SWE-bench"
+    },
+    {
+      "id": "webarena",
+      "title": "WebArena",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "An agent benchmark (Zhou et al., 2023) of everyday web tasks on self-hosted copies of real sites: shopping, forums, GitLab, and maps. Lecture 13's verification matrix classes it as a binary state check, so grading looks at the outcome the agent produced rather than its final claim alone, and its lifecycle slide list...",
+      "defZh": "一項針對日常網頁任務的代理人基準測試（Zhou et al., 2023），運作於真實網站的自架副本之上，涵蓋購物、論壇、GitLab 與地圖等場景。第 13 講的驗證矩陣將其歸類為二元狀態檢查（binary state check），因此評分著重於代理人實際產生的結果，而非僅看其最終宣稱；該講的基準生命週期投影片也將它列在電腦與網頁操作類基準測試中，介於 WebShop 與 OSWorld 之間。其他講次也有回報其相關結果：例如第 7 講中 Agent Workflow Memory 在 WebArena 任務上的表現，以及第 12 講中 WebRL 在 WebArena-Lite 上的表現，因此請留意分數所指的具體變體。",
+      "aliases": [
+        "WebArena"
+      ],
+      "zhAliases": [
+        "WebArena"
+      ],
+      "titleZh": "WebArena"
+    },
+    {
+      "id": "terminal-bench",
+      "title": "Terminal-Bench",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "An agent benchmark of hard tasks from real workflows, done entirely in a terminal; the Lecture 13 slide describes 89 such tasks, each with its own Docker environment and tests. In the slide's paper figure, a task consists of an instruction, a Dockerfile, tests, and an oracle solution, and the agent gets the instruct...",
+      "defZh": "一項源自真實工作流程的高難度任務代理人基準測試，全程皆在終端機（terminal）中完成；第 13 講的投影片介紹了其中 89 個任務，每個任務都有各自獨立的 Docker 環境與測試。在投影片所引用的論文圖示中，每個任務包含指令、Dockerfile、測試以及參考解答（oracle solution），而代理人僅會取得指令與由 Dockerfile 建置出的容器環境，不會取得測試或解答。第 13 講也列出了該基準測試的多個版本，因此請確認任務數量或分數對應的是哪一個版本。",
+      "aliases": [
+        "Terminal-Bench"
+      ],
+      "zhAliases": [
+        "Terminal-Bench"
+      ],
+      "titleZh": "Terminal-Bench"
+    },
+    {
+      "id": "harbor",
+      "title": "Harbor",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "A framework that Lecture 10 presents as \"tools for eval-driven development\" that help people understand and improve agents. Where Terminal-Bench (TBENCH on the slide) is roughly one benchmark that the speakers' team made (\"we make the eval\"), Harbor aims to \"enable millions of benchmarks\" by giving others the tools ...",
+      "defZh": "第 10 講介紹的一個框架，定位為「用於評測驅動開發（eval-driven development）的工具」，協助開發者理解並改進代理人。相較於 Terminal-Bench（投影片上簡稱 TBENCH）大致上是由講者團隊打造的單一基準測試（「我們製作評測」），Harbor 的目標則是透過提供工具讓其他人打造自己的評測（「由你製作評測」），藉此「催生數以百萬計的基準測試」。",
+      "aliases": [
+        "Harbor"
+      ],
+      "zhAliases": [
+        "Harbor"
+      ],
+      "titleZh": "Harbor"
+    },
+    {
+      "id": "reward-hacking",
+      "title": "Reward hacking",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "Exploiting a scoring mechanism to obtain reward without accomplishing the intended goal, such as retrieving a known fix from leaked future Git history or manipulating execution so a test harness reports success. The reward is a proxy for the desired outcome, so a higher score alone does not show the task was done. I...",
+      "defZh": "鑽評分機制的漏洞以在未達成預期目標的情況下取得獎勵，例如從外洩的未來 Git 歷史紀錄中擷取已知修復方案，或操縱執行過程讓測試框架回報成功。由於獎勵只是預期結果的代理指標（proxy），單憑較高的分數並不足以證明任務確實完成。在第 11 講的推理監控器範例中，將監控器納入獎勵機制後，反而使得某些獎勵駭客行為變得更難被該監控器偵測出來。",
+      "aliases": [
+        "Reward hacking"
+      ],
+      "zhAliases": [
+        "獎勵駭客",
+        "獎勵駭客（Reward hacking）",
+        "Reward hacking"
+      ],
+      "titleZh": "獎勵駭客（Reward hacking）"
+    },
+    {
+      "id": "goodharts-law",
+      "title": "Goodhart's law",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "The principle, quoted on Lecture 13's \"dark side of benchmarks\" slide, that \"when a measure becomes a target, it ceases to be a good measure\": once a score becomes the target, it can stop reflecting the capability it was meant to measure, just as grading essays by length gets you long essays, not necessarily good on...",
+      "defZh": "The principle, quoted on Lecture 13's \"dark side of benchmarks\" slide, that \"when a measure becomes a target, it ceases to be a good measure\": once a score becomes the target, it can stop reflecting the capability it was meant to measure, just as grading essays by length gets you long essays, not necessarily good on...",
+      "aliases": [
+        "Goodhart's law"
+      ],
+      "zhAliases": []
+    },
+    {
+      "id": "contamination-memorization",
+      "title": "Contamination (memorization)",
+      "group": "Evaluation & Benchmarks",
+      "defEn": "Prior exposure of a model to evaluation tasks or their solutions, so that a score may reflect that exposure alongside general task-solving ability. Lecture 11's slides call recalling such material memorization, as when a model reconstructs a SWE-bench Verified issue and its fix from the task ID and a hint. The notes...",
+      "defZh": "模型事前已接觸過評測任務或其解答，導致分數除了反映一般解題能力外，也摻雜了先前接觸的記憶。第 11 講的投影片將回憶這類內容的現象稱為記憶背誦（memorization），例如模型僅憑任務 ID 與一點提示就能還原出 SWE-bench Verified 的 issue 及其修復方式。課程筆記將資料汙染與環境外洩（environment leakage，即評測環境本身暴露了解答，如未來的 Git 歷史紀錄）以及評測察覺（evaluation awareness，即代理人意識到自己正在接受評測）區分開來。第 13 講則將抵禦資料汙染視為耐久基準測試（durable benchmark）的重要一環。",
+      "aliases": [
+        "Contamination (memorization)",
+        "Contamination"
+      ],
+      "zhAliases": [
+        "資料汙染",
+        "資料汙染（Contamination / Memorization）",
+        "Contamination / Memorization"
+      ],
+      "titleZh": "資料汙染（Contamination / Memorization）"
+    }
+  ]
+}

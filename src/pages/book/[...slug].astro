@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import ReaderLayout from "../../layouts/ReaderLayout.astro";
 import sourceIndex from "../../content/source-index.json";
 import type { DocumentRecord } from "../../lib/reader";
-import { hasTranslation, getTranslationUrl } from "../../lib/translations.server";
+import { hasTranslation, getTranslationTitleZh } from "../../lib/translations.server";
 
 export async function getStaticPaths() {
   const entries = await getCollection("wiki");
@@ -32,8 +32,17 @@ const currentIndex = sourceRecord.findIndex((item) => item.id === record.id);
 const previousRecord = currentIndex > 0 ? sourceRecord[currentIndex - 1] : undefined;
 const nextRecord = currentIndex >= 0 ? sourceRecord[currentIndex + 1] : undefined;
 const isAlreadyChinese = record.id === "README.zh-TW.md";
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 const translationAvailable = !isAlreadyChinese && hasTranslation(record.route);
-const translationUrl = getTranslationUrl(record.route);
+const titleZh = !isAlreadyChinese && translationAvailable ? getTranslationTitleZh(record.route) : undefined;
+function localizeReadingTime(value: string) {
+  return value
+    .replace(/\.$/, "")
+    .trim()
+    .replace(/about\s+/i, "約 ")
+    .replace(/(\d+)\s*minutes?/i, "$1 分鐘");
+}
+const cleanReadingTime = localizeReadingTime(record.readingTime);
 ---
 
 <ReaderLayout
@@ -41,7 +50,9 @@ const translationUrl = getTranslationUrl(record.route);
   activeRoute={record.route}
   showTranslateToggle={!isAlreadyChinese}
   translationAvailable={translationAvailable}
+  variant="reader"
 >
+  <div class="reading-progress" data-reading-progress aria-hidden="true"><span></span></div>
   <article
     class="reader-article"
     data-reader-article
@@ -49,43 +60,71 @@ const translationUrl = getTranslationUrl(record.route);
     data-reader-title={readingHeading}
     data-reader-type={docType}
     data-translation-available={translationAvailable ? "true" : "false"}
-    data-translation-url={translationUrl}
     data-source-id={record.id}
-    data-pagefind-body
   >
-    <details class="mobile-toc">
-      <summary>本章</summary>
-      <nav aria-label="本頁大綱">
-        {tocHeadings.length > 0 ? (
-          <ul>{tocHeadings.map((heading) => <li class:list={{ "toc-subheading": heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
-        ) : <p class="toc-empty">本頁沒有章節標題</p>}
-      </nav>
-    </details>
     <div class="article-context">
       <span>{record.category === "lectures" ? "課堂導讀" : record.category === "concepts" ? "核心概念" : record.category === "field-notes" ? "實務筆記" : record.category === "examples" ? "範例" : "參考資料"}</span>
       {record.courseCode && <span>{`Lecture ${record.courseCode}`}</span>}
-      {record.readingTime && <span>{record.readingTime}</span>}
-      <a href={record.sourceUrl} rel="noreferrer">GitHub 原文</a>
+      {cleanReadingTime && <span>{cleanReadingTime}</span>}
+      <a class="article-source-link" href={record.sourceUrl} rel="noreferrer">GitHub 原文</a>
     </div>
-    <h1>{readingHeading}</h1>
-    {translationAvailable && <p class="article-context">繁體中文譯文由本站以 AI 輔助翻譯上游共筆。</p>}
+    <h1 class:list={{ "has-bilingual-title": Boolean(titleZh) }}>{readingHeading}</h1>
+    {titleZh && <p class="bilingual-zh bilingual-zh-h1" lang="zh-Hant" data-bilingual-title>{titleZh}</p>}
+    {translationAvailable && <p class="translation-credit">繁體中文譯文由本站以 AI 輔助翻譯上游共筆。</p>}
     <div class="translate-notice" data-translate-notice hidden role="status" aria-live="polite"></div>
-    <p class="resume-notice" data-return-notice hidden>
+    <p class="resume-notice" data-return-notice hidden role="status" aria-live="polite">
       <span data-return-text></span>
-      <a data-return-link href="/">回到上次閱讀的位置</a>
+      <a data-return-link href={`${baseUrl}/`}>回到上次閱讀的位置</a>
       <button type="button" data-set-resume>以本頁作為續讀位置</button>
     </p>
-    <div class="reader-prose" lang={record.id === "README.zh-TW.md" ? "zh-Hant" : "en"}><Content /></div>
+    {tocHeadings.length > 0 && (
+      <details class="mobile-toc">
+        <summary>
+          <span>本頁大綱（{tocHeadings.length}）</span>
+          <svg class="mobile-toc-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="m4.5 6 3.5 4 3.5-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+        <nav aria-label="本頁大綱">
+          <ul>{tocHeadings.map((heading) => <li class:list={{ "toc-subheading": heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+        </nav>
+      </details>
+    )}
+    <div class="reader-prose" lang={record.id === "README.zh-TW.md" ? "zh-Hant" : "en"} data-pagefind-body><Content /></div>
     <nav class="chapter-pagination" aria-label="前後文章">
-      {previousRecord ? <a href={previousRecord.route}><span>上一篇</span><strong>{previousRecord.title}</strong></a> : <span></span>}
-      {nextRecord ? <a href={nextRecord.route}><span>下一篇</span><strong>{nextRecord.title}</strong></a> : <a href="/book/index/"><span>全書目錄</span><strong>回到索引</strong></a>}
+      {previousRecord ? <a href={`${baseUrl}${previousRecord.route}`}><span>上一篇</span><strong>{previousRecord.title}</strong></a> : <span aria-hidden="true"></span>}
+      {nextRecord ? <a href={`${baseUrl}${nextRecord.route}`}><span>下一篇</span><strong>{nextRecord.title}</strong></a> : <a href={`${baseUrl}/book/index/`}><span>全書目錄</span><strong>回到索引</strong></a>}
     </nav>
   </article>
-  <nav slot="right-rail" class="toc-panel">
-    <h2>本頁大綱</h2>
+  {tocHeadings.length > 0 && (
+    <>
+      <button class="toc-fab" type="button" data-toc-fab aria-haspopup="dialog" aria-controls="toc-dialog">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h10M3.5 5h.01M3.5 10h.01M3.5 15h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>本頁大綱</span>
+      </button>
+      <dialog class="toc-dialog" id="toc-dialog" data-toc-dialog aria-labelledby="toc-dialog-title">
+        <div class="toc-dialog-head">
+          <h2 id="toc-dialog-title">本頁大綱</h2>
+          <button type="button" class="icon-button" data-close-toc aria-label="關閉本頁大綱">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <nav aria-label="本頁大綱">
+          <ul>{tocHeadings.map((heading) => <li class:list={{ "toc-subheading": heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+        </nav>
+      </dialog>
+    </>
+  )}
+  <nav slot="right-rail" class="toc-panel" aria-labelledby="toc-panel-heading">
+    <h2 id="toc-panel-heading">本頁大綱</h2>
     {tocHeadings.length > 0 ? (
       <ul>{tocHeadings.map((heading) => <li class:list={{ "toc-subheading": heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
     ) : <p class="toc-empty">本頁沒有章節標題</p>}
-    <a class="source-link" href={record.sourceUrl} rel="noreferrer">在 GitHub 閱讀原文 <span aria-hidden="true">↗</span></a>
+    <a class="source-link" href={record.sourceUrl} rel="noreferrer">
+      <span>在 GitHub 閱讀原文</span>
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+        <path d="M5.5 3.5h7v7M12.5 3.5l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
   </nav>
 </ReaderLayout>

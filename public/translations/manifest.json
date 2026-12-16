@@ -1,26 +1,1439 @@
 {
   "version": 1,
   "sourceCommit": "c9d6eb78ffd734813d0eb283cf7623cbb5deeb2f",
-  "generatedAt": "2026-12-12T07:19:04.005Z",
-  "translatedCount": 6,
+  "generatedAt": "2026-12-15T17:04:28.544Z",
+  "translatedCount": 182,
   "totalDocuments": 182,
   "documents": [
+    {
+      "id": "AGENTS.md",
+      "route": "/book/agents/",
+      "titleEn": "Repository guidance for agents",
+      "titleZh": "給 Agent 的專案指引",
+      "translatedSegments": 8,
+      "totalSegments": 8,
+      "complete": true
+    },
+    {
+      "id": "CODE_OF_CONDUCT.md",
+      "route": "/book/code_of_conduct/",
+      "titleEn": "Code of conduct",
+      "titleZh": "行為準則",
+      "translatedSegments": 18,
+      "totalSegments": 18,
+      "complete": true
+    },
+    {
+      "id": "concepts/adaptive-attacks-and-safety-evaluation.md",
+      "route": "/book/concepts/adaptive-attacks-and-safety-evaluation/",
+      "titleEn": "Adaptive attacks and safety evaluation",
+      "titleZh": "適應性攻擊與安全性評估",
+      "translatedSegments": 19,
+      "totalSegments": 19,
+      "complete": true
+    },
+    {
+      "id": "concepts/agent-communication-and-delegation.md",
+      "route": "/book/concepts/agent-communication-and-delegation/",
+      "titleEn": "Agent communication and delegation",
+      "titleZh": "代理溝通與委派",
+      "translatedSegments": 26,
+      "totalSegments": 26,
+      "complete": true
+    },
+    {
+      "id": "concepts/agent-computer-interfaces-for-coding.md",
+      "route": "/book/concepts/agent-computer-interfaces-for-coding/",
+      "titleEn": "Agent-computer interfaces for coding",
+      "titleZh": "程式撰寫代理人與電腦互動的介面",
+      "translatedSegments": 18,
+      "totalSegments": 18,
+      "complete": true
+    },
+    {
+      "id": "concepts/agent-driven-optimization-loops.md",
+      "route": "/book/concepts/agent-driven-optimization-loops/",
+      "titleEn": "Agent-driven optimization loops",
+      "titleZh": "由代理驅動的最佳化循環",
+      "translatedSegments": 32,
+      "totalSegments": 32,
+      "complete": true
+    },
+    {
+      "id": "concepts/agent-harness-design.md",
+      "route": "/book/concepts/agent-harness-design/",
+      "titleEn": "Agent harness design",
+      "titleZh": "代理 Harness 設計",
+      "translatedSegments": 35,
+      "totalSegments": 35,
+      "complete": true
+    },
+    {
+      "id": "concepts/agent-memory-types-and-representations.md",
+      "route": "/book/concepts/agent-memory-types-and-representations/",
+      "titleEn": "Agent memory types and representations",
+      "titleZh": "代理的記憶類型與表徵",
+      "translatedSegments": 31,
+      "totalSegments": 31,
+      "complete": true
+    },
+    {
+      "id": "concepts/agent-threat-modeling.md",
+      "route": "/book/concepts/agent-threat-modeling/",
+      "titleEn": "Agent threat modeling",
+      "titleZh": "代理人威脅建模",
+      "translatedSegments": 21,
+      "totalSegments": 21,
+      "complete": true
+    },
+    {
+      "id": "concepts/agent-trajectories-and-loss-masking.md",
+      "route": "/book/concepts/agent-trajectories-and-loss-masking/",
+      "titleEn": "Agent trajectories and loss masking",
+      "titleZh": "代理軌跡與損失遮罩",
+      "translatedSegments": 50,
+      "totalSegments": 50,
+      "complete": true
+    },
+    {
+      "id": "concepts/agentic-retrieval-and-stopping.md",
+      "route": "/book/concepts/agentic-retrieval-and-stopping/",
+      "titleEn": "Agentic retrieval and stopping",
+      "titleZh": "代理人式檢索與停止時機",
+      "translatedSegments": 8,
+      "totalSegments": 8,
+      "complete": true
+    },
+    {
+      "id": "concepts/always-on-agent-architecture.md",
+      "route": "/book/concepts/always-on-agent-architecture/",
+      "titleEn": "Always-on agent architecture",
+      "titleZh": "常駐型代理人架構",
+      "translatedSegments": 7,
+      "totalSegments": 7,
+      "complete": true
+    },
+    {
+      "id": "concepts/appropriate-use-of-personal-memory.md",
+      "route": "/book/concepts/appropriate-use-of-personal-memory/",
+      "titleEn": "Appropriate use of personal memory",
+      "titleZh": "適當使用個人記憶",
+      "translatedSegments": 30,
+      "totalSegments": 30,
+      "complete": true
+    },
+    {
+      "id": "concepts/attention-and-usable-context.md",
+      "route": "/book/concepts/attention-and-usable-context/",
+      "titleEn": "Attention and usable context",
+      "titleZh": "注意力機制與可用上下文",
+      "translatedSegments": 17,
+      "totalSegments": 17,
+      "complete": true
+    },
+    {
+      "id": "concepts/benchmark-quality-and-lifecycle.md",
+      "route": "/book/concepts/benchmark-quality-and-lifecycle/",
+      "titleEn": "Benchmark quality and lifecycle",
+      "titleZh": "基準測試的品質與生命週期",
+      "translatedSegments": 30,
+      "totalSegments": 30,
+      "complete": true
+    },
+    {
+      "id": "concepts/benchmark-tasks-and-evaluation-protocols.md",
+      "route": "/book/concepts/benchmark-tasks-and-evaluation-protocols/",
+      "titleEn": "Benchmark tasks and evaluation protocols",
+      "titleZh": "基準測試任務與評估流程",
+      "translatedSegments": 31,
+      "totalSegments": 31,
+      "complete": true
+    },
+    {
+      "id": "concepts/context-engineering.md",
+      "route": "/book/concepts/context-engineering/",
+      "titleEn": "Context engineering for agents",
+      "titleZh": "代理人的上下文工程",
+      "translatedSegments": 19,
+      "totalSegments": 19,
+      "complete": true
+    },
+    {
+      "id": "concepts/control-flow-and-data-flow-defenses.md",
+      "route": "/book/concepts/control-flow-and-data-flow-defenses/",
+      "titleEn": "Control-flow and data-flow defenses",
+      "titleZh": "控制流程與資料流程防禦",
+      "translatedSegments": 25,
+      "totalSegments": 25,
+      "complete": true
+    },
+    {
+      "id": "concepts/data-curation-scale-and-diversity.md",
+      "route": "/book/concepts/data-curation-scale-and-diversity/",
+      "titleEn": "Data curation, scale, and diversity",
+      "titleZh": "資料整理、規模與多樣性",
+      "translatedSegments": 30,
+      "totalSegments": 30,
+      "complete": true
+    },
+    {
+      "id": "concepts/decoding-strategy-history.md",
+      "route": "/book/concepts/decoding-strategy-history/",
+      "titleEn": "Decoding strategy history: from beam search to nucleus sampling",
+      "titleZh": "解碼策略演進：從 Beam Search 到 Nucleus Sampling",
+      "translatedSegments": 34,
+      "totalSegments": 34,
+      "complete": true
+    },
+    {
+      "id": "concepts/distillation-and-on-policy-learning.md",
+      "route": "/book/concepts/distillation-and-on-policy-learning/",
+      "titleEn": "Distillation and on-policy learning",
+      "titleZh": "蒸餾與同策略學習",
+      "translatedSegments": 27,
+      "totalSegments": 27,
+      "complete": true
+    },
+    {
+      "id": "concepts/durable-execution-and-retries.md",
+      "route": "/book/concepts/durable-execution-and-retries/",
+      "titleEn": "Durable execution and retries",
+      "titleZh": "持久執行與重試",
+      "translatedSegments": 15,
+      "totalSegments": 15,
+      "complete": true
+    },
+    {
+      "id": "concepts/encoder-decoder-architecture-history.md",
+      "route": "/book/concepts/encoder-decoder-architecture-history/",
+      "titleEn": "From n-gram lookup to decoder-only Transformers",
+      "titleZh": "從 n-gram 查表到僅解碼器 Transformer",
+      "translatedSegments": 80,
+      "totalSegments": 80,
+      "complete": true
+    },
+    {
+      "id": "concepts/evaluating-long-running-agents.md",
+      "route": "/book/concepts/evaluating-long-running-agents/",
+      "titleEn": "Evaluating long-running agent tasks",
+      "titleZh": "評估長時間執行的代理任務",
+      "translatedSegments": 46,
+      "totalSegments": 46,
+      "complete": true
+    },
+    {
+      "id": "concepts/evaluating-proactive-assistance.md",
+      "route": "/book/concepts/evaluating-proactive-assistance/",
+      "titleEn": "Evaluating proactive assistance",
+      "titleZh": "評估主動式協助",
+      "translatedSegments": 17,
+      "totalSegments": 17,
+      "complete": true
+    },
+    {
+      "id": "concepts/evaluating-tool-use.md",
+      "route": "/book/concepts/evaluating-tool-use/",
+      "titleEn": "Evaluating tool use",
+      "titleZh": "評估工具使用",
+      "translatedSegments": 38,
+      "totalSegments": 38,
+      "complete": true
+    },
+    {
+      "id": "concepts/evaluation-contamination-and-awareness.md",
+      "route": "/book/concepts/evaluation-contamination-and-awareness/",
+      "titleEn": "Evaluation contamination and awareness",
+      "titleZh": "評估資料污染與辨識基準測試",
+      "translatedSegments": 32,
+      "totalSegments": 32,
+      "complete": true
+    },
+    {
+      "id": "concepts/evaluation-uncertainty-and-cost.md",
+      "route": "/book/concepts/evaluation-uncertainty-and-cost/",
+      "titleEn": "Evaluation uncertainty and cost",
+      "titleZh": "評估的不確定性與成本",
+      "translatedSegments": 40,
+      "totalSegments": 40,
+      "complete": true
+    },
+    {
+      "id": "concepts/execution-based-evaluation-of-code.md",
+      "route": "/book/concepts/execution-based-evaluation-of-code/",
+      "titleEn": "Execution-based evaluation of code",
+      "titleZh": "以執行結果評估程式碼",
+      "translatedSegments": 21,
+      "totalSegments": 21,
+      "complete": true
+    },
+    {
+      "id": "concepts/feedback-grounded-revision.md",
+      "route": "/book/concepts/feedback-grounded-revision/",
+      "titleEn": "Feedback-grounded revision",
+      "titleZh": "以回饋為依據的修訂",
+      "translatedSegments": 30,
+      "totalSegments": 30,
+      "complete": true
+    },
+    {
+      "id": "concepts/few-shot-demonstrations-and-bootstrapping.md",
+      "route": "/book/concepts/few-shot-demonstrations-and-bootstrapping/",
+      "titleEn": "Few-shot demonstrations and bootstrapping",
+      "titleZh": "少樣本示範與自舉",
+      "translatedSegments": 17,
+      "totalSegments": 17,
+      "complete": true
+    },
+    {
+      "id": "concepts/forward-and-backward-pass.md",
+      "route": "/book/concepts/forward-and-backward-pass/",
+      "titleEn": "Forward pass and backward pass in training",
+      "titleZh": "訓練中的前向傳播與反向傳播",
+      "translatedSegments": 28,
+      "totalSegments": 28,
+      "complete": true
+    },
+    {
+      "id": "concepts/grader-design-and-evidence.md",
+      "route": "/book/concepts/grader-design-and-evidence/",
+      "titleEn": "Grader design and evidence",
+      "titleZh": "評分器設計與證據",
+      "translatedSegments": 39,
+      "totalSegments": 39,
+      "complete": true
+    },
+    {
+      "id": "concepts/inference-time-scaling.md",
+      "route": "/book/concepts/inference-time-scaling/",
+      "titleEn": "Inference-time scaling",
+      "titleZh": "推論時擴展",
+      "translatedSegments": 22,
+      "totalSegments": 22,
+      "complete": true
+    },
+    {
+      "id": "concepts/judge-biases-and-validation.md",
+      "route": "/book/concepts/judge-biases-and-validation/",
+      "titleEn": "Judge biases and validation",
+      "titleZh": "評審偏誤與驗證",
+      "translatedSegments": 32,
+      "totalSegments": 32,
+      "complete": true
+    },
+    {
+      "id": "concepts/learning-and-reusing-procedures.md",
+      "route": "/book/concepts/learning-and-reusing-procedures/",
+      "titleEn": "Learning and reusing procedures",
+      "titleZh": "學習與重用程序",
+      "translatedSegments": 22,
+      "totalSegments": 22,
+      "complete": true
+    },
+    {
+      "id": "concepts/learning-and-selecting-tools.md",
+      "route": "/book/concepts/learning-and-selecting-tools/",
+      "titleEn": "Learning and selecting tools",
+      "titleZh": "學習工具用法與工具選擇",
+      "translatedSegments": 18,
+      "totalSegments": 18,
+      "complete": true
+    },
+    {
+      "id": "concepts/learning-from-failed-trajectories.md",
+      "route": "/book/concepts/learning-from-failed-trajectories/",
+      "titleEn": "Learning from failed trajectories",
+      "titleZh": "從失敗的執行軌跡中學習",
+      "translatedSegments": 24,
+      "totalSegments": 24,
+      "complete": true
+    },
+    {
+      "id": "concepts/lexical-dense-and-hybrid-retrieval.md",
+      "route": "/book/concepts/lexical-dense-and-hybrid-retrieval/",
+      "titleEn": "Lexical, dense, and hybrid retrieval",
+      "titleZh": "詞彙式、密集式與混合檢索",
+      "translatedSegments": 23,
+      "totalSegments": 23,
+      "complete": true
+    },
+    {
+      "id": "concepts/lm-programs-and-optimization.md",
+      "route": "/book/concepts/lm-programs-and-optimization/",
+      "titleEn": "LM programs and metric-driven optimization",
+      "titleZh": "語言模型程式與指標導向最佳化",
+      "translatedSegments": 40,
+      "totalSegments": 40,
+      "complete": true
+    },
+    {
+      "id": "concepts/memory-updates-and-forgetting.md",
+      "route": "/book/concepts/memory-updates-and-forgetting/",
+      "titleEn": "Memory updates and forgetting",
+      "titleZh": "記憶更新與遺忘",
+      "translatedSegments": 24,
+      "totalSegments": 24,
+      "complete": true
+    },
+    {
+      "id": "concepts/mixed-initiative-interaction-and-interruption-timing.md",
+      "route": "/book/concepts/mixed-initiative-interaction-and-interruption-timing/",
+      "titleEn": "Mixed-initiative interaction and interruption timing",
+      "titleZh": "混合主動式互動與打斷時機",
+      "translatedSegments": 7,
+      "totalSegments": 7,
+      "complete": true
+    },
+    {
+      "id": "concepts/model-based-judging.md",
+      "route": "/book/concepts/model-based-judging/",
+      "titleEn": "Model-based judging",
+      "titleZh": "模型評審",
+      "translatedSegments": 36,
+      "totalSegments": 36,
+      "complete": true
+    },
+    {
+      "id": "concepts/multi-agent-collusion-and-verification.md",
+      "route": "/book/concepts/multi-agent-collusion-and-verification/",
+      "titleEn": "Multi-agent collusion and verification",
+      "titleZh": "多代理人串通與驗證",
+      "translatedSegments": 20,
+      "totalSegments": 20,
+      "complete": true
+    },
+    {
+      "id": "concepts/multi-agent-coordination-failures.md",
+      "route": "/book/concepts/multi-agent-coordination-failures/",
+      "titleEn": "Multi-agent coordination failures",
+      "titleZh": "多代理協調失敗",
+      "translatedSegments": 31,
+      "totalSegments": 31,
+      "complete": true
+    },
+    {
+      "id": "concepts/multi-agent-orchestration.md",
+      "route": "/book/concepts/multi-agent-orchestration/",
+      "titleEn": "Multi-agent orchestration",
+      "titleZh": "多代理協作編排",
+      "translatedSegments": 25,
+      "totalSegments": 25,
+      "complete": true
+    },
+    {
+      "id": "concepts/next-action-prediction.md",
+      "route": "/book/concepts/next-action-prediction/",
+      "titleEn": "Next-action prediction",
+      "titleZh": "下一步行動預測",
+      "translatedSegments": 7,
+      "totalSegments": 7,
+      "complete": true
+    },
+    {
+      "id": "concepts/observations-and-inferred-memories.md",
+      "route": "/book/concepts/observations-and-inferred-memories/",
+      "titleEn": "Observations and inferred memories",
+      "titleZh": "觀察與推論出的記憶",
+      "translatedSegments": 26,
+      "totalSegments": 26,
+      "complete": true
+    },
+    {
+      "id": "concepts/prefill-decode-and-kv-cache.md",
+      "route": "/book/concepts/prefill-decode-and-kv-cache/",
+      "titleEn": "Prefill, decode, and the KV cache",
+      "titleZh": "Prefill、decode 與 KV cache",
+      "translatedSegments": 15,
+      "totalSegments": 15,
+      "complete": true
+    },
+    {
+      "id": "concepts/prompt-injection-and-trust-boundaries.md",
+      "route": "/book/concepts/prompt-injection-and-trust-boundaries/",
+      "titleEn": "Prompt injection and trust boundaries",
+      "titleZh": "提示詞注入與信任邊界",
+      "translatedSegments": 21,
+      "totalSegments": 21,
+      "complete": true
+    },
+    {
+      "id": "concepts/README.md",
+      "route": "/book/concepts/",
+      "titleEn": "Concepts",
+      "titleZh": "概念",
+      "translatedSegments": 6,
+      "totalSegments": 6,
+      "complete": true
+    },
+    {
+      "id": "concepts/reflective-prompt-optimization.md",
+      "route": "/book/concepts/reflective-prompt-optimization/",
+      "titleEn": "Reflective prompt optimization",
+      "titleZh": "反思式提示最佳化",
+      "translatedSegments": 23,
+      "totalSegments": 23,
+      "complete": true
+    },
+    {
+      "id": "concepts/repeated-trial-success-and-consistency.md",
+      "route": "/book/concepts/repeated-trial-success-and-consistency/",
+      "titleEn": "Repeated-trial success and consistency",
+      "titleZh": "多次試驗的成功率與一致性",
+      "translatedSegments": 24,
+      "totalSegments": 24,
+      "complete": true
+    },
+    {
+      "id": "concepts/reproducible-and-honest-evaluation.md",
+      "route": "/book/concepts/reproducible-and-honest-evaluation/",
+      "titleEn": "Reproducible and honest evaluation",
+      "titleZh": "可重現且誠實的評估",
+      "translatedSegments": 27,
+      "totalSegments": 27,
+      "complete": true
+    },
+    {
+      "id": "concepts/retrieval-evaluation-and-grounding.md",
+      "route": "/book/concepts/retrieval-evaluation-and-grounding/",
+      "titleEn": "Retrieval evaluation and answer grounding",
+      "titleZh": "檢索評估與答案的證據支持",
+      "translatedSegments": 20,
+      "totalSegments": 20,
+      "complete": true
+    },
+    {
+      "id": "concepts/retrieval-units-and-indexing.md",
+      "route": "/book/concepts/retrieval-units-and-indexing/",
+      "titleEn": "Retrieval units and indexing",
+      "titleZh": "檢索單位與索引",
+      "translatedSegments": 19,
+      "totalSegments": 19,
+      "complete": true
+    },
+    {
+      "id": "concepts/reward-hacking-and-proxy-objectives.md",
+      "route": "/book/concepts/reward-hacking-and-proxy-objectives/",
+      "titleEn": "Reward hacking and proxy objectives",
+      "titleZh": "鑽獎勵機制的漏洞與替代目標",
+      "translatedSegments": 31,
+      "totalSegments": 31,
+      "complete": true
+    },
+    {
+      "id": "concepts/rewards-and-relative-advantages.md",
+      "route": "/book/concepts/rewards-and-relative-advantages/",
+      "titleEn": "Rewards and relative advantages",
+      "titleZh": "獎勵與相對優勢",
+      "translatedSegments": 25,
+      "totalSegments": 25,
+      "complete": true
+    },
+    {
+      "id": "concepts/runtime-monitoring-and-oversight.md",
+      "route": "/book/concepts/runtime-monitoring-and-oversight/",
+      "titleEn": "Runtime monitoring and oversight",
+      "titleZh": "執行期間監控與監督",
+      "translatedSegments": 23,
+      "totalSegments": 23,
+      "complete": true
+    },
+    {
+      "id": "concepts/self-improving-systems.md",
+      "route": "/book/concepts/self-improving-systems/",
+      "titleEn": "Self-improving systems",
+      "titleZh": "自我改進系統",
+      "translatedSegments": 91,
+      "totalSegments": 91,
+      "complete": true
+    },
+    {
+      "id": "concepts/shared-state-and-task-ownership.md",
+      "route": "/book/concepts/shared-state-and-task-ownership/",
+      "titleEn": "Shared state and task ownership",
+      "titleZh": "共享狀態與任務負責權",
+      "translatedSegments": 24,
+      "totalSegments": 24,
+      "complete": true
+    },
+    {
+      "id": "concepts/stored-history-and-model-context.md",
+      "route": "/book/concepts/stored-history-and-model-context/",
+      "titleEn": "Stored history and model context",
+      "titleZh": "儲存的歷史紀錄與模型上下文",
+      "translatedSegments": 28,
+      "totalSegments": 28,
+      "complete": true
+    },
+    {
+      "id": "concepts/structured-output-and-validation.md",
+      "route": "/book/concepts/structured-output-and-validation/",
+      "titleEn": "Structured output and validation",
+      "titleZh": "結構化輸出與驗證",
+      "translatedSegments": 21,
+      "totalSegments": 21,
+      "complete": true
+    },
+    {
+      "id": "concepts/synthetic-demonstrations-and-data-provenance.md",
+      "route": "/book/concepts/synthetic-demonstrations-and-data-provenance/",
+      "titleEn": "Synthetic demonstrations and data provenance",
+      "titleZh": "合成示範與資料溯源",
+      "translatedSegments": 30,
+      "totalSegments": 30,
+      "complete": true
+    },
+    {
+      "id": "concepts/task-difficulty-and-adaptive-curricula.md",
+      "route": "/book/concepts/task-difficulty-and-adaptive-curricula/",
+      "titleEn": "Task difficulty and adaptive curricula",
+      "titleZh": "任務難度與適應性課程",
+      "translatedSegments": 15,
+      "totalSegments": 15,
+      "complete": true
+    },
+    {
+      "id": "concepts/tool-interfaces-and-execution-boundaries.md",
+      "route": "/book/concepts/tool-interfaces-and-execution-boundaries/",
+      "titleEn": "Tool interfaces and execution boundaries",
+      "titleZh": "工具介面與執行界線",
+      "translatedSegments": 26,
+      "totalSegments": 26,
+      "complete": true
+    },
+    {
+      "id": "concepts/tool-legibility.md",
+      "route": "/book/concepts/tool-legibility/",
+      "titleEn": "Making tools legible and operable",
+      "titleZh": "讓工具容易理解與操作",
+      "translatedSegments": 31,
+      "totalSegments": 31,
+      "complete": true
+    },
+    {
+      "id": "concepts/training-stages.md",
+      "route": "/book/concepts/training-stages/",
+      "titleEn": "Pretraining, midtraining, and posttraining",
+      "titleZh": "預訓練、中期訓練與後訓練",
+      "translatedSegments": 38,
+      "totalSegments": 38,
+      "complete": true
+    },
+    {
+      "id": "concepts/trajectory-quality-and-segment-selection.md",
+      "route": "/book/concepts/trajectory-quality-and-segment-selection/",
+      "titleEn": "Trajectory quality and segment selection",
+      "titleZh": "執行軌跡品質與片段選擇",
+      "translatedSegments": 21,
+      "totalSegments": 21,
+      "complete": true
+    },
+    {
+      "id": "concepts/user-and-environment-simulation.md",
+      "route": "/book/concepts/user-and-environment-simulation/",
+      "titleEn": "User and environment simulation",
+      "titleZh": "使用者與環境模擬",
+      "translatedSegments": 25,
+      "totalSegments": 25,
+      "complete": true
+    },
+    {
+      "id": "concepts/verifiable-tasks-and-environment-synthesis.md",
+      "route": "/book/concepts/verifiable-tasks-and-environment-synthesis/",
+      "titleEn": "Verifiable tasks and environment synthesis",
+      "titleZh": "可驗證任務與環境合成",
+      "translatedSegments": 44,
+      "totalSegments": 44,
+      "complete": true
+    },
+    {
+      "id": "concepts/when-to-decide-the-next-action.md",
+      "route": "/book/concepts/when-to-decide-the-next-action/",
+      "titleEn": "When to decide the next action",
+      "titleZh": "何時決定下一個動作",
+      "translatedSegments": 17,
+      "totalSegments": 17,
+      "complete": true
+    },
+    {
+      "id": "concepts/workflow-composition-patterns.md",
+      "route": "/book/concepts/workflow-composition-patterns/",
+      "titleEn": "Composing workflow patterns",
+      "titleZh": "工作流程的組合模式",
+      "translatedSegments": 26,
+      "totalSegments": 26,
+      "complete": true
+    },
+    {
+      "id": "concepts/workflows-vs-agents.md",
+      "route": "/book/concepts/workflows-vs-agents/",
+      "titleEn": "Workflows versus agents",
+      "titleZh": "工作流程與代理",
+      "translatedSegments": 28,
+      "totalSegments": 28,
+      "complete": true
+    },
+    {
+      "id": "concepts/workspace-isolation-and-integration.md",
+      "route": "/book/concepts/workspace-isolation-and-integration/",
+      "titleEn": "Workspace isolation and integration",
+      "titleZh": "工作區隔離與整合",
+      "translatedSegments": 24,
+      "totalSegments": 24,
+      "complete": true
+    },
+    {
+      "id": "CONTRIBUTING.md",
+      "route": "/book/contributing/",
+      "titleEn": "Contributing",
+      "titleZh": "貢獻指南",
+      "translatedSegments": 41,
+      "totalSegments": 41,
+      "complete": true
+    },
+    {
+      "id": "examples/fail-closed-critic/README.md",
+      "route": "/book/examples/fail-closed-critic/",
+      "titleEn": "Fail-open versus fail-closed critic: a small check",
+      "titleZh": "Fail-open 與 fail-closed 評判器：小型檢查",
+      "translatedSegments": 24,
+      "totalSegments": 24,
+      "complete": true
+    },
+    {
+      "id": "examples/first-agent/README.md",
+      "route": "/book/examples/first-agent/",
+      "titleEn": "Your first agent loop",
+      "titleZh": "你的第一個代理人迴圈",
+      "translatedSegments": 47,
+      "totalSegments": 47,
+      "complete": true
+    },
+    {
+      "id": "examples/langgraph-orchestration/README.md",
+      "route": "/book/examples/langgraph-orchestration/",
+      "titleEn": "LangGraph orchestration: a runnable notebook",
+      "titleZh": "LangGraph 編排：可執行的 Notebook",
+      "translatedSegments": 56,
+      "totalSegments": 56,
+      "complete": true
+    },
+    {
+      "id": "examples/queue-risky-step/README.md",
+      "route": "/book/examples/queue-risky-step/",
+      "titleEn": "Queue the risky step: a small model of one guard rule",
+      "titleZh": "將高風險步驟排入佇列：單一防護規則的簡化模型",
+      "translatedSegments": 20,
+      "totalSegments": 20,
+      "complete": true
+    },
+    {
+      "id": "examples/react-trace/README.md",
+      "route": "/book/examples/react-trace/",
+      "titleEn": "Scripted ReAct illustration",
+      "titleZh": "腳本化 ReAct 示意",
+      "translatedSegments": 68,
+      "totalSegments": 68,
+      "complete": true
+    },
+    {
+      "id": "field-notes/accumulating-and-scoping-code-review-knowledge.md",
+      "route": "/book/field-notes/accumulating-and-scoping-code-review-knowledge/",
+      "titleEn": "Accumulating and scoping code review knowledge across repositories",
+      "titleZh": "累積並限定程式碼審查知識的範圍",
+      "translatedSegments": 23,
+      "totalSegments": 23,
+      "complete": true
+    },
+    {
+      "id": "field-notes/agent-built-code-cost-case-study.md",
+      "route": "/book/field-notes/agent-built-code-cost-case-study/",
+      "titleEn": "What does agent-built code cost? A personal case study of a multi-agent harness",
+      "titleZh": "由代理人建置的程式碼成本是多少？多代理人執行框架的個人案例研究",
+      "translatedSegments": 153,
+      "totalSegments": 153,
+      "complete": true
+    },
+    {
+      "id": "field-notes/agent-owns-one-step-parser-pipeline.md",
+      "route": "/book/field-notes/agent-owns-one-step-parser-pipeline/",
+      "titleEn": "The agent decides how, the code decides what happens next: a coding agent in a parser-maintenance pipeline",
+      "titleZh": "由代理人決定怎麼做，由程式碼決定下一步：解析器維護管線中的程式設計代理人",
+      "translatedSegments": 86,
+      "totalSegments": 86,
+      "complete": true
+    },
+    {
+      "id": "field-notes/agent-pipeline-verification-gates.md",
+      "route": "/book/field-notes/agent-pipeline-verification-gates/",
+      "titleEn": "Gates that keep coding agents from grading their own work",
+      "titleZh": "防止程式開發代理人自行批改作業的驗證關卡",
+      "translatedSegments": 105,
+      "totalSegments": 105,
+      "complete": true
+    },
+    {
+      "id": "field-notes/agent-video-artifact-validation.md",
+      "route": "/book/field-notes/agent-video-artifact-validation/",
+      "titleEn": "When an agent verified the plan, but the media artifact was wrong",
+      "titleZh": "代理人影片工作流程的產物驗證",
+      "translatedSegments": 35,
+      "totalSegments": 35,
+      "complete": true
+    },
+    {
+      "id": "field-notes/agent-written-answer-keys.md",
+      "route": "/book/field-notes/agent-written-answer-keys/",
+      "titleEn": "An agent wrote 655 exercises: which answers could its own tests confirm?",
+      "titleZh": "代理人編寫了 655 道練習題：它自己的測試能確認哪些答案？",
+      "translatedSegments": 116,
+      "totalSegments": 116,
+      "complete": true
+    },
+    {
+      "id": "field-notes/alert-investigation.md",
+      "route": "/book/field-notes/alert-investigation/",
+      "titleEn": "Alert investigation with a bounded agent",
+      "titleZh": "使用受限代理人調查警示",
+      "translatedSegments": 12,
+      "totalSegments": 12,
+      "complete": true
+    },
+    {
+      "id": "field-notes/always-on-team-approval-wait.md",
+      "route": "/book/field-notes/always-on-team-approval-wait/",
+      "titleEn": "When an always-on agent team waits for approval: whether the orchestrator or a sub-agent is stuck makes a big difference",
+      "titleZh": "全天候代理人團隊等待核准時：卡住的是協調者還是子代理人，影響大不相同",
+      "translatedSegments": 129,
+      "totalSegments": 129,
+      "complete": true
+    },
+    {
+      "id": "field-notes/ambiguous-agent-dispatch-timeout.md",
+      "route": "/book/field-notes/ambiguous-agent-dispatch-timeout/",
+      "titleEn": "Two agent sessions for one task: reconstructing an ambiguous dispatch timeout",
+      "titleZh": "代理人派送逾時，但是否已接收並不明確",
+      "translatedSegments": 42,
+      "totalSegments": 42,
+      "complete": true
+    },
+    {
+      "id": "field-notes/approval-ownership-in-agent-hierarchies.md",
+      "route": "/book/field-notes/approval-ownership-in-agent-hierarchies/",
+      "titleEn": "Each layer signs only as itself: deciding who owns which approval in a hierarchy of agent sessions",
+      "titleZh": "代理人階層中的核准權責",
+      "translatedSegments": 60,
+      "totalSegments": 60,
+      "complete": true
+    },
+    {
+      "id": "field-notes/artifact-handoffs-between-human-roles.md",
+      "route": "/book/field-notes/artifact-handoffs-between-human-roles/",
+      "titleEn": "What crosses the role boundary when each person brings their own agent? Artifacts and handoff records across a software development lifecycle",
+      "titleZh": "不同人員角色之間的產物交接",
+      "translatedSegments": 56,
+      "totalSegments": 56,
+      "complete": true
+    },
+    {
+      "id": "field-notes/assistant-advice-user-commitment.md",
+      "route": "/book/field-notes/assistant-advice-user-commitment/",
+      "titleEn": "The advice was grounded. The commitment was not.",
+      "titleZh": "把助理建議誤記為使用者承諾",
+      "translatedSegments": 32,
+      "totalSegments": 32,
+      "complete": true
+    },
+    {
+      "id": "field-notes/auditor-event-extraction.md",
+      "route": "/book/field-notes/auditor-event-extraction/",
+      "titleEn": "Auditor: reconstructing file-activity records from inconsistent events",
+      "titleZh": "Auditor：從格式不一致的事件重建檔案活動紀錄",
+      "translatedSegments": 9,
+      "totalSegments": 9,
+      "complete": true
+    },
+    {
+      "id": "field-notes/black-box-contract-tests-as-an-oracle.md",
+      "route": "/book/field-notes/black-box-contract-tests-as-an-oracle/",
+      "titleEn": "Black-box contract tests as an oracle when an agent rewrites a service without source code",
+      "titleZh": "將黑箱契約測試作為行為判定基準",
+      "translatedSegments": 44,
+      "totalSegments": 44,
+      "complete": true
+    },
+    {
+      "id": "field-notes/bug-fixing-agent.md",
+      "route": "/book/field-notes/bug-fixing-agent/",
+      "titleEn": "Bug-fixing agent: verifying each stage against external evidence",
+      "titleZh": "自動修復錯誤的代理人",
+      "translatedSegments": 40,
+      "totalSegments": 40,
+      "complete": true
+    },
+    {
+      "id": "field-notes/cheap-model-first-escalation.md",
+      "route": "/book/field-notes/cheap-model-first-escalation/",
+      "titleEn": "Cheap model first, stronger model when the check fails: choosing a receipt-translation design with paired real-API runs",
+      "titleZh": "先用低成本模型，檢查失敗再換更強的模型：用同一批收據測試 API，比較翻譯方案",
+      "translatedSegments": 73,
+      "totalSegments": 73,
+      "complete": true
+    },
+    {
+      "id": "field-notes/choosing-fixed-workflow-over-plan-first-agent.md",
+      "route": "/book/field-notes/choosing-fixed-workflow-over-plan-first-agent/",
+      "titleEn": "Choosing a fixed workflow over a plan-first agent in production customer service",
+      "titleZh": "在正式環境客服中選擇固定工作流程，而非先規劃型 Agent",
+      "translatedSegments": 76,
+      "totalSegments": 76,
+      "complete": true
+    },
+    {
+      "id": "field-notes/cli-calls-inherit-user-config.md",
+      "route": "/book/field-notes/cli-calls-inherit-user-config/",
+      "titleEn": "An app's claude --print calls inherited my personal Claude Code configuration",
+      "titleZh": "應用程式用 claude --print 時，沿用了我的 Claude Code 個人設定",
+      "translatedSegments": 33,
+      "totalSegments": 33,
+      "complete": true
+    },
+    {
+      "id": "field-notes/code-review-rules-planted-defects.md",
+      "route": "/book/field-notes/code-review-rules-planted-defects/",
+      "titleEn": "Testing code-review rules with planted defects",
+      "titleZh": "以植入缺陷測試程式碼審查規則",
+      "translatedSegments": 77,
+      "totalSegments": 77,
+      "complete": true
+    },
+    {
+      "id": "field-notes/code-specs-for-agent-assisted-development.md",
+      "route": "/book/field-notes/code-specs-for-agent-assisted-development/",
+      "titleEn": "Understanding a fast-growing codebase through specifications with AI assistance",
+      "titleZh": "以程式規格支援代理人輔助開發",
+      "translatedSegments": 36,
+      "totalSegments": 36,
+      "complete": true
+    },
+    {
+      "id": "field-notes/context-read-comparison-validity.md",
+      "route": "/book/field-notes/context-read-comparison-validity/",
+      "titleEn": "Is it cheaper to read everything at once? An invalid first comparison, then a noisy corrected one",
+      "titleZh": "一次讀完所有內容會比較省嗎？一次無效的初步比較，以及隨後充滿雜訊的修正後對比",
+      "translatedSegments": 87,
+      "totalSegments": 87,
+      "complete": true
+    },
+    {
+      "id": "field-notes/correction-copies-and-lexical-search.md",
+      "route": "/book/field-notes/correction-copies-and-lexical-search/",
+      "titleEn": "I corrected one sentence, but its copies elsewhere stayed: how many copies can a text search find?",
+      "titleZh": "更正一句話後，文字搜尋能找出多少仍待更正的副本？",
+      "translatedSegments": 43,
+      "totalSegments": 43,
+      "complete": true
+    },
+    {
+      "id": "field-notes/course-pdfs-parsed-once-for-agents.md",
+      "route": "/book/field-notes/course-pdfs-parsed-once-for-agents/",
+      "titleEn": "Parse once, read by section: keeping course PDFs out of an agent's context",
+      "titleZh": "先將課程 PDF 解析一次，供代理人重複閱讀",
+      "translatedSegments": 39,
+      "totalSegments": 39,
+      "complete": true
+    },
+    {
+      "id": "field-notes/eval-harness-false-greens.md",
+      "route": "/book/field-notes/eval-harness-false-greens/",
+      "titleEn": "False greens in an eval harness: four ways tests misreport an AI agent rollout",
+      "titleZh": "評測誤報通過：四種讓測試誤判 AI 代理人上線結果的情況",
+      "translatedSegments": 71,
+      "totalSegments": 71,
+      "complete": true
+    },
+    {
+      "id": "field-notes/extraction-scores-and-changing-ground-truth.md",
+      "route": "/book/field-notes/extraction-scores-and-changing-ground-truth/",
+      "titleEn": "Where did the reference answer come from?",
+      "titleZh": "文件擷取評分與變動的標準答案",
+      "translatedSegments": 23,
+      "totalSegments": 23,
+      "complete": true
+    },
+    {
+      "id": "field-notes/fail-closed-memory-critic.md",
+      "route": "/book/field-notes/fail-closed-memory-critic/",
+      "titleEn": "When the critic fails: gating memory writes fail-closed",
+      "titleZh": "評審失敗時，記憶寫入應預設拒絕",
+      "translatedSegments": 37,
+      "totalSegments": 37,
+      "complete": true
+    },
+    {
+      "id": "field-notes/first-principles-document-against-drift.md",
+      "route": "/book/field-notes/first-principles-document-against-drift/",
+      "titleEn": "Agree on the problem before the agent builds: a first-principles document against drift",
+      "titleZh": "用第一原理文件避免目標漂移",
+      "translatedSegments": 60,
+      "totalSegments": 60,
+      "complete": true
+    },
+    {
+      "id": "field-notes/fixed-workflow-or-model-decision.md",
+      "route": "/book/field-notes/fixed-workflow-or-model-decision/",
+      "titleEn": "Fixed workflow or model decision? Moving steps in both directions",
+      "titleZh": "固定流程，還是由模型決定？讓步驟在兩者之間移動",
+      "translatedSegments": 77,
+      "totalSegments": 77,
+      "complete": true
+    },
+    {
+      "id": "field-notes/gemini-langgraph-research-agent.md",
+      "route": "/book/field-notes/gemini-langgraph-research-agent/",
+      "titleEn": "Gemini LangGraph quickstart: tracing a research loop",
+      "titleZh": "Gemini LangGraph 研究代理人",
+      "translatedSegments": 52,
+      "totalSegments": 52,
+      "complete": true
+    },
+    {
+      "id": "field-notes/hooks-as-guardrails-skills-as-advice.md",
+      "route": "/book/field-notes/hooks-as-guardrails-skills-as-advice/",
+      "titleEn": "Hooks as guardrails, skills as advice: deciding where a rule lives",
+      "titleZh": "Hook 作為護欄，Skill 作為建議：決定規則應置於何處",
+      "translatedSegments": 84,
+      "totalSegments": 84,
+      "complete": true
+    },
+    {
+      "id": "field-notes/html-slide-layout-checks.md",
+      "route": "/book/field-notes/html-slide-layout-checks/",
+      "titleEn": "Which checks belong in code, and which need a model? A case from HTML slides",
+      "titleZh": "用 HTML 投影片版面檢查輔助視覺驗證",
+      "translatedSegments": 32,
+      "totalSegments": 32,
+      "complete": true
+    },
+    {
+      "id": "field-notes/human-steering-during-agent-execution.md",
+      "route": "/book/field-notes/human-steering-during-agent-execution/",
+      "titleEn": "Human steering before delivery: catching intent drift",
+      "titleZh": "交付前的人為引導：及早捕捉意圖偏移",
+      "translatedSegments": 78,
+      "totalSegments": 78,
+      "complete": true
+    },
+    {
+      "id": "field-notes/inferred-attribution-in-durable-memory.md",
+      "route": "/book/field-notes/inferred-attribution-in-durable-memory/",
+      "titleEn": "Approving a memory correction did not verify the claim",
+      "titleZh": "持久記憶中的推斷歸因",
+      "translatedSegments": 28,
+      "totalSegments": 28,
+      "complete": true
+    },
+    {
+      "id": "field-notes/instruction-conflict-in-evaluation.md",
+      "route": "/book/field-notes/instruction-conflict-in-evaluation/",
+      "titleEn": "Before scoring \"the agent didn't comply\": can the instructions be satisfied together?",
+      "titleZh": "評估中的指示衝突",
+      "translatedSegments": 45,
+      "totalSegments": 45,
+      "complete": true
+    },
+    {
+      "id": "field-notes/job-search-dedup-key.md",
+      "route": "/book/field-notes/job-search-dedup-key/",
+      "titleEn": "What should an agent's memory match on? A job-search agent silently dropped new postings by matching titles",
+      "titleZh": "求職代理人只用職稱去除重複，結果漏掉了新職缺",
+      "translatedSegments": 65,
+      "totalSegments": 65,
+      "complete": true
+    },
+    {
+      "id": "field-notes/least-privilege-for-a-coding-agent.md",
+      "route": "/book/field-notes/least-privilege-for-a-coding-agent/",
+      "titleEn": "Least privilege for a coding agent that runs as me: where instructions, harness checks, and narrower credentials held",
+      "titleZh": "為程式撰寫代理人落實最小權限",
+      "translatedSegments": 66,
+      "totalSegments": 66,
+      "complete": true
+    },
+    {
+      "id": "field-notes/missing-judge-verdict.md",
+      "route": "/book/field-notes/missing-judge-verdict/",
+      "titleEn": "The judge never assessed one item, but the ticket passed",
+      "titleZh": "評審漏評了一項，工單卻仍然通過",
+      "translatedSegments": 26,
+      "totalSegments": 26,
+      "complete": true
+    },
+    {
+      "id": "field-notes/model-grader-verification.md",
+      "route": "/book/field-notes/model-grader-verification/",
+      "titleEn": "Checking a model grader's marks",
+      "titleZh": "如何查核模型評分器給的分數",
+      "translatedSegments": 65,
+      "totalSegments": 65,
+      "complete": true
+    },
+    {
+      "id": "field-notes/model-routing-token-spend.md",
+      "route": "/book/field-notes/model-routing-token-spend/",
+      "titleEn": "Routing coding-agent work by model: estimated cost and token use",
+      "titleZh": "模型路由與 token 成本",
+      "translatedSegments": 48,
+      "totalSegments": 48,
+      "complete": true
+    },
+    {
+      "id": "field-notes/nearer-store-wins.md",
+      "route": "/book/field-notes/nearer-store-wins/",
+      "titleEn": "The nearer store wins: an older memory note was read instead of a freshly verified wiki page",
+      "titleZh": "較近的記憶來源更容易勝出",
+      "translatedSegments": 74,
+      "totalSegments": 74,
+      "complete": true
+    },
+    {
+      "id": "field-notes/observation-to-rule-promotion.md",
+      "route": "/book/field-notes/observation-to-rule-promotion/",
+      "titleEn": "From observation to rule: a promotion pipeline with a separate evaluation stage",
+      "titleZh": "從觀察到規則：具備獨立評測階段的晉升管線",
+      "translatedSegments": 99,
+      "totalSegments": 99,
+      "complete": true
+    },
+    {
+      "id": "field-notes/ocr-to-erp-validation-gates.md",
+      "route": "/book/field-notes/ocr-to-erp-validation-gates/",
+      "titleEn": "OCR without a per-field confidence: which checks block an ERP entry and which only leave a log line",
+      "titleZh": "沒有欄位信心分數的 OCR：哪些檢查會阻擋寫入 ERP，哪些只留下一筆日誌",
+      "translatedSegments": 133,
+      "totalSegments": 133,
+      "complete": true
+    },
+    {
+      "id": "field-notes/openwrt-directory-selection.md",
+      "route": "/book/field-notes/openwrt-directory-selection/",
+      "titleEn": "Choosing which directories a coding assistant reads in an OpenWrt-based SDK",
+      "titleZh": "在 OpenWrt 專案中指定代理人應讀取的目錄",
+      "translatedSegments": 18,
+      "totalSegments": 18,
+      "complete": true
+    },
+    {
+      "id": "field-notes/pdf-document-extraction.md",
+      "route": "/book/field-notes/pdf-document-extraction/",
+      "titleEn": "PDF extraction: choosing the next verification step",
+      "titleZh": "PDF 文件擷取：誰來選擇下一項檢查？",
+      "translatedSegments": 28,
+      "totalSegments": 28,
+      "complete": true
+    },
+    {
+      "id": "field-notes/personal-agent-os-memory.md",
+      "route": "/book/field-notes/personal-agent-os-memory/",
+      "titleEn": "A personal agent OS's memory: what was designed and what was read",
+      "titleZh": "個人代理作業系統的記憶：設計了什麼、實際讀取了什麼",
+      "translatedSegments": 94,
+      "totalSegments": 94,
+      "complete": true
+    },
+    {
+      "id": "field-notes/plan-reviewer-before-implementation.md",
+      "route": "/book/field-notes/plan-reviewer-before-implementation/",
+      "titleEn": "What a separate plan reviewer asked me to change before any code existed, in 94 reviews of my own plans",
+      "titleZh": "實作前的計畫審查",
+      "translatedSegments": 63,
+      "totalSegments": 63,
+      "complete": true
+    },
+    {
+      "id": "field-notes/principle-driven-change.md",
+      "route": "/book/field-notes/principle-driven-change/",
+      "titleEn": "Working with an Agent: Define Principles Before Design and Verification",
+      "titleZh": "與代理人協作：在設計與驗證前先定義原則",
+      "translatedSegments": 87,
+      "totalSegments": 87,
+      "complete": true
+    },
+    {
+      "id": "field-notes/qmd-local-hybrid-search-for-agents.md",
+      "route": "/book/field-notes/qmd-local-hybrid-search-for-agents/",
+      "titleEn": "qmd: tracing a local hybrid-search pipeline up to the agent handoff",
+      "titleZh": "qmd：追蹤交棒給代理人前的本機混合搜尋管線",
+      "translatedSegments": 151,
+      "totalSegments": 151,
+      "complete": true
+    },
+    {
+      "id": "field-notes/queue-the-risky-step-not-the-run.md",
+      "route": "/book/field-notes/queue-the-risky-step-not-the-run/",
+      "titleEn": "Queue the risky step, not the run: what a coding agent does with risky steps while its user is away",
+      "titleZh": "排隊等待的是風險步驟，而不是整輪執行：當使用者不在時，程式設計代理人如何處理風險步驟",
+      "translatedSegments": 86,
+      "totalSegments": 86,
+      "complete": true
+    },
+    {
+      "id": "field-notes/ragflow-hybrid-retrieval.md",
+      "route": "/book/field-notes/ragflow-hybrid-retrieval/",
+      "titleEn": "RAGFlow: tracing hybrid retrieval",
+      "titleZh": "RAGFlow 的混合式檢索",
+      "translatedSegments": 51,
+      "totalSegments": 51,
+      "complete": true
+    },
+    {
+      "id": "field-notes/README.md",
+      "route": "/book/field-notes/",
+      "titleEn": "Field notes",
+      "titleZh": "實務筆記",
+      "translatedSegments": 52,
+      "totalSegments": 52,
+      "complete": true
+    },
+    {
+      "id": "field-notes/redaction-rules-and-downstream-extraction.md",
+      "route": "/book/field-notes/redaction-rules-and-downstream-extraction/",
+      "titleEn": "Investigating a required address masked by a two-path pipeline",
+      "titleZh": "遮蔽規則與下游擷取",
+      "translatedSegments": 25,
+      "totalSegments": 25,
+      "complete": true
+    },
+    {
+      "id": "field-notes/retrieval-changes-measured-on-logged-turns.md",
+      "route": "/book/field-notes/retrieval-changes-measured-on-logged-turns/",
+      "titleEn": "Tuning chatbot retrieval against logged visitor turns: what moved the metric, what did not, and a gain that shrank under review",
+      "titleZh": "以實際記錄的對話輪次衡量檢索變更",
+      "translatedSegments": 76,
+      "totalSegments": 76,
+      "complete": true
+    },
+    {
+      "id": "field-notes/review-fix-loop-stop-condition.md",
+      "route": "/book/field-notes/review-fix-loop-stop-condition/",
+      "titleEn": "When should a review-fix loop stop? From a round cap to one review and one verified fix",
+      "titleZh": "審查與修正迴圈何時該停止？從限制回合數到一次審查、一次驗證修正",
+      "translatedSegments": 80,
+      "totalSegments": 80,
+      "complete": true
+    },
+    {
+      "id": "field-notes/shared-compiled-wiki-citation-recheck.md",
+      "route": "/book/field-notes/shared-compiled-wiki-citation-recheck/",
+      "titleEn": "One compiled wiki shared by several agents: what happens to a page when its sources change",
+      "titleZh": "共用已編譯 Wiki 的引用重新檢查",
+      "translatedSegments": 45,
+      "totalSegments": 45,
+      "complete": true
+    },
+    {
+      "id": "field-notes/silent-failures-in-a-bug-fixing-pipeline.md",
+      "route": "/book/field-notes/silent-failures-in-a-bug-fixing-pipeline/",
+      "titleEn": "When a bug-fixing agent pipeline fails silently: errors that look like normal operation",
+      "titleZh": "錯誤修復流程中的靜默失敗",
+      "translatedSegments": 59,
+      "totalSegments": 59,
+      "complete": true
+    },
+    {
+      "id": "field-notes/skill-layering.md",
+      "route": "/book/field-notes/skill-layering/",
+      "titleEn": "Skill Layering: From One Workflow File to Separate Stages and Skills",
+      "titleZh": "以分層方式組織技能",
+      "translatedSegments": 40,
+      "totalSegments": 40,
+      "complete": true
+    },
+    {
+      "id": "field-notes/sql-cost-guardrail-what-it-blocks.md",
+      "route": "/book/field-notes/sql-cost-guardrail-what-it-blocks/",
+      "titleEn": "What a cost guardrail blocks when LLM-written SQL is almost always right",
+      "titleZh": "當 LLM 撰寫的 SQL 幾乎總是正確時，成本護欄究竟擋掉了什麼",
+      "translatedSegments": 126,
+      "totalSegments": 126,
+      "complete": true
+    },
+    {
+      "id": "field-notes/tax-ai-feedback-driven-improvement.md",
+      "route": "/book/field-notes/tax-ai-feedback-driven-improvement/",
+      "titleEn": "Tax AI: turning practitioner corrections into evaluated product changes",
+      "titleZh": "Tax AI：以回饋驅動改善",
+      "translatedSegments": 35,
+      "totalSegments": 35,
+      "complete": true
+    },
+    {
+      "id": "field-notes/testing-non-deterministic-agents.md",
+      "route": "/book/field-notes/testing-non-deterministic-agents/",
+      "titleEn": "Testing and observing a non-deterministic agent",
+      "titleZh": "測試與觀測非確定性 Agent",
+      "translatedSegments": 76,
+      "totalSegments": 76,
+      "complete": true
+    },
+    {
+      "id": "field-notes/two-stage-intent-routing-and-dynamic-tool-gating.md",
+      "route": "/book/field-notes/two-stage-intent-routing-and-dynamic-tool-gating/",
+      "titleEn": "Two-stage intent routing and dynamic tool gating in a production travel agent",
+      "titleZh": "正式環境旅遊代理人中的兩階段意圖路由與動態工具閘控",
+      "translatedSegments": 127,
+      "totalSegments": 127,
+      "complete": true
+    },
+    {
+      "id": "field-notes/user-story-and-engineering-change-boundaries.md",
+      "route": "/book/field-notes/user-story-and-engineering-change-boundaries/",
+      "titleEn": "When User-Story Boundaries Do Not Match Engineering Change Boundaries",
+      "titleZh": "使用者故事與工程變更的範圍界線",
+      "translatedSegments": 35,
+      "totalSegments": 35,
+      "complete": true
+    },
+    {
+      "id": "field-notes/verifier-agent-rejections-and-misses.md",
+      "route": "/book/field-notes/verifier-agent-rejections-and-misses/",
+      "titleEn": "What a separate verifier agent rejected, and what it missed, in 368 checks of my own agents' work",
+      "titleZh": "獨立驗證代理人駁回了什麼，又漏掉了什麼？368 次驗證的觀察",
+      "translatedSegments": 68,
+      "totalSegments": 68,
+      "complete": true
+    },
+    {
+      "id": "field-notes/visual-contracts-for-a-two-person-agent-build.md",
+      "route": "/book/field-notes/visual-contracts-for-a-two-person-agent-build/",
+      "titleEn": "From screenshot specs to a UAT bottleneck in a two-person team",
+      "titleZh": "兩人團隊以截圖交接設計，使用者驗收測試（UAT）成了瓶頸",
+      "translatedSegments": 69,
+      "totalSegments": 69,
+      "complete": true
+    },
+    {
+      "id": "field-notes/voice-agent-latency-budget.md",
+      "route": "/book/field-notes/voice-agent-latency-budget/",
+      "titleEn": "A voice agent's one-second budget: which clock, and what is left after the LLM is fast?",
+      "titleZh": "語音代理人的一秒延遲預算：從何時開始計時，LLM 加速後還剩多少時間？",
+      "translatedSegments": 69,
+      "totalSegments": 69,
+      "complete": true
+    },
+    {
+      "id": "field-notes/worktree-test-database-isolation.md",
+      "route": "/book/field-notes/worktree-test-database-isolation/",
+      "titleEn": "Worktrees isolated the code, but not the test database",
+      "titleZh": "Worktree 與測試資料庫隔離",
+      "translatedSegments": 32,
+      "totalSegments": 32,
+      "complete": true
+    },
+    {
+      "id": "field-notes/written-rules-broken-again.md",
+      "route": "/book/field-notes/written-rules-broken-again/",
+      "titleEn": "Written rules, broken again: what a five-month incident ledger can and cannot show about where rules fail",
+      "titleZh": "寫下的規則再次被打破：五個月的事件紀錄簿能與不能揭示規則失效之處",
+      "translatedSegments": 99,
+      "totalSegments": 99,
+      "complete": true
+    },
+    {
+      "id": "GLOSSARY.md",
+      "route": "/book/glossary/",
+      "titleEn": "Agent Engineering Glossary",
+      "titleZh": "代理人工程詞彙表",
+      "translatedSegments": 277,
+      "totalSegments": 277,
+      "complete": true
+    },
+    {
+      "id": "INDEX.md",
+      "route": "/book/index/",
+      "titleEn": "Notes index",
+      "titleZh": "筆記索引",
+      "translatedSegments": 195,
+      "totalSegments": 195,
+      "complete": true
+    },
+    {
+      "id": "LEARN_WITH_AGENT.md",
+      "route": "/book/learn_with_agent/",
+      "titleEn": "Learn with an AI assistant",
+      "titleZh": "與 AI 助理一起學習",
+      "translatedSegments": 23,
+      "totalSegments": 23,
+      "complete": true
+    },
     {
       "id": "lectures/01-introduction-to-agentic-systems.md",
       "route": "/book/lectures/01-introduction-to-agentic-systems/",
       "titleEn": "Lecture 1: Introduction to agentic systems",
       "titleZh": "第 1 講：代理人系統導論",
-      "translatedSegments": 142,
-      "totalSegments": 142,
+      "translatedSegments": 134,
+      "totalSegments": 134,
+      "complete": true
+    },
+    {
+      "id": "lectures/01a-history-of-agents.md",
+      "route": "/book/lectures/01a-history-of-agents/",
+      "titleEn": "History of agents: negotiation, minds, and definitions",
+      "titleZh": "代理人發展史：協商、心智與定義",
+      "translatedSegments": 39,
+      "totalSegments": 39,
+      "complete": true
+    },
+    {
+      "id": "lectures/01b-reflection-and-multi-agent-coordination.md",
+      "route": "/book/lectures/01b-reflection-and-multi-agent-coordination/",
+      "titleEn": "Reflection and multi-agent coordination",
+      "titleZh": "反思與多 Agent 協作",
+      "translatedSegments": 131,
+      "totalSegments": 131,
+      "complete": true
+    },
+    {
+      "id": "lectures/01c-workflow-and-agent-examples.md",
+      "route": "/book/lectures/01c-workflow-and-agent-examples/",
+      "titleEn": "Workflow and agent examples: Agentless, SWE-agent, and AlphaCode 2",
+      "titleZh": "工作流程與代理人範例：Agentless、SWE-agent 與 AlphaCode 2",
+      "translatedSegments": 146,
+      "totalSegments": 146,
+      "complete": true
+    },
+    {
+      "id": "lectures/01d-adversarial-popups-and-action-validation.md",
+      "route": "/book/lectures/01d-adversarial-popups-and-action-validation/",
+      "titleEn": "Adversarial pop-ups and action validation",
+      "titleZh": "對抗式彈出視窗與行動驗證",
+      "translatedSegments": 163,
+      "totalSegments": 163,
+      "complete": true
+    },
+    {
+      "id": "lectures/01e-privacylens.md",
+      "route": "/book/lectures/01e-privacylens/",
+      "titleEn": "PrivacyLens: when an agent shares what it should not",
+      "titleZh": "PrivacyLens：當代理人分享了不該透露的資訊",
+      "translatedSegments": 125,
+      "totalSegments": 125,
+      "complete": true
+    },
+    {
+      "id": "lectures/01f-sycophancy-and-question-framing.md",
+      "route": "/book/lectures/01f-sycophancy-and-question-framing/",
+      "titleEn": "The Mom Test, question framing, and LLM sycophancy",
+      "titleZh": "《The Mom Test》、問題表述與大型語言模型的迎合",
+      "translatedSegments": 56,
+      "totalSegments": 56,
       "complete": true
     },
     {
       "id": "lectures/02-llms-for-builders.md",
       "route": "/book/lectures/02-llms-for-builders/",
       "titleEn": "Lecture 2: LLMs for Builders",
-      "titleZh": "第 2 講：給建構者的 LLM",
-      "translatedSegments": 198,
-      "totalSegments": 198,
+      "titleZh": "第 2 講：開發者的 LLM 入門",
+      "translatedSegments": 191,
+      "totalSegments": 191,
       "complete": true
     },
     {
@@ -28,8 +1441,17 @@
       "route": "/book/lectures/02a-transformer-worked-example/",
       "titleEn": "Lecture 2 companion: From input tokens to the next token",
       "titleZh": "第 2 講補充教材：從輸入 Token 到下一個 Token",
-      "translatedSegments": 30,
-      "totalSegments": 30,
+      "translatedSegments": 29,
+      "totalSegments": 29,
+      "complete": true
+    },
+    {
+      "id": "lectures/02b-inference-and-training-dry-run.md",
+      "route": "/book/lectures/02b-inference-and-training-dry-run/",
+      "titleEn": "LLM inference and training: a dry run",
+      "titleZh": "LLM 推論與訓練：紙上演練",
+      "translatedSegments": 219,
+      "totalSegments": 219,
       "complete": true
     },
     {
@@ -37,8 +1459,26 @@
       "route": "/book/lectures/03-rag-and-agents/",
       "titleEn": "Lecture 3: RAG + Agents",
       "titleZh": "第 3 講：RAG 與代理人",
-      "translatedSegments": 257,
-      "totalSegments": 257,
+      "translatedSegments": 249,
+      "totalSegments": 249,
+      "complete": true
+    },
+    {
+      "id": "lectures/03a-rag-marginalization.md",
+      "route": "/book/lectures/03a-rag-marginalization/",
+      "titleEn": "Marginalizing over retrieved passages",
+      "titleZh": "原始 RAG 架構中的段落邊際化",
+      "translatedSegments": 39,
+      "totalSegments": 39,
+      "complete": true
+    },
+    {
+      "id": "lectures/03b-indexing.md",
+      "route": "/book/lectures/03b-indexing/",
+      "titleEn": "Choosing chunks and index structures",
+      "titleZh": "選擇分塊方式與索引結構",
+      "translatedSegments": 86,
+      "totalSegments": 86,
       "complete": true
     },
     {
@@ -46,8 +1486,17 @@
       "route": "/book/lectures/04-tool-use/",
       "titleEn": "Lecture 4: Tool Use",
       "titleZh": "第 4 講：工具使用",
-      "translatedSegments": 273,
-      "totalSegments": 273,
+      "translatedSegments": 266,
+      "totalSegments": 266,
+      "complete": true
+    },
+    {
+      "id": "lectures/04a-tau2-bench-dual-control.md",
+      "route": "/book/lectures/04a-tau2-bench-dual-control/",
+      "titleEn": "τ²-Bench: When Users Can Act Through Tools Too",
+      "titleZh": "τ²-Bench：當使用者也能操作工具",
+      "translatedSegments": 36,
+      "totalSegments": 36,
       "complete": true
     },
     {
@@ -55,8 +1504,143 @@
       "route": "/book/lectures/05-frameworks-and-orchestration/",
       "titleEn": "Lecture 5: Frameworks and Orchestration",
       "titleZh": "第 5 講：框架與編排",
-      "translatedSegments": 216,
-      "totalSegments": 216,
+      "translatedSegments": 210,
+      "totalSegments": 210,
+      "complete": true
+    },
+    {
+      "id": "lectures/06-agent-design-patterns-and-scaffolds.md",
+      "route": "/book/lectures/06-agent-design-patterns-and-scaffolds/",
+      "titleEn": "Lecture 6: Agent Design Patterns and Scaffolds",
+      "titleZh": "第 6 講：代理人設計模式與鷹架",
+      "translatedSegments": 175,
+      "totalSegments": 175,
+      "complete": true
+    },
+    {
+      "id": "lectures/07-agent-memory-architectures.md",
+      "route": "/book/lectures/07-agent-memory-architectures/",
+      "titleEn": "Lecture 7: Agent Memory Architectures",
+      "titleZh": "第 7 講：代理人記憶架構",
+      "translatedSegments": 551,
+      "totalSegments": 551,
+      "complete": true
+    },
+    {
+      "id": "lectures/08-multi-agent-systems.md",
+      "route": "/book/lectures/08-multi-agent-systems/",
+      "titleEn": "Lecture 8: Multi-Agent Systems",
+      "titleZh": "第 8 講：多代理人系統",
+      "translatedSegments": 516,
+      "totalSegments": 516,
+      "complete": true
+    },
+    {
+      "id": "lectures/09-optimization.md",
+      "route": "/book/lectures/09-optimization/",
+      "titleEn": "Lecture 9: Optimization",
+      "titleZh": "第 9 講：最佳化",
+      "translatedSegments": 480,
+      "totalSegments": 480,
+      "complete": true
+    },
+    {
+      "id": "lectures/10-evaluating-agents-terminal-bench-and-harbor.md",
+      "route": "/book/lectures/10-evaluating-agents-terminal-bench-and-harbor/",
+      "titleEn": "Lecture 10: Evaluating Agents with Terminal-Bench and Harbor",
+      "titleZh": "第 10 講：使用 Terminal-Bench 與 Harbor 評測代理人",
+      "translatedSegments": 337,
+      "totalSegments": 337,
+      "complete": true
+    },
+    {
+      "id": "lectures/11-what-data-do-agents-need.md",
+      "route": "/book/lectures/11-what-data-do-agents-need/",
+      "titleEn": "Lecture 11: What Data Do Agents Need?",
+      "titleZh": "第 11 講：代理人需要什麼資料？",
+      "translatedSegments": 508,
+      "totalSegments": 508,
+      "complete": true
+    },
+    {
+      "id": "lectures/12-data-selection-and-quality.md",
+      "route": "/book/lectures/12-data-selection-and-quality/",
+      "titleEn": "Lecture 12: Data Selection & Quality",
+      "titleZh": "第 12 講：資料選擇與品質",
+      "translatedSegments": 336,
+      "totalSegments": 336,
+      "complete": true
+    },
+    {
+      "id": "lectures/13-evaluation-fundamentals-and-benchmark-design.md",
+      "route": "/book/lectures/13-evaluation-fundamentals-and-benchmark-design/",
+      "titleEn": "Lecture 13: Evaluation Fundamentals & Benchmark Design",
+      "titleZh": "第 13 講：評測基礎與基準測試設計",
+      "translatedSegments": 366,
+      "totalSegments": 366,
+      "complete": true
+    },
+    {
+      "id": "lectures/15-llm-as-judge-and-evaluation-infrastructure.md",
+      "route": "/book/lectures/15-llm-as-judge-and-evaluation-infrastructure/",
+      "titleEn": "Lecture 15: LLM-as-Judge & Evaluation Infrastructure",
+      "titleZh": "第 15 講：LLM-as-Judge 與評測基礎設施",
+      "translatedSegments": 490,
+      "totalSegments": 490,
+      "complete": true
+    },
+    {
+      "id": "lectures/17-safety-and-risks.md",
+      "route": "/book/lectures/17-safety-and-risks/",
+      "titleEn": "Lecture 17: Safety and Risks",
+      "titleZh": "第 17 講：安全性與風險",
+      "translatedSegments": 588,
+      "totalSegments": 588,
+      "complete": true
+    },
+    {
+      "id": "lectures/18-coding-and-software-agents.md",
+      "route": "/book/lectures/18-coding-and-software-agents/",
+      "titleEn": "Lecture 18: Coding & Software Agents",
+      "titleZh": "第 18 講：程式設計與軟體代理人",
+      "translatedSegments": 184,
+      "totalSegments": 184,
+      "complete": true
+    },
+    {
+      "id": "lectures/19-proactive-agents.md",
+      "route": "/book/lectures/19-proactive-agents/",
+      "titleEn": "Lecture 19: Proactive Agents",
+      "titleZh": "第 19 講：主動式代理人",
+      "translatedSegments": 230,
+      "totalSegments": 230,
+      "complete": true
+    },
+    {
+      "id": "lectures/README.md",
+      "route": "/book/lectures/",
+      "titleEn": "Lecture notes",
+      "titleZh": "課程筆記",
+      "translatedSegments": 9,
+      "totalSegments": 9,
+      "complete": true
+    },
+    {
+      "id": "README.md",
+      "route": "/book/overview/",
+      "titleEn": "CS 329Z Learning Wiki",
+      "titleZh": "CS 329Z 學習 Wiki",
+      "translatedSegments": 46,
+      "totalSegments": 46,
+      "complete": true
+    },
+    {
+      "id": "STUDY_GUIDE.md",
+      "route": "/book/study_guide/",
+      "titleEn": "Study guide",
+      "titleZh": "學習指南",
+      "translatedSegments": 201,
+      "totalSegments": 201,
       "complete": true
     }
   ]

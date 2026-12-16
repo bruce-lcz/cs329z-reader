@@ -2,14 +2,17 @@
 import "../styles/global.css";
 import SearchDialog from "../components/SearchDialog.astro";
 import sourceIndex from "../content/source-index.json";
-import { readProgress, type DocumentRecord } from "../lib/reader";
+import type { DocumentRecord } from "../lib/reader";
+import { getAllTranslationTitles } from "../lib/translations.server";
 
 type Section = { code: string; title: string; items: DocumentRecord[] };
+type CategoryKey = "lectures" | "concepts" | "fieldNotes" | "reference";
 type Props = {
   title: string;
   activeRoute?: string;
   showTranslateToggle?: boolean;
   translationAvailable?: boolean;
+  variant?: "home" | "reader";
   children?: never;
 };
 const {
@@ -17,6 +20,7 @@ const {
   activeRoute = "",
   showTranslateToggle = false,
   translationAvailable = false,
+  variant = "reader",
 } = Astro.props;
 const catalog = sourceIndex as {
   documents: DocumentRecord[];
@@ -32,6 +36,42 @@ const navigation = catalog.navigation;
 function lectureTopic(section: Section) {
   return section.items[0]?.title.replace(/^Lecture\s+\d+\s*:\s*/i, "") ?? "";
 }
+function lectureNumber(section: Section) {
+  return section.title.match(/\d+/)?.[0] ?? "";
+}
+function resolveActiveCategory(route: string): CategoryKey {
+  if (!route) return "lectures";
+  if (navigation.concepts.some((item) => item.route === route) || route.startsWith("/book/concepts/")) {
+    return "concepts";
+  }
+  if (navigation.fieldNotes.some((item) => item.route === route) || route.startsWith("/book/field-notes/")) {
+    return "fieldNotes";
+  }
+  if (
+    navigation.reference.some((item) => item.route === route) ||
+    navigation.examples.some((item) => item.route === route) ||
+    route.startsWith("/book/examples/")
+  ) {
+    return "reference";
+  }
+  return "lectures";
+}
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+const activeCategory = resolveActiveCategory(activeRoute);
+const categoryTabs: { key: CategoryKey; label: string }[] = [
+  { key: "lectures", label: "課程" },
+  { key: "concepts", label: "概念" },
+  { key: "fieldNotes", label: "筆記" },
+  { key: "reference", label: "參考" },
+];
+const translationTitles = getAllTranslationTitles();
+function zhTitleForRoute(route: string) {
+  return translationTitles.get(route);
+}
+function zhLectureTopic(route: string) {
+  const zh = translationTitles.get(route);
+  return zh ? zh.replace(/^第\s*\d+\s*講[:：]\s*/, "") : undefined;
+}
 const referenceLabels = new Map([
   ["INDEX.md", "全書索引"],
   ["STUDY_GUIDE.md", "主題與問題路線"],
@@ -45,25 +85,58 @@ const referenceLabels = new Map([
 <html lang="zh-Hant">
   <head>
     <meta charset="utf-8" />
-    <base href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/`} />
+    <base href={`${baseUrl}/`} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f7fa" />
-    <meta name="description" content="CS 329Z 課程共筆閱讀器。保留英文原文，提供課程目錄、主題入口、站內搜尋與閱讀續讀。" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="description" content="CS 329Z 課程共筆閱讀器。保留英文原文，提供課程目錄、主題入口、站內搜尋與接續閱讀功能。" />
+    <link rel="icon" href={`${baseUrl}/favicon.ico`} sizes="32x32" />
+    <link rel="icon" href={`${baseUrl}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${baseUrl}/apple-touch-icon.png`} />
     <title>{title} · CS 329Z</title>
+    <script is:inline>
+      try {
+        var mode = localStorage.getItem("cs329z-reader-lang");
+        if (mode !== "en" && mode !== "bilingual" && mode !== "zh") {
+          mode = localStorage.getItem("cs329z-reader-bilingual") === "on" ? "bilingual" : "en";
+        }
+        document.documentElement.dataset.readerLang = mode;
+        var font = localStorage.getItem("cs329z-reader-font");
+        document.documentElement.dataset.readerFont =
+          font === "s" || font === "l" ? font : "m";
+        var width = localStorage.getItem("cs329z-reader-width");
+        document.documentElement.dataset.readerWidth =
+          width === "narrow" || width === "wide" ? width : "standard";
+        var theme = localStorage.getItem("cs329z-reader-theme");
+        document.documentElement.dataset.readerTheme =
+          theme === "dark" || theme === "sepia" ? theme : "light";
+      } catch {}
+    </script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">跳到正文</a>
+    <a class="skip-link" href="#main-content">跳至本文</a>
     <header class="topbar">
-      <a class="wordmark" href="/" aria-label="CS 329Z 首頁">
-        <span class="wordmark-code">CS 329Z</span>
-        <span class="wordmark-separator" aria-hidden="true"></span>
-        <span class="wordmark-label">共筆閱讀器</span>
-      </a>
+      <div class="topbar-brand">
+        {variant === "reader" && (
+          <button
+            class="nav-drawer-trigger"
+            type="button"
+            data-open-nav
+            aria-label="開啟全書目錄"
+            aria-expanded="false"
+            aria-controls="book-nav"
+          >
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path d="M3 5.5h14M3 10h14M3 14.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </button>
+        )}
+        <a class="wordmark" href={`${baseUrl}/`} aria-label="CS 329Z 首頁">
+          <span class="wordmark-code" translate="no">CS 329Z</span>
+          <span class="wordmark-separator" aria-hidden="true"></span>
+          <span class="wordmark-label">共筆閱讀器</span>
+        </a>
+      </div>
       <div class="topbar-actions">
-        <span class="source-revision" data-source-revision={sourceIndex.commit}>版本 {sourceIndex.commit.slice(0, 7)}</span>
         {showTranslateToggle && (
           <button
             class="translate-toggle"
@@ -72,124 +145,282 @@ const referenceLabels = new Map([
             aria-pressed="false"
             aria-keyshortcuts="Alt+T"
             data-available={translationAvailable ? "true" : "false"}
-            title={translationAvailable ? "切換中英對照 (Alt+T)" : "本頁尚未產生離線中文譯文 (Alt+T)"}
+            aria-label={translationAvailable ? "語言模式：英文。切換為中英對照 (Alt+T)" : "語言模式：尚未翻譯"}
+            title={translationAvailable ? "語言模式：英文／中英對照／純中文，依序切換 (Alt+T)" : "本頁尚未產生離線中文譯文 (Alt+T)"}
           >
             <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
               <path d="M3 5.5h8.5M7.25 3.5v2M5 5.5c.4 2.5 1.9 4.6 4.1 6M9.5 5.5c-.6 2.6-2.3 4.8-5.1 6.3M11.5 16.5l3-7.5 3 7.5M12.5 14h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span class="translate-toggle-label">{translationAvailable ? "開啟中譯" : "尚未翻譯"}</span>
+            <span class="translate-toggle-label">{translationAvailable ? "語言：英文" : "尚未翻譯"}</span>
           </button>
         )}
+        <button
+          class="settings-trigger"
+          type="button"
+          data-open-settings
+          aria-expanded="false"
+          aria-controls="reader-settings-panel"
+          aria-haspopup="true"
+          aria-label="閱讀設定"
+          title="閱讀設定（語言模式、字型大小、欄寬與主題）"
+        >
+          <span class="settings-trigger-glyph" aria-hidden="true">Aa</span>
+          <span class="settings-trigger-label">閱讀設定</span>
+        </button>
         <button class="search-trigger" type="button" data-open-search aria-label="搜尋全書" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
           <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13.2 13.2 4.1 4.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           <span>搜尋全書</span>
-          <kbd>Ctrl K</kbd>
+          <kbd translate="no">Ctrl&nbsp;K</kbd>
         </button>
+      </div>
+      <div class="reader-settings" id="reader-settings-panel" data-reader-settings hidden role="group" aria-label="閱讀設定">
+        {showTranslateToggle && (
+          <div class="settings-group">
+            <span class="settings-group-label" id="settings-lang-label">語言模式</span>
+            <div class="settings-segments" role="group" aria-labelledby="settings-lang-label">
+              <button type="button" data-setting-lang="en" aria-pressed="true" disabled={!translationAvailable}>英文</button>
+              <button type="button" data-setting-lang="bilingual" aria-pressed="false" disabled={!translationAvailable}>中英對照</button>
+              <button type="button" data-setting-lang="zh" aria-pressed="false" disabled={!translationAvailable}>純中文</button>
+            </div>
+            {!translationAvailable && <p class="settings-note">本頁尚未產生離線中文譯文</p>}
+          </div>
+        )}
+        <div class="settings-group">
+          <span class="settings-group-label" id="settings-font-label">字型大小</span>
+          <div class="settings-segments" role="group" aria-labelledby="settings-font-label">
+            <button type="button" data-setting-font="s" aria-pressed="false">小</button>
+            <button type="button" data-setting-font="m" aria-pressed="true">標準</button>
+            <button type="button" data-setting-font="l" aria-pressed="false">大</button>
+          </div>
+        </div>
+        <div class="settings-group">
+          <span class="settings-group-label" id="settings-width-label">欄寬</span>
+          <div class="settings-segments" role="group" aria-labelledby="settings-width-label">
+            <button type="button" data-setting-width="narrow" aria-pressed="false">窄</button>
+            <button type="button" data-setting-width="standard" aria-pressed="true">標準</button>
+            <button type="button" data-setting-width="wide" aria-pressed="false">寬</button>
+          </div>
+        </div>
+        <div class="settings-group">
+          <span class="settings-group-label" id="settings-theme-label">閱讀主題</span>
+          <div class="settings-segments" role="group" aria-labelledby="settings-theme-label">
+            <button type="button" data-setting-theme="light" aria-pressed="true">淺色</button>
+            <button type="button" data-setting-theme="dark" aria-pressed="false">深色</button>
+            <button type="button" data-setting-theme="sepia" aria-pressed="false">米紙</button>
+          </div>
+        </div>
       </div>
     </header>
 
-    <div class="reader-grid">
-      <aside class="book-nav" aria-label="全書目錄">
-        <a class="nav-home" href="/">閱讀首頁</a>
-        <details class="nav-group" open>
-          <summary>課程順序 <span class="nav-count">{navigation.lectures.length}</span></summary>
-          <div class="nav-group-content">
-            {navigation.lectures.map((section) => (
-              <details class="lecture-group" open={section.items.some((item) => item.route === activeRoute)}>
-                <summary>
-                  <span class="lecture-number">{section.title}</span>
-                  {lectureTopic(section) && <span class="lecture-title">{lectureTopic(section)}</span>}
-                </summary>
-                <ul class="nav-links">
-                  {section.items.map((item) => (
-                    <li>
-                      <a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{item.title}</a>
+    <div class:list={["reader-grid", variant === "home" && "is-home"]}>
+      {variant === "reader" ? (
+        <>
+          <div class="nav-drawer-backdrop" data-nav-backdrop hidden></div>
+          <aside id="book-nav" class="book-nav" aria-label="全書目錄" data-book-nav>
+            <div class="book-nav-header">
+              <div class="book-nav-toprow">
+                <a class="nav-home" href={`${baseUrl}/`}>
+                  <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                    <path d="M12.5 8h-9M7.5 4l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>閱讀首頁</span>
+                </a>
+                <button type="button" class="icon-button nav-drawer-close" data-close-nav aria-label="關閉目錄">
+                  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+                </button>
+              </div>
+              <div class="nav-tabs" role="tablist" aria-label="目錄分類">
+                {categoryTabs.map((tab) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`nav-tab-${tab.key}`}
+                    class="nav-tab"
+                    data-nav-tab={tab.key}
+                    aria-selected={activeCategory === tab.key ? "true" : "false"}
+                    aria-controls={`nav-panel-${tab.key}`}
+                    tabindex={activeCategory === tab.key ? 0 : -1}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+              <label class="nav-filter">
+                <span class="visually-hidden">篩選目錄</span>
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5" />
+                  <path d="m10.5 10.5 3.3 3.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <input
+                  type="search"
+                  data-nav-filter
+                  placeholder="篩選目前分類…"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+              </label>
+            </div>
+
+            <div class="book-nav-scroll" data-nav-scroll>
+              <div
+                id="nav-panel-lectures"
+                class="nav-panel"
+                role="tabpanel"
+                aria-labelledby="nav-tab-lectures"
+                data-nav-panel="lectures"
+                hidden={activeCategory !== "lectures"}
+              >
+                {navigation.lectures.map((section) => {
+                  const isActiveSection = section.items.some((item) => item.route === activeRoute);
+                  const topic = lectureTopic(section) || section.title;
+                  const num = lectureNumber(section);
+                  if (section.items.length === 1) {
+                    const item = section.items[0];
+                    return (
+                      <a
+                        class="lecture-direct"
+                        href={`${baseUrl}${item.route}`}
+                        aria-current={item.route === activeRoute ? "page" : undefined}
+                        data-nav-item
+                        data-filter-text={`${num} ${topic} ${item.title}`}
+                      >
+                        <span class="lecture-index">{num}</span>
+                        <span class="lecture-title" title={topic} data-zh-title={zhLectureTopic(item.route)}>{topic}</span>
+                      </a>
+                    );
+                  }
+                  return (
+                    <details
+                      class:list={["lecture-group", isActiveSection && "is-active"]}
+                      open={isActiveSection}
+                      data-nav-group-item
+                    >
+                      <summary>
+                        <span class="lecture-index">{num}</span>
+                        <span class="lecture-title" title={topic} data-zh-title={zhLectureTopic(section.items[0].route)}>{topic}</span>
+                        <svg class="nav-chevron" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                          <path d="m4.5 6 3.5 4 3.5-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </summary>
+                      <ul class="nav-links">
+                        {section.items.map((item, idx) => (
+                          <li data-nav-item data-filter-text={`${num} ${topic} ${idx === 0 ? "課堂主文" : ""} ${item.title}`}>
+                            <a
+                              href={`${baseUrl}${item.route}`}
+                              aria-current={item.route === activeRoute ? "page" : undefined}
+                              title={idx === 0 ? item.title : undefined}
+                              data-zh-title={idx === 0 ? undefined : zhTitleForRoute(item.route)}
+                            >
+                              {idx === 0 ? "課堂主文" : item.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  );
+                })}
+              </div>
+
+              <div
+                id="nav-panel-concepts"
+                class="nav-panel"
+                role="tabpanel"
+                aria-labelledby="nav-tab-concepts"
+                data-nav-panel="concepts"
+                hidden={activeCategory !== "concepts"}
+              >
+                <ul class="nav-links nav-flat-list">
+                  {navigation.concepts.map((item) => (
+                    <li data-nav-item data-filter-text={item.title}>
+                      <a href={`${baseUrl}${item.route}`} aria-current={item.route === activeRoute ? "page" : undefined} data-zh-title={zhTitleForRoute(item.route)}>{item.title}</a>
                     </li>
                   ))}
                 </ul>
-              </details>
-            ))}
-          </div>
-        </details>
-        <details class="nav-group">
-          <summary>核心概念 <span class="nav-count">{navigation.concepts.length}</span></summary>
-          <ul class="nav-links nav-group-content">
-            {navigation.concepts.map((item) => <li><a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{item.title}</a></li>)}
-          </ul>
-        </details>
-        <details class="nav-group">
-          <summary>實務筆記 <span class="nav-count">{navigation.fieldNotes.length}</span></summary>
-          <ul class="nav-links nav-group-content">
-            {navigation.fieldNotes.map((item) => <li><a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{item.title}</a></li>)}
-          </ul>
-        </details>
-        <details class="nav-group">
-          <summary>範例與參考 <span class="nav-count">{navigation.examples.length + navigation.reference.length}</span></summary>
-          <ul class="nav-links nav-group-content">
-            {navigation.reference.map((item) => (
-              <li><a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{referenceLabels.get(item.id) ?? item.title}</a></li>
-            ))}
-            {navigation.examples.map((item) => <li><a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{item.title}</a></li>)}
-          </ul>
-        </details>
-      </aside>
+              </div>
 
-      <details class="mobile-nav">
-        <summary>打開全書目錄</summary>
-        <nav aria-label="手機版全書目錄">
-          <a class="nav-home" href="/">閱讀首頁</a>
-          {navigation.lectures.map((section) => (
-            <details class="lecture-group">
-              <summary>
-                <span class="lecture-number">{section.title}</span>
-                {lectureTopic(section) && <span class="lecture-title">{lectureTopic(section)}</span>}
-              </summary>
-              <ul class="nav-links">
-                {section.items.map((item) => <li><a href={item.route} aria-current={item.route === activeRoute ? "page" : undefined}>{item.title}</a></li>)}
-              </ul>
-            </details>
-          ))}
-          <details class="lecture-group">
-            <summary>核心概念</summary>
-            <ul class="nav-links">{navigation.concepts.map((item) => <li><a href={item.route}>{item.title}</a></li>)}</ul>
-          </details>
-          <details class="lecture-group">
-            <summary>實務筆記</summary>
-            <ul class="nav-links">{navigation.fieldNotes.map((item) => <li><a href={item.route}>{item.title}</a></li>)}</ul>
-          </details>
-          <details class="lecture-group">
-            <summary>範例與參考</summary>
-            <ul class="nav-links">
-              {navigation.reference.map((item) => <li><a href={item.route}>{referenceLabels.get(item.id) ?? item.title}</a></li>)}
-              {navigation.examples.map((item) => <li><a href={item.route}>{item.title}</a></li>)}
-            </ul>
-          </details>
-        </nav>
-      </details>
+              <div
+                id="nav-panel-fieldNotes"
+                class="nav-panel"
+                role="tabpanel"
+                aria-labelledby="nav-tab-fieldNotes"
+                data-nav-panel="fieldNotes"
+                hidden={activeCategory !== "fieldNotes"}
+              >
+                <ul class="nav-links nav-flat-list">
+                  {navigation.fieldNotes.map((item) => (
+                    <li data-nav-item data-filter-text={item.title}>
+                      <a href={`${baseUrl}${item.route}`} aria-current={item.route === activeRoute ? "page" : undefined} data-zh-title={zhTitleForRoute(item.route)}>{item.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-      <main id="main-content" class="main-column">
-        <slot />
-      </main>
+              <div
+                id="nav-panel-reference"
+                class="nav-panel"
+                role="tabpanel"
+                aria-labelledby="nav-tab-reference"
+                data-nav-panel="reference"
+                hidden={activeCategory !== "reference"}
+              >
+                <p class="nav-sublabel" data-nav-sublabel>閱讀指南與索引</p>
+                <ul class="nav-links nav-flat-list">
+                  {navigation.reference.map((item) => {
+                    const label = referenceLabels.get(item.id) ?? item.title;
+                    return (
+                      <li data-nav-item data-filter-text={`${label} ${item.title}`}>
+                        <a href={`${baseUrl}${item.route}`} aria-current={item.route === activeRoute ? "page" : undefined}>{label}</a>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p class="nav-sublabel" data-nav-sublabel>可執行範例</p>
+                <ul class="nav-links nav-flat-list">
+                  {navigation.examples.map((item) => (
+                    <li data-nav-item data-filter-text={item.title}>
+                      <a href={`${baseUrl}${item.route}`} aria-current={item.route === activeRoute ? "page" : undefined} data-zh-title={zhTitleForRoute(item.route)}>{item.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-      <aside class="right-rail" aria-label="本頁大綱">
-        <slot name="right-rail" />
-      </aside>
+              <p class="nav-filter-empty" data-nav-filter-empty hidden>沒有符合條件的項目</p>
+            </div>
+          </aside>
+
+          <main id="main-content" class="main-column">
+            <slot />
+          </main>
+
+          <aside class="right-rail" aria-label="本頁大綱">
+            <slot name="right-rail" />
+          </aside>
+        </>
+      ) : (
+        <main id="main-content" class="main-column">
+          <slot />
+        </main>
+      )}
     </div>
 
     <footer class="site-footer">
       <a href={sourceIndex.upstreamUrl}>共筆來源：Bohr 與社群貢獻者</a>
       <span>非官方閱讀網站</span>
-      <a href="/upstream/LICENSE">共筆文字與自繪圖表：CC BY 4.0</a>
-      <a href="/upstream/LICENSE-CODE">上游範例程式：MIT</a>
+      <span translate="no">共筆版本 {sourceIndex.commit.slice(0, 7)}</span>
+      <a href={`${baseUrl}/upstream/LICENSE`}>共筆文字與自繪圖表：CC BY 4.0</a>
+      <a href={`${baseUrl}/upstream/LICENSE-CODE`}>上游範例程式：MIT</a>
       <span>第三方素材依個別授權</span>
     </footer>
     <SearchDialog />
     <script>
+      import "../scripts/nav.ts";
       import "../scripts/reader.ts";
       import "../scripts/translate.ts";
+      import "../scripts/settings.ts";
       import "../scripts/search.ts";
       import "../scripts/lightbox.ts";
       import "../scripts/motion.ts";
+      import "../scripts/glossary.ts";
     </script>
   </body>
 </html>

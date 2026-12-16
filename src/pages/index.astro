@@ -2,7 +2,7 @@
 import ReaderLayout from "../layouts/ReaderLayout.astro";
 import sourceIndex from "../content/source-index.json";
 import type { DocumentRecord } from "../lib/reader";
-import { getTranslatedRoutes } from "../lib/translations.server";
+import { getTranslatedRoutes, getAllTranslationTitles } from "../lib/translations.server";
 
 const catalog = sourceIndex as {
   documents: DocumentRecord[];
@@ -14,28 +14,121 @@ const catalog = sourceIndex as {
     reference: DocumentRecord[];
   };
 };
-const referenceLabels = new Map([
-  ["INDEX.md", "全書索引"],
-  ["STUDY_GUIDE.md", "主題與問題路線"],
-  ["GLOSSARY.md", "術語表"],
-  ["LEARN_WITH_AGENT.md", "AI 伴讀指南"],
-  ["README.md", "共筆介紹"],
-]);
 
 function introRecord(id: string) {
   return catalog.navigation.reference.find((item) => item.id === id);
 }
+function cleanLectureTitle(title: string) {
+  return title.replace(/^Lecture\s+\d+\s*:\s*/i, "");
+}
+function localizedReadingTime(value: string) {
+  return value
+    .replace(/\.$/, "")
+    .trim()
+    .replace(/about\s+/i, "約 ")
+    .replace(/(\d+)\s*minutes?/i, "$1 分鐘");
+}
+const translationTitles = getAllTranslationTitles();
+function zhLectureTopic(route: string) {
+  const zh = translationTitles.get(route);
+  return zh ? zh.replace(/^第\s*\d+\s*講[:：]\s*/, "") : undefined;
+}
+const indexRecord = introRecord("INDEX.md");
 const studyGuide = introRecord("STUDY_GUIDE.md");
 const glossary = introRecord("GLOSSARY.md");
 const translatedRoutes = getTranslatedRoutes();
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+const indexRoute = indexRecord?.route ?? "/book/index/";
 ---
 
-<ReaderLayout title="CS 329Z 課程共筆閱讀器">
+<ReaderLayout title="CS 329Z 課程共筆閱讀器" variant="home">
   <div class="home-page">
+    <section
+      id="continue-card"
+      class="continue-card"
+      aria-labelledby="continue-title"
+      data-base-url={import.meta.env.BASE_URL.replace(/\/$/, "")}
+      hidden
+    >
+      <div>
+        <h2 id="continue-title">繼續閱讀</h2>
+        <p id="continue-location">最近讀過的文章</p>
+      </div>
+      <ul class="continue-list" data-continue-list></ul>
+    </section>
+    <script is:inline>
+      (() => {
+        const base =
+          document.getElementById("continue-card")?.getAttribute("data-base-url") || "";
+
+        function readProgressMap() {
+          try {
+            const raw = localStorage.getItem("cs329z-reader-progress-map-v1");
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === "object") return parsed;
+            }
+          } catch {}
+          try {
+            const legacy = JSON.parse(localStorage.getItem("cs329z-reader-progress") || "null");
+            if (legacy && legacy.route) return { [legacy.route]: legacy };
+          } catch {}
+          return {};
+        }
+
+        const progressMap = readProgressMap();
+
+        // Course-row progress badges and Chinese titles are applied by the
+        // deferred reader script (this inline script runs before the course
+        // list markup below it is parsed).
+
+        const card = document.getElementById("continue-card");
+        const list = card && card.querySelector("[data-continue-list]");
+        if (!card || !list) return;
+        const recent = Object.values(progressMap)
+          .filter((item) => item && item.route && typeof item.updatedAt === "number")
+          .sort((a, b) => b.updatedAt - a.updatedAt)
+          .slice(0, 3);
+        if (!recent.length) return;
+
+        const fragment = document.createDocumentFragment();
+        for (const progress of recent) {
+          const path = new URL(progress.route, location.origin);
+          if (!path.pathname.startsWith("/book/")) continue;
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.className = "continue-item";
+          const hash = progress.headingId ? `#${encodeURIComponent(progress.headingId)}` : "";
+          link.href = `${base}${progress.route}${hash}`;
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "continue-item-title";
+          titleSpan.textContent = progress.title || progress.route;
+
+          const metaSpan = document.createElement("span");
+          metaSpan.className = "continue-item-meta";
+          const pct =
+            progress.completed || (progress.ratio && progress.ratio >= 0.98)
+              ? "已完成"
+              : progress.ratio && progress.ratio >= 0.02
+                ? `已讀 ${Math.round(progress.ratio * 100)}%`
+                : "";
+          metaSpan.textContent = [progress.headingText, pct].filter(Boolean).join(" · ");
+
+          link.append(titleSpan, metaSpan);
+          item.append(link);
+          fragment.append(item);
+        }
+        if (fragment.childNodes.length) {
+          list.append(fragment);
+          card.hidden = false;
+        }
+      })();
+    </script>
+
     <section class="home-intro" aria-labelledby="home-title">
-      <p class="home-course-label">非官方社群共筆</p>
       <h1 id="home-title">AI Agent 工程課程筆記</h1>
-      <p class="home-description">依課堂順序閱讀，或從主題、工程問題與術語進入同一份共筆。</p>
+      <p class="home-description">非官方社群共筆閱讀版。依課堂順序閱讀，或從主題、工程問題與術語進入同一份共筆。</p>
       <div class="home-stats" aria-label="全書內容">
         <span>{catalog.navigation.lectures.length} 堂主課</span>
         <span>{catalog.navigation.concepts.length} 篇核心概念</span>
@@ -44,95 +137,104 @@ const translatedRoutes = getTranslatedRoutes();
       </div>
     </section>
 
-    <section id="continue-card" class="continue-card" aria-labelledby="continue-title" hidden>
-      <div>
-        <h2 id="continue-title">繼續閱讀</h2>
-        <p id="continue-location">上次讀到的位置</p>
-      </div>
-      <a class="continue-link" href="/" data-continue-link>回到這一節 <span aria-hidden="true">→</span></a>
-    </section>
-
     <section class="home-section" aria-labelledby="course-title">
       <div class="section-heading">
         <h2 id="course-title">課程順序</h2>
-        <a href={introRecord("INDEX.md")?.route}>開啟完整索引 <span aria-hidden="true">→</span></a>
+        <a href={`${baseUrl}${indexRoute}`}>
+          <span>開啟完整索引</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
       </div>
       <div class="course-list">
-        {catalog.navigation.lectures.map((section) => (
-          <details class="course-row">
-            <summary>
-              <span class="course-number">{section.code.padStart(2, "0")}</span>
-              <span class="course-title">{section.items[0]?.title ?? section.title}</span>
-              <span class="course-meta">
-                {section.items.some((item) => translatedRoutes.has(item.route)) && <span class="zh-badge">中譯</span>}
-                <span class="course-unit-count">{section.items.length} 篇</span>
-              </span>
-              <svg class="disclosure-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </summary>
-            <ul class="course-sublist">
-              {section.items.map((item) => (
-                <li>
-                  <a href={item.route}>
-                    <span class="course-sublist-title">
-                      {item.title}
-                      {translatedRoutes.has(item.route) && <span class="zh-badge">中譯</span>}
-                    </span>
-                    {item.readingTime && <small>{item.readingTime}</small>}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ))}
+        {catalog.navigation.lectures.map((section) => {
+          const num = section.code.padStart(2, "0");
+          const rawTitle = section.items[0]?.title ?? section.title;
+          const cleanTitle = cleanLectureTitle(rawTitle);
+          if (section.items.length === 1) {
+            const item = section.items[0];
+            const untranslated = !translatedRoutes.has(item.route);
+            return (
+              <a class="course-row course-row-direct" href={`${baseUrl}${item.route}`}>
+                <span class="course-number">{num}</span>
+                <span class="course-title" data-zh-title={zhLectureTopic(item.route)}>{cleanTitle}</span>
+                <span class="course-meta">
+                  {untranslated && <span class="raw-badge">僅原文</span>}
+                  {item.readingTime && <span class="course-unit-count">{localizedReadingTime(item.readingTime)}</span>}
+                </span>
+                <svg class="row-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                  <path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            );
+          }
+          const anyUntranslated = section.items.some((item) => !translatedRoutes.has(item.route));
+          return (
+            <details class="course-row">
+              <summary>
+                <span class="course-number">{num}</span>
+                <span class="course-title" data-zh-title={zhLectureTopic(section.items[0].route)}>{cleanTitle}</span>
+                <span class="course-meta">
+                  {anyUntranslated && <span class="raw-badge">部分僅原文</span>}
+                  <span class="course-unit-count">{section.items.length} 篇</span>
+                </span>
+                <svg class="disclosure-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </summary>
+              <ul class="course-sublist">
+                {section.items.map((item, idx) => (
+                  <li>
+                    <a href={`${baseUrl}${item.route}`}>
+                      <span class="course-sublist-title">
+                        {idx === 0 ? `課堂主文：${cleanTitle}` : item.title}
+                        {!translatedRoutes.has(item.route) && <span class="raw-badge">僅原文</span>}
+                      </span>
+                      {item.readingTime && <small>{localizedReadingTime(item.readingTime)}</small>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
       </div>
     </section>
 
     <section class="home-section quick-index" aria-labelledby="browse-title">
-      <div class="section-heading"><h2 id="browse-title">其他查找入口</h2></div>
+      <div class="section-heading"><h2 id="browse-title">其他查詢入口</h2></div>
       <div class="browse-links">
-        <a href={studyGuide?.route}>
+        <a href={studyGuide?.route ? `${baseUrl}${studyGuide.route}` : undefined}>
           <span>主題與問題路線</span>
-          <small>按 Agent 設計問題找相關課堂與案例</small>
-          <span aria-hidden="true">→</span>
+          <small>依代理人設計問題找相關課堂與案例</small>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </a>
-        <a href={glossary?.route}>
+        <a href={glossary?.route ? `${baseUrl}${glossary.route}` : undefined}>
           <span>術語表</span>
-          <small>查找縮寫、核心術語與相關課程</small>
-          <span aria-hidden="true">→</span>
+          <small>查詢縮寫、核心術語與相關課程</small>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </a>
-        <a href={catalog.navigation.concepts[0]?.route ?? "/book/index/"}>
+        <a href={`${baseUrl}${indexRoute}#concepts`}>
           <span>核心概念</span>
-          <small>跨課程整理的技術解說</small>
-          <span aria-hidden="true">→</span>
+          <small>依主題瀏覽 {catalog.navigation.concepts.length} 篇跨課程技術解說</small>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </a>
-        <a href={catalog.navigation.fieldNotes[0]?.route ?? "/book/index/"}>
+        <a href={`${baseUrl}${indexRoute}#field-notes`}>
           <span>實務筆記</span>
-          <small>實際系統案例、程式研究與實驗</small>
-          <span aria-hidden="true">→</span>
+          <small>瀏覽 {catalog.navigation.fieldNotes.length} 篇實際系統案例、程式研究與實驗</small>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </a>
       </div>
     </section>
     <p class="home-license">感謝 <a href={sourceIndex.upstreamUrl}>Bohr 與 CS 329Z Learning Wiki 的社群貢獻者</a>提供共筆。課綱、投影片及錄影請見 <a href="https://cs329z.stanford.edu/">Stanford CS 329Z 課程網站</a>。</p>
   </div>
-
-  <script>
-    import { progressKey } from "../lib/reader";
-    const progressCard = document.querySelector<HTMLElement>("#continue-card");
-    const progressCopy = document.querySelector<HTMLElement>("#continue-location");
-    const progressLink = document.querySelector<HTMLAnchorElement>("[data-continue-link]");
-    try {
-      const saved = localStorage.getItem(progressKey);
-      if (saved && progressCard && progressCopy && progressLink) {
-        const progress = JSON.parse(saved) as { route: string; title: string; headingId: string; headingText: string };
-        const path = new URL(progress.route, location.origin);
-        if (path.pathname.startsWith("/book/")) {
-          progressCopy.textContent = `${progress.title} · ${progress.headingText}`;
-          progressLink.href = `${import.meta.env.BASE_URL.replace(/\/$/, "")}${progress.route}#${encodeURIComponent(progress.headingId)}`;
-          progressCard.hidden = false;
-        }
-      }
-    } catch {
-      // The table of contents stays usable when local storage is unavailable.
-    }
-  </script>
 </ReaderLayout>

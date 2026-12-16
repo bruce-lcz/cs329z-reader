@@ -11,9 +11,11 @@ import { readFileSync } from "node:fs";
 import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { imageSize } from "image-size";
 import { fileURLToPath } from "node:url";
-import { remarkRemoveDocumentTitle, rehypeTranslationKeys } from "./src/lib/bilingual-segments.mjs";
+import { remarkRemoveDocumentTitle, remarkUnwrapCurrencyMath, rehypeTranslationKeys } from "./src/lib/bilingual-segments.mjs";
+import { rehypeInjectTranslations } from "./src/lib/bilingual-render.mjs";
 import { assetRights, rehypeAssetRights, remarkSlideExamples } from "./src/lib/asset-rights.mjs";
 
+const BASE_PATH = "/cs329z-reader";
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const contentRoot = path.join(projectRoot, "src", "content", "wiki");
 const upstreamAssetRoot = path.join(projectRoot, "public", "upstream");
@@ -38,7 +40,7 @@ function wikiUrlFromId(id) {
   const route = /(^|\/)readme$/i.test(routePath)
     ? routePath.replace(/(^|\/)readme$/i, "") || "overview"
     : routePath;
-  return `/book/${route.replace(/\/$/, "")}/`;
+  return `${BASE_PATH}/book/${route.replace(/\/$/, "")}/`;
 }
 
 function rewriteWikiLink(sourceId, url) {
@@ -46,8 +48,9 @@ function rewriteWikiLink(sourceId, url) {
   if (url.startsWith("/book/")) {
     const splitIndex = [url.indexOf("#"), url.indexOf("?")].filter((index) => index >= 0).sort((a, b) => a - b)[0] ?? url.length;
     const pathname = url.slice(0, splitIndex).split("/").map((segment) => segment.replaceAll(".", "-")).join("/");
-    return `${pathname}${url.slice(splitIndex)}`;
+    return `${BASE_PATH}${pathname}${url.slice(splitIndex)}`;
   }
+  if (url.startsWith("/upstream/")) return `${BASE_PATH}${url}`;
   if (/^(?:[a-z]+:|\/\/|#|\/)/i.test(url)) return url;
 
   const hashIndex = url.indexOf("#");
@@ -73,7 +76,7 @@ function rewriteWikiLink(sourceId, url) {
   }
 
   if (upstreamFiles.has(normalizedTarget)) {
-    if (/^(?:resources|examples)\//i.test(normalizedTarget)) return `/upstream/${normalizedTarget}${suffix}`;
+    if (/^(?:resources|examples)\//i.test(normalizedTarget)) return `${BASE_PATH}/upstream/${normalizedTarget}${suffix}`;
     return upstreamUrl("blob", normalizedTarget, suffix);
   }
 
@@ -115,11 +118,12 @@ function rehypeUpstreamImages() {
       if (node.tagName !== "img" || typeof node.properties.src !== "string") return;
       const sourceUrl = node.properties.src;
       const pathname = sourceUrl.split(/[?#]/, 1)[0];
-      if (!pathname.startsWith("/upstream/")) return;
+      const localPath = pathname.startsWith(`${BASE_PATH}/`) ? pathname.slice(BASE_PATH.length) : pathname;
+      if (!localPath.startsWith("/upstream/")) return;
 
       let assetPath;
       try {
-        assetPath = decodeURIComponent(pathname.slice("/upstream/".length));
+        assetPath = decodeURIComponent(localPath.slice("/upstream/".length));
         const dimensions = imageSize(readFileSync(path.join(upstreamAssetRoot, assetPath)));
         node.properties.width = dimensions.width;
         node.properties.height = dimensions.height;
@@ -138,7 +142,7 @@ function rehypeUpstreamImages() {
 
 export default defineConfig({
   site: "https://brucelcz.com",
-  base: "/cs329z-reader",
+  base: BASE_PATH,
   integrations: [mdx(), {
     name: "asset-rights",
     hooks: {
@@ -153,6 +157,9 @@ export default defineConfig({
           filter: (file) => {
             const relative = path.relative(publicRoot, file).replaceAll("\\", "/");
             if (/^upstream\.(?:staging|previous)-/.test(relative)) return false;
+            // Translations are baked into the HTML at build time; the JSON
+            // payloads (build inputs) no longer need to ship in dist/.
+            if (relative === "translations" || relative.startsWith("translations/")) return false;
             return !relative.startsWith("upstream/") || !Object.hasOwn(assetRights.linkOnly, relative.slice("upstream/".length));
           },
         });
@@ -180,8 +187,16 @@ export default defineConfig({
   }],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkGfm, remarkMath, remarkRemoveDocumentTitle, remarkSlideExamples, remarkWikiLinks],
-      rehypePlugins: [rehypeRaw, rehypeWikiLinks, rehypeKatex, rehypeTranslationKeys, rehypeAssetRights, rehypeUpstreamImages],
+      remarkPlugins: [remarkGfm, remarkMath, remarkUnwrapCurrencyMath, remarkRemoveDocumentTitle, remarkSlideExamples, remarkWikiLinks],
+      rehypePlugins: [rehypeRaw, rehypeWikiLinks, rehypeKatex, rehypeTranslationKeys, rehypeAssetRights, rehypeUpstreamImages, () => rehypeInjectTranslations({
+        projectRoot,
+        routesBySourceId: new Map(
+          (sourceIndex.documents ?? []).map((record) => [
+            String(record.id).replace(/\.md$/i, "").toLowerCase(),
+            record.route,
+          ]),
+        ),
+      })],
     }),
     shikiConfig: {
       themes: { light: "github-light" },

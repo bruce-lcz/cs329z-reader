@@ -5,9 +5,9 @@
   "scripts": {
     "sync:source": "node scripts/sync-source.mjs",
     "translate": "node scripts/translate-content.mjs",
-    "predev": "node scripts/generate-gif-posters.mjs",
+    "predev": "node scripts/generate-gif-posters.mjs && node scripts/build-glossary-index.mjs",
     "dev": "astro dev",
-    "build": "node scripts/generate-gif-posters.mjs && astro build --force && pagefind --site dist --force-language en",
+    "build": "node scripts/generate-gif-posters.mjs && node scripts/build-glossary-index.mjs && astro build --force && pagefind --site dist",
     "preview": "astro preview"
   },
   "dependencies": {

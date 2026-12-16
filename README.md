@@ -47,7 +47,9 @@ npm run preview
 
 ## 離線中文翻譯（中英對照）
 
-閱讀頁右上方提供「開啟中譯」（快速鍵 `Alt + T`）切換逐段中英對照，保留完整英文原文、行內程式碼與數學公式。譯文預先產生成靜態 JSON 放在 `public/translations/`，閱讀時不呼叫外部翻譯 API。
+閱讀頁右上方提供語言模式切換（快速鍵 `Alt + T`，依序循環）：英文、中英對照、純中文。譯文在建置時直接寫入頁面 HTML（保留完整英文原文、行內程式碼與數學公式，並同步中文化目錄與本頁大綱標題），用 CSS 與 `localStorage` 偏好控制顯示模式，閱讀時不呼叫外部翻譯 API；未翻譯的頁面在對照／純中文偏好下保留英文原文並顯示提示。譯文同時被 Pagefind 索引（正文範圍以 `data-pagefind-body` 限定在 `.reader-prose`），因此可直接搜尋中文譯文原句。譯文資料仍以靜態 JSON 放在 `public/translations/` 作為建置輸入（不再隨 dist 發佈）。
+
+右上方「閱讀設定」面板可調整語言模式、字型大小、欄寬與淺色／深色／米紙主題（偏好存於瀏覽器，列印時自動套用乾淨的淺色版面）。正文中術語首次出現時會標示重點，點擊或鍵盤聚焦可預覽術語表定義並連到條目（索引由 `scripts/build-glossary-index.mjs` 從共筆術語表產生至 `public/glossary-index.json`）。
 
 ```powershell
 # 查看目前翻譯覆蓋率與更新 manifest.json

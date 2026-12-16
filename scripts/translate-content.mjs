@@ -10,6 +10,7 @@ import remarkMath from "remark-math";
 import {
   annotateAndCollectSegments,
   remarkRemoveDocumentTitle,
+  remarkUnwrapCurrencyMath,
   routeToSlug,
   translationFilePathForRoute,
 } from "../src/lib/bilingual-segments.mjs";
@@ -26,7 +27,17 @@ const SYSTEM_PROMPT = `You are translating Stanford CS 329Z (Agentic Systems) co
 Rules:
 1. Preserve ALL placeholders like [[C0]], [[C1]], [[M0]], [[M1]] EXACTLY as written — never translate, rename, reorder out of context, or drop them.
 2. Keep established AI/CS technical terms, model names, benchmark names, and acronyms natural (e.g., LLM, ReAct, CoT, RAG, KV cache, MCP, Transformer, SWE-bench, pass@k, RLHF, Toolformer, Gorilla) or provide concise Chinese + English on first mention where natural.
-3. Use Taiwan terminology: 代理人 / Agent、上下文 (context)、提示詞 (prompt)、微調 (fine-tuning)、檢索增強生成 (RAG)、工具呼叫 (tool call)、推論 (inference)、評測 (evaluation).
+3. Use Taiwan Traditional Chinese terminology consistently (NEVER Mainland China terms):
+   - 代理人 (agent)、代理人—電腦介面 (ACI)、執行框架 (harness)、鷹架 (scaffold，禁用「腳手架」)、工作流程 (workflow，禁用「工作流」)、控制流程 (control flow，禁用「控制流」)
+   - 上下文 (context)、提示詞 (prompt)、微調 (fine-tuning)、檢索增強生成 (RAG)、工具呼叫 (tool call)、推論 (inference)、評測 (evaluation)
+   - 迴圈 (loop / 迴歸 regression，禁用「回歸測試／自回歸」)、取樣 (sampling，禁用「採樣」)、正式環境 (production，禁用「生產環境」)、本機 (local machine，禁用「本地」；若指 scoped/regional 則譯「局部」)
+   - 工作階段 (session，禁用「會話」)、封存 (archival，禁用「歸檔」)、預設 (default，禁用「默認」)、金鑰／機密資訊 (key/secret，禁用「密鑰」)、門檻值 (threshold，禁用「閾值」)
+   - 協定 (protocol，禁用「協議」)、主控台 (console，禁用「控制台」)、沙盒 (sandbox，禁用「沙箱」)、管線 (pipeline，禁用「流水線」)、斷詞器 (tokenizer，禁用「分詞器」)
+   - 正規化 (normalize，禁用「歸一化」)、活化 (activation，禁用「激活」)、集束搜尋 (beam search，禁用「束搜尋」)、預填 (prefill，禁用「預填充」)、端對端 (end-to-end，禁用「端到端」)
+   - 去除重複 (dedup，禁用「去重」)、寫死 (hardcode，禁用「硬編碼」)、正規表示式 (regex，禁用「正規表達式」)、測試樣本 (test fixture，禁用「測試固件／夾具」)
+   - 持久執行 (durable execution，禁用「永續執行」)、標準解答 (answer key，禁用「解答金鑰」)、回答依據 (grounding，禁用「接地／落地」)、工程蜂群 (engineering swarm)、變異檢查 (mutation check，禁用「突變檢查」)
+   - 實務筆記 (field notes)、課程影片 / 課程錄影 (lecture video / recording)、第 N 講 (Lecture N)、重點整理 (What to carry forward)
+   - 用字依台灣教育部標準（分布、發布、摻雜），使用全形標點符號與全形括號（）.
 4. Return ONLY valid JSON matching the requested schema.`;
 
 function parseArgs(argv) {
@@ -109,7 +120,7 @@ async function createExtractor() {
     annotateAndCollectSegments(tree, currentCollector);
   };
   const processor = await createMarkdownProcessor({
-    remarkPlugins: [remarkGfm, remarkMath, remarkRemoveDocumentTitle],
+    remarkPlugins: [remarkGfm, remarkMath, remarkUnwrapCurrencyMath, remarkRemoveDocumentTitle],
     rehypePlugins: [rehypeRaw, rehypeKatex, collectorPlugin],
     syntaxHighlight: false,
   });

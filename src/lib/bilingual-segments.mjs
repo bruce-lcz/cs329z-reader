@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
+import { visit } from "unist-util-visit";
 
 export const SKIP_SUBTREE_TAGS = new Set([
   "pre",
@@ -30,6 +31,22 @@ export const BLOCK_STOP_TAGS = new Set([
   "h5",
   "h6",
 ]);
+
+export function isCurrencyFalseMath(value) {
+  const text = String(value ?? "");
+  return /^\d[\d,]*(?:\.\d+)?[.,);:]*\s/.test(text) && !/[\\^_{}=<>]/.test(text);
+}
+
+export function remarkUnwrapCurrencyMath() {
+  return (tree) => {
+    visit(tree, "inlineMath", (node, index, parent) => {
+      if (!parent || typeof index !== "number") return;
+      if (isCurrencyFalseMath(node.value)) {
+        parent.children[index] = { type: "text", value: `$${node.value}$` };
+      }
+    });
+  };
+}
 
 export function remarkRemoveDocumentTitle() {
   return (tree) => {
@@ -125,6 +142,77 @@ export function hasTranslatableText(normalized) {
   return true;
 }
 
+export const SKIP_DETAILS_SUMMARIES = /^(?:how this page cites sources|mit license text)$/i;
+
+export const NON_CONTENT_PARAGRAPH_PATTERNS = [
+  /^(?:course material|reading time|course source|further course source|contributor|source type|course connections?|course link|course starting point|shorter concept guides)\s*:/i,
+  /^slide (?:links|references)(?: below)? use pdf page numbers\b/i,
+  /^these connections are my reading of the course (?:material|concepts)\b/i,
+];
+
+export const SIMPLE_BOILERPLATE_HEADINGS = new Set([
+  "in brief",
+  "the question",
+  "check your understanding",
+  "case and context",
+  "approach and evidence",
+  "lessons and trade-offs",
+  "course connections",
+  "limits and open questions",
+  "connection to practice",
+  "practice connections",
+  "open questions",
+  "open question",
+  "evidence boundary",
+  "sources",
+  "references",
+  "resources",
+  "lecture recap",
+  "related field notes",
+  "run it",
+  "results",
+  "limits",
+  "boundaries",
+  "the system",
+  "the setup",
+  "the trade-off",
+  "what i learned",
+  "what i counted",
+  "what changed",
+  "what i would change",
+  "what to carry forward",
+  "questions to carry forward",
+  "questions to explore",
+  "overview",
+  "summary",
+  "next steps",
+]);
+
+export function shouldSkipSegment(kind, normalized) {
+  if (!normalized) return false;
+  if (kind === "heading") {
+    const clean = normalized.toLowerCase().replace(/[:.?]+$/, "").trim();
+    return SIMPLE_BOILERPLATE_HEADINGS.has(clean);
+  }
+  if (kind === "p") {
+    return NON_CONTENT_PARAGRAPH_PATTERNS.some((pattern) => pattern.test(normalized));
+  }
+  if (kind === "summary") {
+    return SKIP_DETAILS_SUMMARIES.test(normalized);
+  }
+  return false;
+}
+
+function shouldSkipDetailsSubtree(node) {
+  if (!node || node.type !== "element" || !Array.isArray(node.children)) return false;
+  const summaryNode = node.children.find(
+    (child) => child?.type === "element" && child.tagName?.toLowerCase() === "summary",
+  );
+  if (!summaryNode) return false;
+  const summaryText = normalizeSource(extractElementText(summaryNode).text);
+  return SKIP_DETAILS_SUMMARIES.test(summaryText);
+}
+
 export function hashSegment(normalized) {
   return createHash("sha256").update(normalized, "utf8").digest("hex").slice(0, 12);
 }
@@ -163,6 +251,9 @@ export function annotateAndCollectSegments(tree, collected = null) {
       if (SKIP_SUBTREE_TAGS.has(tag) || isKatexNode(node)) {
         return;
       }
+      if (tag === "details" && shouldSkipDetailsSubtree(node)) {
+        return;
+      }
 
       const meta = getSegmentMeta(node);
       if (meta) {
@@ -170,7 +261,7 @@ export function annotateAndCollectSegments(tree, collected = null) {
           stopAtBlocks: meta.stopAtBlocks,
         });
         const normalized = normalizeSource(text);
-        if (hasTranslatableText(normalized)) {
+        if (hasTranslatableText(normalized) && !shouldSkipSegment(meta.kind, normalized)) {
           const key = hashSegment(normalized);
           node.properties ??= {};
           node.properties["data-tr-key"] = key;
@@ -203,6 +294,16 @@ export function rehypeTranslationKeys() {
   return (tree) => {
     annotateAndCollectSegments(tree);
   };
+}
+
+export function slugifyHeading(text) {
+  // Mirrors github-slugger (used by Astro heading ids) so generated anchors
+  // match the built glossary page.
+  return String(text ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\u2000-\u206F\u2E00-\u2E7F\\'!"#$%&()*+,./:;<=>?@[\]^`{|}~]/g, "")
+    .replace(/\s+/g, "-");
 }
 
 export function routeToSlug(route) {
