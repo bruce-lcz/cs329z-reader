@@ -15,7 +15,8 @@ import { remarkRemoveDocumentTitle, remarkUnwrapCurrencyMath, rehypeTranslationK
 import { rehypeInjectTranslations } from "./src/lib/bilingual-render.mjs";
 import { assetRights, rehypeAssetRights, remarkSlideExamples } from "./src/lib/asset-rights.mjs";
 
-const BASE_PATH = "/cs329z-reader";
+const rawBase = process.env.SITE_BASE;
+const BASE_PATH = rawBase === undefined ? "/cs329z-reader" : rawBase === "/" ? "" : rawBase.replace(/\/+$/, "");
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const contentRoot = path.join(projectRoot, "src", "content", "wiki");
 const upstreamAssetRoot = path.join(projectRoot, "public", "upstream");
@@ -142,7 +143,7 @@ function rehypeUpstreamImages() {
 
 export default defineConfig({
   site: "https://brucelcz.com",
-  base: BASE_PATH,
+  base: BASE_PATH || "/",
   integrations: [mdx(), {
     name: "asset-rights",
     hooks: {
@@ -171,12 +172,15 @@ export default defineConfig({
           cp(path.join(projectRoot, "node_modules/pagefind/LICENSE"), path.join(notices, "pagefind"), { recursive: true }),
         ]);
         async function prefixPageUrls(directory) {
+          if (!BASE_PATH) return;
+          const escapedBase = BASE_PATH.slice(1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const prefixPattern = new RegExp(`\\b(href|src|data-translation-url|data-animated-src)="\\/(?!\\/|${escapedBase}(?:\\/|"))`, "g");
           for (const entry of await readdir(directory, { withFileTypes: true })) {
             const file = path.join(directory, entry.name);
             if (entry.isDirectory()) await prefixPageUrls(file);
             else if (entry.name.endsWith(".html")) {
               const html = await readFile(file, "utf8");
-              const updated = html.replace(/\b(href|src|data-translation-url|data-animated-src)="\/(?!\/|cs329z-reader(?:\/|"))/g, '$1="/cs329z-reader/');
+              const updated = html.replace(prefixPattern, `$1="${BASE_PATH}/`);
               await writeFile(file, updated);
             }
           }

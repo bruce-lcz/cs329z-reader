@@ -11,7 +11,8 @@ function link(href, value) {
   return element("a", { href }, [{ type: "text", value }]);
 }
 
-const BASE_PATH = "/cs329z-reader";
+const rawBase = process.env.SITE_BASE;
+const BASE_PATH = rawBase === undefined ? "/cs329z-reader" : rawBase === "/" ? "" : rawBase.replace(/\/+$/, "");
 
 function assetName(url) {
   const pathname = url.split(/[?#]/, 1)[0];
